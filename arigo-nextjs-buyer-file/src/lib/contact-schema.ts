@@ -21,6 +21,8 @@ export type ContactErrors = Partial<Record<"name" | "email" | "phone" | "service
 const EMAIL = /^[^\s@"<>,;:()[\]\\]+@[^\s@"<>,;:()[\]\\]+\.[^\s@"<>,;:()[\]\\]{2,}$/;
 const PHONE_CHARS = /^[+\d\s().-]+$/;
 
+export const isValidEmail = (v: string) => v.length <= LIMITS.email && EMAIL.test(v);
+
 export function validateContact(v: ContactInput): ContactErrors {
   const errors: ContactErrors = {};
   const name = v.name.trim();

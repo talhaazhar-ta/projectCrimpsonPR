@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { serviceOptions } from "@/data/crimson-contact";
 import { LIMITS, VISA_VALUES, validateContact, type ContactInput } from "@/lib/contact-schema";
+import { clientIp, createRateLimiter, escapeHtml as esc, oneLine } from "@/lib/request";
 
 export const runtime = "nodejs";
 
@@ -10,38 +11,7 @@ const WINDOW_MS = 10 * 60_000;
 const MAX_PER_WINDOW = 5;
 const MIN_FILL_MS = 2_500; // faster than this is a bot
 
-// Per-process memory: fine for a single pm2 instance behind nginx.
-const hits = new Map<string, number[]>();
-
-// nginx overwrites X-Real-IP and appends the peer to X-Forwarded-For, so those (not the
-// first XFF entry, which the client controls) are the trustworthy values.
-function clientIp(req: Request) {
-  const real = req.headers.get("x-real-ip")?.trim();
-  if (real) return real;
-  const fwd = req.headers.get("x-forwarded-for")?.split(",").pop()?.trim();
-  return fwd || "unknown";
-}
-
-function rateLimited(ip: string) {
-  const now = Date.now();
-  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
-  if (recent.length >= MAX_PER_WINDOW) {
-    hits.set(ip, recent);
-    return true;
-  }
-  recent.push(now);
-  hits.set(ip, recent);
-  if (hits.size > 5_000) {
-    for (const [key, times] of hits) if (times.every((t) => now - t >= WINDOW_MS)) hits.delete(key);
-  }
-  return false;
-}
-
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c] as string);
-
-// Header values must never carry line breaks.
-const oneLine = (s: string) => s.replace(/[\r\n]+/g, " ").trim();
+const rateLimited = createRateLimiter(WINDOW_MS, MAX_PER_WINDOW);
 
 const fail = (status: number, body: Record<string, unknown>) => NextResponse.json({ ok: false, ...body }, { status });
 
