@@ -17,3 +17,6 @@ next-env.d.ts
 .DS_Store
 Thumbs.db
 npm-debug.log*
+
+# old WordPress site snapshots (local reference only)
+oldSiteResources/
