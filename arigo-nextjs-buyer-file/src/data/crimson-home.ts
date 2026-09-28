@@ -1,5 +1,7 @@
 // Content for The Crimson PR home page. Edit copy here, not in components.
 
+import { postHref, sortedPosts } from "./crimson-blog";
+
 const SITE = "https://thecrimsonpr.com";
 
 export const contact = {
@@ -78,7 +80,7 @@ export const navItems: NavItem[] = [
   {
     label: "Support",
     children: [
-      { label: "Blog & News", href: `${SITE}/blog/` },
+      { label: "Blog & News", href: "/blog" },
       { label: "FAQs", href: "/faqs" },
       { label: "Contact Us", href: "/contact" },
     ],
@@ -266,28 +268,15 @@ export const testimonials = [
   },
 ];
 
-export const posts = [
-  {
-    title: "Salman Shahid: The CMO Who Builds Empires",
-    date: "Feb 2, 2026",
-    img: "/assets/img/crimson/blog-salman-shahid.jpg",
-    href: `${SITE}/2026/02/02/salman-shahid-the-cmo-who-builds-empires/`,
-  },
-  {
-    title: "Saqib ur Rehman Is Building the Kashmir Premier League",
-    date: "Feb 2, 2026",
-    img: "/assets/img/crimson/blog-saqib-ur-rehman.png",
-    href: `${SITE}/2026/02/02/saqib-ur-rehman-is-building-the-kashmir-premier-league/`,
-  },
-  {
-    title: "Innovation and Leadership: An Exclusive Interview with Sarim Nadeem",
-    date: "Feb 8, 2026",
-    img: "/assets/img/crimson/blog-sarim-nadeem.webp",
-    href: `${SITE}/2026/02/08/innovation-and-leadership-an-exclusive-interview-with-sarim-nadeem-founder-of-tech-and-e-commerce-ventures/`,
-  },
-];
+// Latest three stories from /blog (newest first).
+export const posts = sortedPosts.slice(0, 3).map((p) => ({
+  title: p.title,
+  date: p.displayDate,
+  img: p.img,
+  href: postHref(p.slug),
+}));
 
-export const blogUrl = `${SITE}/blog/`;
+export const blogUrl = "/blog";
 export const siteUrl = SITE;
 
 /** rel for links that open in a new tab. */

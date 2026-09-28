@@ -10,7 +10,9 @@ const DESKTOP = "(min-width: 1200px)";
 
 const subId = (item: NavItem) => `cr-sub-${item.label.toLowerCase().replace(/\W+/g, "-")}`;
 const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
-const isCurrent = (href: string | undefined, pathname: string) => !!href && trim(href) === trim(pathname);
+// Story pages (/blog/<slug>) keep "Blog & News" marked as current.
+const isCurrent = (href: string | undefined, pathname: string) =>
+  !!href && (trim(href) === trim(pathname) || (trim(href) === "/blog" && trim(pathname).startsWith("/blog/")));
 // A parent counts as current when one of its own pages is open (e.g. Support on /faqs).
 const hasCurrentChild = (item: NavItem, pathname: string) => !!item.children?.some((c) => isCurrent(c.href, pathname));
 

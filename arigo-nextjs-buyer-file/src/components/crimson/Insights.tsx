@@ -1,15 +1,9 @@
 "use client";
-import { useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { blogUrl, posts } from "@/data/crimson-home";
-
-function PostImage({ src }: { src: string }) {
-  const [failed, setFailed] = useState(false);
-  if (failed) return <span className="cr-post__fallback" aria-hidden="true">The Crimson PR</span>;
-  return <Image src={src} alt="" fill sizes="(max-width: 767px) 88vw, (max-width: 991px) 46vw, 400px" onError={() => setFailed(true)} />;
-}
+import PostImage from "./PostImage";
 
 export default function Insights() {
   return (
@@ -20,7 +14,7 @@ export default function Insights() {
             <span className="cr-kicker cr-reveal">PR, immigration &amp; business</span>
             <h2 id="cr-insights-title" className="cr-h2 cr-reveal">Our latest news and blogs</h2>
           </div>
-          <a href={blogUrl} className="cr-btn cr-btn--link cr-reveal">All articles <span aria-hidden="true">→</span></a>
+          <Link href={blogUrl} className="cr-btn cr-btn--link cr-reveal">All articles <span aria-hidden="true">→</span></Link>
         </div>
 
         {/* Swipeable below 992px; all three cards fit (and swiping locks) on desktop. */}
@@ -37,11 +31,11 @@ export default function Insights() {
             {posts.map((p) => (
               <SwiperSlide key={p.href}>
                 <article className="cr-post">
-                  <a href={p.href} className="cr-post__img" tabIndex={-1} aria-hidden="true">
-                    <PostImage src={p.img} />
-                  </a>
+                  <Link href={p.href} className="cr-post__img" tabIndex={-1} aria-hidden="true">
+                    <PostImage src={p.img} sizes="(max-width: 767px) 88vw, (max-width: 991px) 46vw, 400px" />
+                  </Link>
                   <time className="cr-mono">{p.date}</time>
-                  <h3><a href={p.href}>{p.title}</a></h3>
+                  <h3><Link href={p.href}>{p.title}</Link></h3>
                 </article>
               </SwiperSlide>
             ))}
