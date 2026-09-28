@@ -109,3 +109,11 @@ export const faqCategories: FaqCategory[] = [
 
 export const allFaqs = faqCategories.flatMap((c) => c.items);
 export const featuredFaqs = allFaqs.filter((f) => f.featured);
+
+/** Hero "at a glance" card: each fact links to the answer that explains it. */
+export const faqQuickFacts = [
+  { value: "From $700", label: "Per media outlet", href: "#outlet-cost" },
+  { value: "3 to 5 days", label: "Typical turnaround", href: "#how-long" },
+  { value: "Money back", label: "If coverage isn't secured", href: "#coverage-guaranteed" },
+  { value: "5 visa types", label: "O-1, EB-1, EB-2 NIW, E-2, L-1", href: "#visa-categories" },
+];

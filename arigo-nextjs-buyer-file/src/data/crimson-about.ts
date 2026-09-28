@@ -50,34 +50,6 @@ export const aboutStats = [
   { value: 300, suffix: "+", label: "Scientific publications" },
 ];
 
-// TODO(client): review FAQ answers before launch.
-export const aboutFaqs = [
-  {
-    q: "Will you get me published in media outlets as per my visa requirement?",
-    a: "Yes. Based on your talent visa requirement, we write the article and publish it in renowned media outlets with the right domain authority, viewership and article type.",
-  },
-  {
-    q: "I have never written a scientific publication. How will you help me?",
-    a: "We work with PhD students and pair your field with their research. That way we write a publication that fits your profile, then help you publish it with venues such as IEEE or Springer.",
-  },
-  {
-    q: "Can you get me into Forbes, Inc. or Entrepreneur?",
-    a: "Yes, we can get you into top outlets, though of course this comes at a higher cost.",
-  },
-  {
-    q: "How much will these outlets cost?",
-    a: "The starting price for each media outlet is 700 USD.",
-  },
-  {
-    q: "How long does the service take?",
-    a: "Most projects are completed within 3–5 business days. Timelines can vary with your package, or if the content needs extra editing to meet our quality standards. If you select any publishing add-ons, allow an extra 1–4 business days for processing.",
-  },
-  {
-    q: "Can I get a custom offer?",
-    a: "Yes. Email hello@thecrimsonpr.com or book a free consultation call and we will put a custom offer together.",
-  },
-];
-
 export const aboutCta = {
   kicker: "Get the well-deserved PR",
   title: "Become a brand and get the well-deserved PR",

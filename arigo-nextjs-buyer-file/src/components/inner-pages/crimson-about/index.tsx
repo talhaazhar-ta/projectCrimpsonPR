@@ -8,7 +8,7 @@ import ProcessSteps from "@/components/crimson/ProcessSteps";
 import ProfileDevelopment from "@/components/crimson/ProfileDevelopment";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import CtaBand from "@/components/crimson/CtaBand";
-import { aboutCta, aboutFaqs, aboutHero, aboutStats, audiences, heroBadges, whatWeDo } from "@/data/crimson-about";
+import { aboutCta, aboutHero, aboutStats, audiences, heroBadges, whatWeDo } from "@/data/crimson-about";
 
 function HeroVisual() {
   return (
@@ -89,7 +89,7 @@ export default function CrimsonAbout() {
       <ServicesIndex />
       <ProcessSteps />
       <ProfileDevelopment />
-      <FaqAccordion items={aboutFaqs} />
+      <FaqAccordion />
       <CtaBand kicker={aboutCta.kicker} title={aboutCta.title} text={aboutCta.text} />
     </CrimsonShell>
   );

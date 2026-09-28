@@ -1,12 +1,31 @@
 "use client";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";
 import CtaBand from "@/components/crimson/CtaBand";
 import { contact, EXTERNAL } from "@/data/crimson-home";
-import { allFaqs, faqCategories, type FaqItem } from "@/data/crimson-faqs";
+import { allFaqs, faqCategories, faqQuickFacts, type FaqItem } from "@/data/crimson-faqs";
 
 const catAnchor = (id: string) => `cat-${id}`;
+
+function HeroVisual({ onPick }: { onPick: (id: string, e: MouseEvent<HTMLAnchorElement>) => void }) {
+  return (
+    <aside className="cr-faq-glance" aria-labelledby="cr-glance-title">
+      <h2 id="cr-glance-title" className="cr-faq-glance__title">At a glance</h2>
+      <ul>
+        {faqQuickFacts.map((f, i) => (
+          <li key={f.href} style={{ ["--i" as string]: i }}>
+            <a href={f.href} onClick={(e) => onPick(f.href.slice(1), e)}>
+              <strong>{f.value}</strong>
+              <span>{f.label}</span>
+              <i className="fas fa-arrow-right" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  );
+}
 
 function matches(item: FaqItem, q: string) {
   if (!q) return true;
@@ -19,19 +38,32 @@ export default function CrimsonFaqs() {
   const [open, setOpen] = useState<Set<string>>(() => new Set([faqCategories[0].items[0].id]));
   const [activeCat, setActiveCat] = useState(faqCategories[0].id);
   const inputRef = useRef<HTMLInputElement | null>(null);
+  const navRef = useRef<HTMLUListElement | null>(null);
+  const beforeSearch = useRef<Set<string> | null>(null);
 
   const q = query.trim().toLowerCase();
   const visibleIds = useMemo(() => new Set(allFaqs.filter((f) => matches(f, q)).map((f) => f.id)), [q]);
   const shown = visibleIds.size;
 
   const onQuery = (value: string) => {
-    setQuery(value);
-    // While searching, show the answers so the match is visible without extra clicks.
     const term = value.trim().toLowerCase();
-    if (term) setOpen(new Set(allFaqs.filter((f) => matches(f, term)).map((f) => f.id)));
+    if (term) {
+      // While searching, show the answers so the match is visible without extra clicks.
+      if (!beforeSearch.current) beforeSearch.current = open;
+      setOpen(new Set(allFaqs.filter((f) => matches(f, term)).map((f) => f.id)));
+    } else if (beforeSearch.current) {
+      // Search cleared: put the accordion back how the reader had it.
+      setOpen(beforeSearch.current);
+      beforeSearch.current = null;
+    }
+    setQuery(value);
   };
 
   const clear = useCallback(() => {
+    if (beforeSearch.current) {
+      setOpen(beforeSearch.current);
+      beforeSearch.current = null;
+    }
     setQuery("");
     inputRef.current?.focus();
   }, []);
@@ -46,20 +78,40 @@ export default function CrimsonFaqs() {
     });
   }, []);
 
+  // Open one answer and scroll to it, dropping any search that would hide it.
+  const reveal = useCallback((id: string) => {
+    if (!allFaqs.some((f) => f.id === id)) return;
+    beforeSearch.current = null;
+    setQuery("");
+    setOpen((prev) => (prev.has(id) ? prev : new Set(prev).add(id)));
+    // Wait a frame so a cleared search has un-hidden the item before scrolling.
+    requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+  }, []);
+
+  // The hero facts link to answers. Handle the click so a repeat click still re-opens a closed answer
+  // (the hash doesn't change, so hashchange wouldn't fire).
+  const pick = useCallback((id: string, e: MouseEvent<HTMLAnchorElement>) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+    e.preventDefault();
+    if (window.location.hash !== `#${id}`) window.history.pushState(null, "", `#${id}`);
+    reveal(id);
+  }, [reveal]);
+
   // Deep links: /faqs#some-question opens that answer and scrolls to it.
   useEffect(() => {
     const go = () => {
-      const id = decodeURIComponent(window.location.hash.slice(1));
-      if (!allFaqs.some((f) => f.id === id)) return;
-      setQuery("");
-      setOpen((prev) => new Set(prev).add(id));
-      // Wait a frame so a cleared search has un-hidden the item before scrolling.
-      requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
+      let id = window.location.hash.slice(1);
+      try {
+        id = decodeURIComponent(id);
+      } catch {
+        return; // malformed escape such as #%E0%A4%A: ignore instead of crashing the page
+      }
+      reveal(id);
     };
     go();
     window.addEventListener("hashchange", go);
     return () => window.removeEventListener("hashchange", go);
-  }, []);
+  }, [reveal]);
 
   // Highlight the category in view.
   useEffect(() => {
@@ -88,6 +140,15 @@ export default function CrimsonFaqs() {
     };
   }, []);
 
+  // On phones the category list scrolls sideways; keep the active pill visible without moving the page.
+  useEffect(() => {
+    const list = navRef.current;
+    const link = list?.querySelector<HTMLElement>('a[aria-current="location"]');
+    if (!list || !link || list.scrollWidth <= list.clientWidth) return;
+    const target = link.offsetLeft - (list.clientWidth - link.offsetWidth) / 2;
+    list.scrollTo({ left: Math.max(0, target), behavior: "smooth" });
+  }, [activeCat]);
+
   // Printing shows every answer.
   useEffect(() => {
     const onPrint = () => setOpen(new Set(allFaqs.map((f) => f.id)));
@@ -102,6 +163,7 @@ export default function CrimsonFaqs() {
         kicker="Questions and answers"
         title="Frequently asked questions"
         lead="What to expect when you work with The Crimson PR: media placements, scientific publications, pricing, timelines and how we fit in with your attorney."
+        visual={<HeroVisual onPick={pick} />}
       />
 
       <section className="cr-section cr-faqpage" aria-label="Questions and answers">
@@ -114,6 +176,7 @@ export default function CrimsonFaqs() {
                 id="cr-faq-search"
                 ref={inputRef}
                 type="search"
+                maxLength={100}
                 inputMode="search"
                 autoComplete="off"
                 placeholder="Search questions"
@@ -135,7 +198,7 @@ export default function CrimsonFaqs() {
           <div className="row g-4 g-lg-5">
             <div className="col-lg-4">
               <nav className="cr-faq-nav" aria-label="FAQ categories">
-                <ul>
+                <ul ref={navRef}>
                   {faqCategories.map((c) => {
                     const count = c.items.filter((i) => visibleIds.has(i.id)).length;
                     return (
