@@ -1,4 +1,3 @@
-"use client";
 import Image from "next/image";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";

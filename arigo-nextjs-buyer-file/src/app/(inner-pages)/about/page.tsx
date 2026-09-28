@@ -2,7 +2,7 @@ import CrimsonAbout from "@/components/inner-pages/crimson-about"
 import { contact, siteUrl } from "@/data/crimson-home"
 import { Metadata } from "next"
 
-const title = "About The Crimson PR – PR for Visa Petitioners, Researchers and Professionals"
+const title = "About The Crimson PR – PR for Visa Petitioners and Researchers"
 const description =
   "The Crimson PR builds media coverage, scientific publications and business plans for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitioners, PhD students and professionals."
 
@@ -33,7 +33,7 @@ const jsonLd = [
       legalName: "CrimsonMark LLC",
       url: siteUrl,
       email: contact.email,
-      telephone: "+1-305-765-2189",
+      telephone: contact.phone,
     },
   },
   {
@@ -49,7 +49,7 @@ const jsonLd = [
 export default function AboutPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <CrimsonAbout />
     </>
   )

@@ -18,7 +18,7 @@ export const whatWeDo = {
   kicker: "Our work",
   title: "What we do for you",
   paragraphs: [
-    "At CrimsonPR, we specialize in elevating your profile for visa and immigration petitions, including O-1, EB-1, EB-2 NIW, E-2 and U.S. green cards, as well as developing business plans for visa applications.",
+    "At The Crimson PR, we specialize in elevating your profile for visa and immigration petitions, including O-1, EB-1, EB-2 NIW, E-2 and U.S. green cards, as well as developing business plans for visa applications.",
     "We also assist PhD students and professionals in gaining recognition through impactful scientific publications and strategic press coverage, positioning them for prestigious scholarships and academic opportunities.",
     "Our tailored PR strategies create compelling narratives that showcase your unique contributions and qualifications, enhancing your public presence and increasing your chances of success in a competitive global landscape. Whether you're pursuing a visa, advancing in academia or building your brand, we're here to ensure your story is told effectively.",
   ],
@@ -51,7 +51,7 @@ export const aboutStats = [
 ];
 
 export const aboutCta = {
-  kicker: "Get the well-deserved PR",
+  kicker: "Work with us",
   title: "Become a brand and get the well-deserved PR",
   text: "We're committed to delivering high quality services for your PR. Tell us about your goals and we'll map the fastest route.",
 };
