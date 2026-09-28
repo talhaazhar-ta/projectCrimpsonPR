@@ -138,7 +138,8 @@ export default function HeroSlider() {
             const secondary = resolveHref(slide.secondary.href);
             return (
               <SwiperSlide key={slide.id} className="cr-hero__slide">
-                <div className="row align-items-center g-4 g-lg-5">
+                {/* Faded-out slides stay in the DOM; inert keeps their links out of the tab order. */}
+                <div className="row align-items-center g-4 g-lg-5" inert={i !== active}>
                   <div className="col-lg-7">
                     <div className="cr-hero__copy">
                       <span className="cr-kicker cr-hero__anim" style={{ ["--d" as string]: 0 }}>{slide.kicker}</span>

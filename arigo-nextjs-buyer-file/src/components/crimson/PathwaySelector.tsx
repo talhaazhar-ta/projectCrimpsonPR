@@ -43,24 +43,28 @@ export default function PathwaySelector() {
           ))}
         </div>
 
-        <div className="cr-panel cr-reveal" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} key={p.id}>
-          <div className="row g-4 g-lg-5">
-            <div className="col-lg-5">
-              <h3 className="cr-h3">{p.title}</h3>
-              <p>{p.intro}</p>
-              <a href={p.cta.href} className="cr-btn cr-btn--primary mt-2">{p.cta.label}</a>
-            </div>
-            <div className="col-lg-4 col-md-7">
-              <div className="cr-mono cr-panel__label">Evidence it asks for</div>
-              <ul className="cr-checks">
-                {p.criteria.map((c) => <li key={c}>{c}</li>)}
-              </ul>
-            </div>
-            <div className="col-lg-3 col-md-5">
-              <div className="cr-mono cr-panel__label">How we help</div>
-              <ul className="cr-pills">
-                {p.services.map((s) => <li key={s}>{s}</li>)}
-              </ul>
+        {/* The reveal wrapper is static; only the inner panel is re-keyed. A re-keyed
+            `.cr-reveal` would be a new node the observer never sees, so it would stay hidden. */}
+        <div className="cr-reveal">
+          <div className="cr-panel" role="tabpanel" id={`panel-${p.id}`} aria-labelledby={`tab-${p.id}`} key={p.id}>
+            <div className="row g-4 g-lg-5">
+              <div className="col-lg-5">
+                <h3 className="cr-h3">{p.title}</h3>
+                <p>{p.intro}</p>
+                <a href={p.cta.href} className="cr-btn cr-btn--primary mt-2">{p.cta.label}</a>
+              </div>
+              <div className="col-lg-4 col-md-7">
+                <div className="cr-mono cr-panel__label">Evidence it asks for</div>
+                <ul className="cr-checks">
+                  {p.criteria.map((c) => <li key={c}>{c}</li>)}
+                </ul>
+              </div>
+              <div className="col-lg-3 col-md-5">
+                <div className="cr-mono cr-panel__label">How we help</div>
+                <ul className="cr-pills">
+                  {p.services.map((s) => <li key={s}>{s}</li>)}
+                </ul>
+              </div>
             </div>
           </div>
         </div>
