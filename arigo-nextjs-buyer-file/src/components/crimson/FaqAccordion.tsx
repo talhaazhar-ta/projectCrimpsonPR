@@ -1,6 +1,10 @@
-import { contact, EXTERNAL, faqs } from "@/data/crimson-home";
+import Link from "next/link";
+import { contact, EXTERNAL } from "@/data/crimson-home";
+import { featuredFaqs } from "@/data/crimson-faqs";
 
-export default function FaqAccordion() {
+type Faq = { q: string; a: string };
+
+export default function FaqAccordion({ items = featuredFaqs }: { items?: Faq[] }) {
   return (
     <section className="cr-section cr-faq" id="faqs" aria-labelledby="cr-faq-title">
       <div className="container">
@@ -15,7 +19,7 @@ export default function FaqAccordion() {
           </div>
           <div className="col-lg-8">
             <div className="cr-accordion" data-reveal-stagger>
-              {faqs.map((f, i) => (
+              {items.map((f, i) => (
                 <details key={f.q} open={i === 0} className="cr-reveal">
                   <summary>
                     <span>{f.q}</span>
@@ -25,6 +29,9 @@ export default function FaqAccordion() {
                 </details>
               ))}
             </div>
+            <p className="cr-faq__all cr-reveal">
+              <Link href="/faqs" className="cr-btn cr-btn--link">See all FAQs <span aria-hidden="true">→</span></Link>
+            </p>
           </div>
         </div>
       </div>

@@ -1,0 +1,77 @@
+"use client";
+import CrimsonShell from "@/components/crimson/CrimsonShell";
+import PageHero from "@/components/crimson/PageHero";
+import ContactForm from "@/components/crimson/ContactForm";
+import ProcessSteps from "@/components/crimson/ProcessSteps";
+import FaqAccordion from "@/components/crimson/FaqAccordion";
+import CtaBand from "@/components/crimson/CtaBand";
+import { contact, EXTERNAL } from "@/data/crimson-home";
+import { allFaqs } from "@/data/crimson-faqs";
+import { contactCta, contactFaqIds, contactHero, contactSteps, helpWith, contactStepsHead, replyNote } from "@/data/crimson-contact";
+
+const channels = [
+  { label: "Phone", value: contact.phone, href: contact.phoneHref, note: "Call us directly." },
+  { label: "WhatsApp", value: "Message us", href: contact.whatsappUrl, note: "Quick questions, any time zone.", external: true },
+  { label: "Email", value: contact.email, href: `mailto:${contact.email}`, note: "Send details of your case." },
+  { label: "Free consultation", value: "Book a 30-minute call", href: contact.consultUrl, note: "Walk through your case with us.", external: true },
+];
+
+const faqs = contactFaqIds
+  .map((id) => allFaqs.find((f) => f.id === id))
+  .filter((f): f is (typeof allFaqs)[number] => Boolean(f));
+
+export default function CrimsonContact() {
+  return (
+    <CrimsonShell>
+      <PageHero crumb="Contact" kicker={contactHero.kicker} title={contactHero.title} lead={contactHero.lead} />
+
+      <section className="cr-section cr-contact" aria-labelledby="cr-form-title">
+        <div className="container">
+          <div className="row g-4 g-lg-5">
+            <div className="col-lg-7">
+              <div className="cr-formcard cr-reveal">
+                <h2 id="cr-form-title" className="cr-h2">Send us a message</h2>
+                <p className="cr-sub">{replyNote} Tell us what you need and we will come back with a plan.</p>
+                <ContactForm />
+              </div>
+            </div>
+
+            <div className="col-lg-5">
+              <aside className="cr-reach" aria-label="Other ways to reach us">
+                <span className="cr-kicker cr-reveal">Reach us directly</span>
+                <ul className="cr-reach__list" data-reveal-stagger>
+                  {channels.map((c) => (
+                    <li key={c.label} className="cr-reveal">
+                      <span className="cr-mono">{c.label}</span>
+                      <a href={c.href} {...(c.external ? EXTERNAL : {})}>{c.value}</a>
+                      <p>{c.note}</p>
+                    </li>
+                  ))}
+                </ul>
+                <div className="cr-reach__help cr-reveal">
+                  <span className="cr-mono">What we help with</span>
+                  <ul>
+                    {helpWith.map((h) => (
+                      <li key={h.what}><strong>{h.what}</strong> for {h.for}</li>
+                    ))}
+                  </ul>
+                </div>
+                <ul className="cr-reach__social cr-reveal" aria-label="Social media">
+                  {contact.socials.map((s) => (
+                    <li key={s.label}>
+                      <a href={s.href} {...EXTERNAL} aria-label={`${s.label} (opens in a new tab)`}><i className={s.icon} aria-hidden="true" /></a>
+                    </li>
+                  ))}
+                </ul>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <ProcessSteps items={contactSteps} kicker={contactStepsHead.kicker} title={contactStepsHead.title} />
+      <FaqAccordion items={faqs} />
+      <CtaBand kicker={contactCta.kicker} title={contactCta.title} text={contactCta.text} showOrder={false} />
+    </CrimsonShell>
+  );
+}

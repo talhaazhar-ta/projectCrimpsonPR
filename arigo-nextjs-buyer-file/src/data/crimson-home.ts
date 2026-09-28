@@ -8,6 +8,7 @@ export const contact = {
   email: "hello@thecrimsonpr.com",
   consultUrl: "https://calendly.com/hello-thecrimsonpr/30min",
   orderUrl: `${SITE}/media-pr-articles/`,
+  whatsappUrl: "https://wa.me/13057652189",
   socials: [
     { label: "LinkedIn", icon: "fab fa-linkedin-in", href: "https://www.linkedin.com/company/the-crimson-pr" },
     { label: "Facebook", icon: "fab fa-facebook-f", href: "https://facebook.com/" },
@@ -56,11 +57,11 @@ export const services = [
 
 export const navItems = [
   { label: "Home", href: "/" },
-  { label: "About", href: `${SITE}/about/` },
+  { label: "About", href: "/about" },
   { label: "Services", href: `${SITE}/service/`, children: services.map(({ title, href }) => ({ label: title, href })) },
   { label: "Insights", href: `${SITE}/blog/` },
-  { label: "FAQs", href: `${SITE}/faqs/` },
-  { label: "Contact", href: `${SITE}/contact/` },
+  { label: "FAQs", href: "/faqs" },
+  { label: "Contact", href: "/contact" },
 ];
 
 // Sliced from the original site's logos-pub.png (public/assets/img/crimson/outlets/).
@@ -241,34 +242,6 @@ export const testimonials = [
     name: "Preston Tanner",
     role: "Business Owner",
     visa: "E-2",
-  },
-];
-
-// TODO(client): review FAQ answers before launch.
-export const faqs = [
-  {
-    q: "How quickly can I get published?",
-    a: "Most media placements go live within 3 business days of approving your article. Timelines for scientific journals depend on each journal's review process.",
-  },
-  {
-    q: "Is coverage guaranteed?",
-    a: "Yes. If we can't secure the agreed placement, you get your money back.",
-  },
-  {
-    q: "Which visa categories do you support?",
-    a: "We build evidence for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitions, as well as academic and talent-based visas.",
-  },
-  {
-    q: "Will the articles count as evidence for USCIS?",
-    a: "We focus on outlets and formats that are commonly submitted as evidence, such as published material about you in major or trade media. Your immigration attorney decides how to present it in your petition.",
-  },
-  {
-    q: "Do you work with my immigration attorney?",
-    a: "Yes. We regularly coordinate with attorneys so the articles, publications and business plan fit the overall petition strategy.",
-  },
-  {
-    q: "Are you a law firm?",
-    a: "No. The Crimson PR is a PR and publishing agency. We don't provide legal advice or represent you before USCIS.",
   },
 ];
 

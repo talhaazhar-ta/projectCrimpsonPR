@@ -5,6 +5,12 @@ const nextConfig: NextConfig = {
   // address (e.g. testing on a phone). Without this, Next blocks the scripts
   // and animations/carousels silently don't run.
   allowedDevOrigins: ["127.0.0.1", "192.168.100.226"],
+  async redirects() {
+    return [
+      { source: "/faq", destination: "/faqs", permanent: true },
+      { source: "/contact-us", destination: "/contact", permanent: true },
+    ];
+  },
 };
 
 export default nextConfig;

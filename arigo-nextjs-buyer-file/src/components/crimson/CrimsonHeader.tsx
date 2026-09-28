@@ -2,12 +2,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { contact, EXTERNAL, navItems } from "@/data/crimson-home";
 import { useFocusTrap, useScrollHeader } from "./hooks";
 
 const DESKTOP = "(min-width: 1200px)";
 
 export default function CrimsonHeader() {
+  const pathname = usePathname();
   const { scrolled, hidden } = useScrollHeader(160);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [subOpen, setSubOpen] = useState(false);
@@ -96,7 +98,7 @@ export default function CrimsonHeader() {
                   </li>
                 ) : (
                   <li key={item.label}>
-                    <a href={item.href} aria-current={item.href === "/" ? "page" : undefined}>{item.label}</a>
+                    <a href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</a>
                   </li>
                 ),
               )}
@@ -154,7 +156,7 @@ export default function CrimsonHeader() {
                     </ul>
                   </>
                 ) : (
-                  <a href={item.href} onClick={closeDrawer}>{item.label}</a>
+                  <a href={item.href} onClick={closeDrawer} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</a>
                 )}
               </li>
             ))}

@@ -1,5 +1,5 @@
 "use client";
-import CrimsonHeader from "@/components/crimson/CrimsonHeader";
+import CrimsonShell from "@/components/crimson/CrimsonShell";
 import HeroSlider from "@/components/crimson/HeroSlider";
 import LogoMarquee from "@/components/crimson/LogoMarquee";
 import PathwaySelector from "@/components/crimson/PathwaySelector";
@@ -14,37 +14,24 @@ import Testimonials from "@/components/crimson/Testimonials";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import Insights from "@/components/crimson/Insights";
 import CtaBand from "@/components/crimson/CtaBand";
-import CrimsonFooter from "@/components/crimson/CrimsonFooter";
-import BackToTop from "@/components/crimson/BackToTop";
-import { useReveal } from "@/components/crimson/hooks";
 
-// Scroll reveals come from `useReveal`; the template's Wrapper (wowjs, custom
-// cursor, GSAP text effects) is intentionally not used on this page.
 export default function CrimsonHome() {
-  useReveal();
-
   return (
-    <div className="cr-page">
-      <a href="#main" className="cr-skip">Skip to content</a>
-      <CrimsonHeader />
-      <main id="main" tabIndex={-1}>
-        <HeroSlider />
-        <LogoMarquee />
-        <PathwaySelector />
-        <MediaOutlets />
-        <ServicesIndex />
-        <StatsBand />
-        <ProcessSteps />
-        <BusinessPlans />
-        <SciencePublications />
-        <ProfileDevelopment />
-        <Testimonials />
-        <FaqAccordion />
-        <Insights />
-        <CtaBand />
-      </main>
-      <CrimsonFooter />
-      <BackToTop />
-    </div>
+    <CrimsonShell>
+      <HeroSlider />
+      <LogoMarquee />
+      <PathwaySelector />
+      <MediaOutlets />
+      <ServicesIndex />
+      <StatsBand />
+      <ProcessSteps />
+      <BusinessPlans />
+      <SciencePublications />
+      <ProfileDevelopment />
+      <Testimonials />
+      <FaqAccordion />
+      <Insights />
+      <CtaBand />
+    </CrimsonShell>
   );
 }
