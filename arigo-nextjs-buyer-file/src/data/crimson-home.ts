@@ -55,13 +55,34 @@ export const services = [
   },
 ];
 
-export const navItems = [
+export type NavLink = { label: string; href: string };
+// A parent with `href` is a link plus a submenu toggle; without it (Support) it is a toggle only.
+export type NavItem = { label: string; href?: string; children?: NavLink[] };
+
+// Same labels, order and grouping as the original site's primary menu.
+export const navItems: NavItem[] = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about" },
-  { label: "Services", href: `${SITE}/service/`, children: services.map(({ title, href }) => ({ label: title, href })) },
-  { label: "Insights", href: `${SITE}/blog/` },
-  { label: "FAQs", href: "/faqs" },
-  { label: "Contact", href: "/contact" },
+  {
+    label: "Service",
+    href: `${SITE}/service/`,
+    children: [
+      { label: "Ebook", href: `${SITE}/ebook/` },
+      { label: "Media PR Articles", href: `${SITE}/media-pr-articles/` },
+      { label: "Scientific Publications", href: `${SITE}/scientific-publications/` },
+      { label: "Citations", href: `${SITE}/citations/` },
+      { label: "Business Plan", href: `${SITE}/business-plan/` },
+      { label: "Influencer Marketing", href: `${SITE}/influencer-marketing/` },
+    ],
+  },
+  {
+    label: "Support",
+    children: [
+      { label: "Blog & News", href: `${SITE}/blog/` },
+      { label: "FAQs", href: "/faqs" },
+      { label: "Contact Us", href: "/contact" },
+    ],
+  },
 ];
 
 // Sliced from the original site's logos-pub.png (public/assets/img/crimson/outlets/).

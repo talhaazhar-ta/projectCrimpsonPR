@@ -3,19 +3,31 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { contact, EXTERNAL, navItems } from "@/data/crimson-home";
+import { contact, EXTERNAL, navItems, type NavItem } from "@/data/crimson-home";
 import { useFocusTrap, useScrollHeader } from "./hooks";
 
 const DESKTOP = "(min-width: 1200px)";
+
+const subId = (item: NavItem) => `cr-sub-${item.label.toLowerCase().replace(/\W+/g, "-")}`;
+const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
+const isCurrent = (href: string | undefined, pathname: string) => !!href && trim(href) === trim(pathname);
+// A parent counts as current when one of its own pages is open (e.g. Support on /faqs).
+const hasCurrentChild = (item: NavItem, pathname: string) => !!item.children?.some((c) => isCurrent(c.href, pathname));
 
 export default function CrimsonHeader() {
   const pathname = usePathname();
   const { scrolled, hidden } = useScrollHeader(160);
   const [drawerOpen, setDrawerOpen] = useState(false);
-  const [subOpen, setSubOpen] = useState(false);
-  const [drawerSubOpen, setDrawerSubOpen] = useState(false);
+  const [subOpen, setSubOpen] = useState<string | null>(null);
+  const [drawerSubOpen, setDrawerSubOpen] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
-  const subRef = useRef<HTMLLIElement | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+
+  // Open the drawer with the section that holds the current page already expanded.
+  const openDrawer = () => {
+    setDrawerSubOpen(navItems.find((i) => hasCurrentChild(i, pathname))?.label ?? null);
+    setDrawerOpen(true);
+  };
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
   useFocusTrap(panelRef, drawerOpen, closeDrawer);
@@ -36,16 +48,17 @@ export default function CrimsonHeader() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  // Desktop dropdown: close on outside click or Escape.
+  // Desktop dropdowns: one open at a time; close on outside click or Escape.
   useEffect(() => {
     if (!subOpen) return;
+    const openLi = () => navRef.current?.querySelector<HTMLElement>(".has-sub.is-open");
     const onDown = (e: PointerEvent) => {
-      if (!subRef.current?.contains(e.target as Node)) setSubOpen(false);
+      if (!openLi()?.contains(e.target as Node)) setSubOpen(null);
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setSubOpen(false);
-        subRef.current?.querySelector<HTMLButtonElement>(".cr-sub-toggle")?.focus();
+        openLi()?.querySelector<HTMLButtonElement>("button")?.focus();
+        setSubOpen(null);
       }
     };
     document.addEventListener("pointerdown", onDown);
@@ -68,40 +81,48 @@ export default function CrimsonHeader() {
         </div>
       </div>
 
-      <header className={`cr-header ${scrolled ? "is-scrolled" : ""} ${hidden && !drawerOpen && !subOpen ? "is-hidden" : ""}`}>
+      <header className={`cr-header ${scrolled ? "is-scrolled" : ""} ${hidden && !drawerOpen && subOpen === null ? "is-hidden" : ""}`}>
         <div className="container cr-nav__inner">
           <Link href="/" className="cr-logo" aria-label="The Crimson PR — home">
             <Image src="/assets/img/crimson/logo-new-sm.png" alt="The Crimson PR" width={400} height={125} priority sizes="160px" />
           </Link>
 
-          <nav aria-label="Main" className="cr-nav__menu">
+          <nav aria-label="Main" className="cr-nav__menu" ref={navRef}>
             <ul>
-              {navItems.map((item) =>
-                item.children ? (
-                  <li key={item.label} ref={subRef} className={`has-sub ${subOpen ? "is-open" : ""}`}>
-                    <a href={item.href}>{item.label}</a>
-                    <button
-                      type="button"
-                      className="cr-sub-toggle"
-                      aria-expanded={subOpen}
-                      aria-controls="cr-services-menu"
-                      aria-label={`${item.label} submenu`}
-                      onClick={() => setSubOpen((o) => !o)}
-                    >
-                      <i className="fas fa-chevron-down" aria-hidden="true" />
-                    </button>
-                    <ul className="cr-dropdown" id="cr-services-menu">
+              {navItems.map((item) => {
+                const current = isCurrent(item.href, pathname);
+                if (!item.children) {
+                  return (
+                    <li key={item.label}>
+                      <a href={item.href} aria-current={current ? "page" : undefined}>{item.label}</a>
+                    </li>
+                  );
+                }
+                const id = subId(item);
+                const open = subOpen === item.label;
+                const toggle = () => setSubOpen(open ? null : item.label);
+                return (
+                  <li key={item.label} className={`has-sub ${open ? "is-open" : ""} ${hasCurrentChild(item, pathname) ? "has-current" : ""}`}>
+                    {item.href ? (
+                      <>
+                        <a href={item.href} aria-current={current ? "page" : undefined}>{item.label}</a>
+                        <button type="button" className="cr-sub-toggle" aria-expanded={open} aria-controls={id} aria-label={`${item.label} submenu`} onClick={toggle}>
+                          <i className="fas fa-chevron-down" aria-hidden="true" />
+                        </button>
+                      </>
+                    ) : (
+                      <button type="button" className="cr-sub-label" aria-expanded={open} aria-controls={id} onClick={toggle}>
+                        {item.label} <i className="fas fa-chevron-down" aria-hidden="true" />
+                      </button>
+                    )}
+                    <ul className="cr-dropdown" id={id}>
                       {item.children.map((c) => (
-                        <li key={c.label}><a href={c.href}>{c.label}</a></li>
+                        <li key={c.label}><a href={c.href} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a></li>
                       ))}
                     </ul>
                   </li>
-                ) : (
-                  <li key={item.label}>
-                    <a href={item.href} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</a>
-                  </li>
-                ),
-              )}
+                );
+              })}
             </ul>
           </nav>
 
@@ -115,7 +136,7 @@ export default function CrimsonHeader() {
             aria-label="Open menu"
             aria-expanded={drawerOpen}
             aria-controls="cr-drawer"
-            onClick={() => setDrawerOpen(true)}
+            onClick={openDrawer}
           >
             <span /><span /><span />
           </button>
@@ -132,34 +153,43 @@ export default function CrimsonHeader() {
             </button>
           </div>
           <ul className="cr-drawer__list">
-            {navItems.map((item) => (
-              <li key={item.label}>
-                {item.children ? (
-                  <>
-                    <div className="cr-drawer__row">
-                      <a href={item.href} onClick={closeDrawer}>{item.label}</a>
-                      <button
-                        type="button"
-                        className="cr-drawer__toggle"
-                        aria-expanded={drawerSubOpen}
-                        aria-controls="cr-drawer-services"
-                        aria-label={`${item.label} submenu`}
-                        onClick={() => setDrawerSubOpen((o) => !o)}
-                      >
+            {navItems.map((item) => {
+              const current = isCurrent(item.href, pathname);
+              if (!item.children) {
+                return (
+                  <li key={item.label}>
+                    <a href={item.href} onClick={closeDrawer} aria-current={current ? "page" : undefined}>{item.label}</a>
+                  </li>
+                );
+              }
+              const id = `${subId(item)}-drawer`;
+              const open = drawerSubOpen === item.label;
+              const toggle = () => setDrawerSubOpen(open ? null : item.label);
+              return (
+                <li key={item.label}>
+                  <div className="cr-drawer__row">
+                    {item.href ? (
+                      <>
+                        <a href={item.href} onClick={closeDrawer} aria-current={current ? "page" : undefined}>{item.label}</a>
+                        <button type="button" className="cr-drawer__toggle" aria-expanded={open} aria-controls={id} aria-label={`${item.label} submenu`} onClick={toggle}>
+                          <i className="fas fa-chevron-down" aria-hidden="true" />
+                        </button>
+                      </>
+                    ) : (
+                      <button type="button" className="cr-drawer__label" aria-expanded={open} aria-controls={id} onClick={toggle}>
+                        {item.label}
                         <i className="fas fa-chevron-down" aria-hidden="true" />
                       </button>
-                    </div>
-                    <ul id="cr-drawer-services" className={drawerSubOpen ? "is-open" : ""} hidden={!drawerSubOpen}>
-                      {item.children.map((c) => (
-                        <li key={c.label}><a href={c.href} onClick={closeDrawer}>{c.label}</a></li>
-                      ))}
-                    </ul>
-                  </>
-                ) : (
-                  <a href={item.href} onClick={closeDrawer} aria-current={item.href === pathname ? "page" : undefined}>{item.label}</a>
-                )}
-              </li>
-            ))}
+                    )}
+                  </div>
+                  <ul id={id} className={open ? "is-open" : ""} hidden={!open}>
+                    {item.children.map((c) => (
+                      <li key={c.label}><a href={c.href} onClick={closeDrawer} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a></li>
+                    ))}
+                  </ul>
+                </li>
+              );
+            })}
           </ul>
           <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary w-100">Book a free consultation</a>
           <div className="cr-drawer__contact">
