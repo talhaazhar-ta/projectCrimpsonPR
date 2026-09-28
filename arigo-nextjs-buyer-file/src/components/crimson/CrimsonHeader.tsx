@@ -117,7 +117,10 @@ export default function CrimsonHeader() {
                     )}
                     <ul className="cr-dropdown" id={id}>
                       {item.children.map((c) => (
-                        <li key={c.label}><a href={c.href} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a></li>
+                        <li key={c.label}>
+                          {/* Same-page anchors (e.g. /service#citations) don't reload, so close the menu here. */}
+                          <a href={c.href} onClick={() => setSubOpen(null)} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a>
+                        </li>
                       ))}
                     </ul>
                   </li>

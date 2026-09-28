@@ -33,7 +33,7 @@ export default function BusinessPlans() {
                 </div>
               ))}
             </div>
-            <a href="https://thecrimsonpr.com/business-plan/" className="cr-btn cr-btn--primary mt-4 cr-reveal">Get a business plan</a>
+            <a href="/contact?service=business-plan" className="cr-btn cr-btn--primary mt-4 cr-reveal">Get a business plan</a>
           </div>
         </div>
       </div>

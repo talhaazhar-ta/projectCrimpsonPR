@@ -7,7 +7,7 @@ export const contact = {
   phoneHref: "tel:+13057652189",
   email: "hello@thecrimsonpr.com",
   consultUrl: "https://calendly.com/hello-thecrimsonpr/30min",
-  orderUrl: `${SITE}/media-pr-articles/`,
+  orderUrl: "/contact?service=media-pr-articles",
   whatsappUrl: "https://wa.me/13057652189",
   socials: [
     { label: "LinkedIn", icon: "fab fa-linkedin-in", href: "https://www.linkedin.com/company/the-crimson-pr" },
@@ -21,37 +21,37 @@ export const services = [
     no: "01",
     title: "Media PR Articles",
     text: "Placements in leading news and trade outlets, giving you verifiable press for O-1, EB-1 and EB-2 NIW evidence.",
-    href: `${SITE}/media-pr-articles/`,
+    href: "/service#media-pr-articles",
   },
   {
     no: "02",
     title: "Scientific Publications",
     text: "Support to publish your research in indexed journals and conferences as proof of scholarly authorship.",
-    href: `${SITE}/scientific-publications/`,
+    href: "/service#scientific-publications",
   },
   {
     no: "03",
     title: "Citations",
     text: "Grow the visibility and citation record of your published work across Google Scholar and Semantic Scholar.",
-    href: `${SITE}/citations/`,
+    href: "/service#citations",
   },
   {
     no: "04",
     title: "Business Plans",
     text: "USCIS-ready business plans for EB-2 NIW, E-2 and L-1, with a compelling narrative and sound financials.",
-    href: `${SITE}/business-plan/`,
+    href: "/service#business-plan",
   },
   {
     no: "05",
     title: "Influencer Marketing",
     text: "Amplify your profile through credible voices in your industry to build reach and recognition.",
-    href: `${SITE}/influencer-marketing/`,
+    href: "/service#influencer-marketing",
   },
   {
     no: "06",
     title: "Ebook",
     text: "Author a professionally written ebook that positions you as an authority in your field.",
-    href: `${SITE}/ebook/`,
+    href: "/service#ebook",
   },
 ];
 
@@ -67,12 +67,12 @@ export const navItems: NavItem[] = [
     label: "Service",
     href: "/service",
     children: [
-      { label: "Ebook", href: `${SITE}/ebook/` },
-      { label: "Media PR Articles", href: `${SITE}/media-pr-articles/` },
-      { label: "Scientific Publications", href: `${SITE}/scientific-publications/` },
-      { label: "Citations", href: `${SITE}/citations/` },
-      { label: "Business Plan", href: `${SITE}/business-plan/` },
-      { label: "Influencer Marketing", href: `${SITE}/influencer-marketing/` },
+      { label: "Ebook", href: "/service#ebook" },
+      { label: "Media PR Articles", href: "/service#media-pr-articles" },
+      { label: "Scientific Publications", href: "/service#scientific-publications" },
+      { label: "Citations", href: "/service#citations" },
+      { label: "Business Plan", href: "/service#business-plan" },
+      { label: "Influencer Marketing", href: "/service#influencer-marketing" },
     ],
   },
   {
@@ -130,7 +130,7 @@ export const heroSlides = [
     kicker: "Trusted by founders, executives & global professionals",
     title: "Scientific publications for academia and talent-based visas",
     text: "Evidence of your authorship of scholarly articles in professional or major trade publications and other major media.",
-    primary: { label: "Get publications", href: `${SITE}/scientific-publications/` },
+    primary: { label: "Get publications", href: "/contact?service=scientific-publications" },
     secondary: { label: "Book a free consultation", href: "consult" },
     visual: "academia",
   },
@@ -167,7 +167,7 @@ export const pathways = [
       "Leading or critical role for distinguished organizations",
     ],
     services: ["Media PR Articles", "Scientific Publications", "Citations"],
-    cta: { label: "Plan my O-1 / EB-1 evidence", href: `${SITE}/media-pr-articles/` },
+    cta: { label: "Plan my O-1 / EB-1 evidence", href: "/contact?service=media-pr-articles" },
   },
   {
     id: "eb2-niw",
@@ -181,7 +181,7 @@ export const pathways = [
       "Benefit of waiving the job-offer requirement",
     ],
     services: ["Business Plans", "Media PR Articles", "Scientific Publications"],
-    cta: { label: "Build my NIW case", href: `${SITE}/business-plan/` },
+    cta: { label: "Build my NIW case", href: "/contact?service=business-plan" },
   },
   {
     id: "e2-l1",
@@ -195,7 +195,7 @@ export const pathways = [
       "Marginality test (E-2) and qualifying relationship (L-1)",
     ],
     services: ["Business Plans"],
-    cta: { label: "Get my business plan", href: `${SITE}/business-plan/` },
+    cta: { label: "Get my business plan", href: "/contact?service=business-plan" },
   },
   {
     id: "academic",
@@ -209,7 +209,7 @@ export const pathways = [
       "Recognition of your work beyond your institution",
     ],
     services: ["Scientific Publications", "Citations", "Ebook"],
-    cta: { label: "Grow my publication record", href: `${SITE}/scientific-publications/` },
+    cta: { label: "Grow my publication record", href: "/contact?service=scientific-publications" },
   },
 ];
 

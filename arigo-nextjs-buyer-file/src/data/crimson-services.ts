@@ -6,7 +6,6 @@
 // TODO(client): the Influencer Marketing and Ebook source pages were copies of the Scientific Publications
 // page, so their copy below is new and needs a review.
 import { featuredFaqs } from "./crimson-faqs";
-import { siteUrl } from "./crimson-home";
 
 export const servicesHero = {
   kicker: "PR for visas, academia and business",
@@ -53,8 +52,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "Will you also write the articles for me?",
       a: "Yes. Our packages include the writing and the publishing on your behalf.",
     },
-    href: `${siteUrl}/media-pr-articles/`,
-    cta: "See media PR articles",
+    href: "/contact?service=media-pr-articles",
+    cta: "Get published in the media",
     figure: "outlets",
   },
   {
@@ -76,8 +75,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "Will my articles show in my Google Scholar profile?",
       a: "Yes. We help set up your profile and index the articles, but indexing takes about 2 to 3 months.",
     },
-    href: `${siteUrl}/scientific-publications/`,
-    cta: "See scientific publications",
+    href: "/contact?service=scientific-publications",
+    cta: "Get published in a journal",
     images: [
       { src: "/assets/img/crimson/ieee.png", alt: "IEEE", width: 200, height: 90 },
       { src: "/assets/img/crimson/springer.png", alt: "Springer", width: 200, height: 90 },
@@ -103,8 +102,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "How many citations can you get me?",
       a: "As many as you need. We can get you 100 citations and more.",
     },
-    href: `${siteUrl}/citations/`,
-    cta: "See citations",
+    href: "/contact?service=citations",
+    cta: "Grow my citations",
     images: [
       { src: "/assets/img/crimson/ss.png", alt: "Semantic Scholar", width: 200, height: 90 },
       { src: "/assets/img/crimson/googlesc.png", alt: "Google Scholar", width: 200, height: 90 },
@@ -129,8 +128,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "Can you write a business plan for any industry?",
       a: "Yes. We have experts from all industries and we write your plan for your industry.",
     },
-    href: `${siteUrl}/business-plan/`,
-    cta: "See business plans",
+    href: "/contact?service=business-plan",
+    cta: "Get my business plan",
     figure: "book",
   },
   {
@@ -152,8 +151,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "Do I need this alongside media articles?",
       a: "Not always. Book a free consultation and we will tell you which mix fits your case.",
     },
-    href: `${siteUrl}/influencer-marketing/`,
-    cta: "See influencer marketing",
+    href: "/contact?service=influencer-marketing",
+    cta: "Start influencer marketing",
   },
   {
     id: "ebook",
@@ -174,8 +173,8 @@ export const serviceDetails: ServiceDetail[] = [
       q: "Do I have to write the ebook myself?",
       a: "No. We write it with you, based on your expertise and your goals.",
     },
-    href: `${siteUrl}/ebook/`,
-    cta: "See the ebook service",
+    href: "/contact?service=ebook",
+    cta: "Publish my ebook",
   },
 ];
 

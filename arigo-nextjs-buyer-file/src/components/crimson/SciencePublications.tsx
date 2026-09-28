@@ -33,7 +33,7 @@ export default function SciencePublications() {
 
         <div className="cr-science__foot cr-reveal">
           <p className="cr-mono">300+ scientific publications supported</p>
-          <a href="https://thecrimsonpr.com/scientific-publications/" className="cr-btn cr-btn--outline">Get publications</a>
+          <a href="/contact?service=scientific-publications" className="cr-btn cr-btn--outline">Get publications</a>
         </div>
       </div>
     </section>

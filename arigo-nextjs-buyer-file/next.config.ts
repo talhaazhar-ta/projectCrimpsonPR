@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
     return [
       { source: "/faq", destination: "/faqs", permanent: true },
       { source: "/contact-us", destination: "/contact", permanent: true },
+      // Old per-service pages now live as sections of /service.
+      ...["ebook", "media-pr-articles", "scientific-publications", "citations", "business-plan", "influencer-marketing"].map(
+        (slug) => ({ source: `/${slug}`, destination: `/service#${slug}`, permanent: true }),
+      ),
     ];
   },
 };
