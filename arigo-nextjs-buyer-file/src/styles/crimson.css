@@ -967,6 +967,72 @@ html:has(.cr-page) body { background: #F7F3EC; }
 .cr-reach__social a { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid var(--cr-ink); border-radius: 50%; color: var(--cr-ink) !important; font-size: 15px; }
 @media (hover: hover) { .cr-reach__social a:hover { background: var(--cr-ink); color: var(--cr-paper) !important; } }
 
+/* ---------- Service page ---------- */
+.cr-svc-jump { background: var(--cr-paper); border-block: 1px solid var(--cr-rule); }
+.cr-svc-jump ol {
+  display: flex; gap: 6px 28px; margin: 0; padding: 3px 0; list-style: none;
+  overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+}
+.cr-svc-jump ol::-webkit-scrollbar { display: none; }
+.cr-svc-jump li { flex: none; }
+.cr-svc-jump a {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 52px; white-space: nowrap;
+  font-size: 15px; font-weight: 500; color: var(--cr-ink) !important; text-decoration: none;
+  background: linear-gradient(var(--cr-crimson), var(--cr-crimson)) no-repeat 0 100% / 0 2px;
+  transition: background-size .3s var(--cr-ease), color .2s;
+}
+.cr-svc-jump a .cr-mono { font-size: 13px; font-weight: 700; color: var(--cr-crimson); }
+@media (hover: hover) {
+  .cr-svc-jump a:hover { color: var(--cr-crimson) !important; background-size: 100% 2px; }
+}
+@media (min-width: 1200px) { .cr-svc-jump ol { justify-content: space-between; } }
+
+.cr-svc--alt { background: var(--cr-paper); border-block: 1px solid var(--cr-rule); }
+.cr-svc__no {
+  display: block; margin-bottom: 16px; font-family: var(--cr-serif); font-size: 32px; line-height: 1;
+  font-weight: 600; color: var(--cr-crimson);
+}
+.cr-svc__prose { margin-bottom: 32px; }
+.cr-svc__prose p:first-child { font-size: clamp(18px, 1.6vw, 20px); }
+.cr-svc__checks { max-width: 40em; margin: 0 0 36px; padding: 0; list-style: none; }
+.cr-svc .cr-hero__actions { margin-bottom: 0; }
+
+.cr-svc__side { display: grid; gap: 32px; }
+/* Sticky only when the column fits the viewport, otherwise its bottom would be unreachable. */
+@media (min-width: 992px) and (min-height: 800px) {
+  .cr-svc__side { position: sticky; top: calc(var(--cr-header-h) + 32px); }
+}
+
+.cr-svc__figure { margin: 0; padding: 20px; background: #fff; border: 1px solid var(--cr-rule); border-top: 3px solid var(--cr-crimson); border-radius: var(--cr-radius); }
+.cr-svc__figure img { display: block; width: 100%; height: auto; }
+.cr-svc__figure figcaption { margin-top: 14px; text-align: center; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--cr-ink-3); }
+
+.cr-svc__logos {
+  display: grid; grid-template-columns: repeat(var(--n, 3), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none;
+  background: #fff; border: 1px solid var(--cr-rule); border-top: 3px solid var(--cr-crimson); border-radius: var(--cr-radius);
+}
+.cr-svc__logos li { display: flex; align-items: center; justify-content: center; padding: 22px 12px; }
+.cr-svc__logos li + li { border-left: 1px solid var(--cr-rule); }
+.cr-svc__logos img { display: block; width: 100%; max-width: 130px; height: auto; }
+
+.cr-svc__book { max-width: 240px; margin: 0 auto; }
+
+.cr-svc__mark {
+  display: grid; align-content: center; gap: 12px; min-height: 200px; padding: 28px;
+  background: var(--cr-crimson-tint); border: 1px solid var(--cr-rule); border-top: 3px solid var(--cr-crimson); border-radius: var(--cr-radius);
+}
+.cr-svc__mark span { font-family: var(--cr-serif); font-size: clamp(64px, 8vw, 96px); line-height: 1; font-weight: 600; color: var(--cr-crimson); }
+.cr-svc__mark em { font-style: normal; font-size: 15px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--cr-ink-2); }
+
+.cr-svc__qa { margin: 0; padding: 4px 0 4px 20px; border-left: 3px solid var(--cr-crimson); }
+.cr-svc__qa p { margin: 0; font-size: 16px; }
+.cr-svc__qa .cr-svc__q { margin-bottom: 6px; font-family: var(--cr-serif); font-size: 19px; line-height: 1.35; font-weight: 600; color: var(--cr-ink); }
+
+@media (max-width: 575px) {
+  .cr-svc__logos li { padding: 16px 8px; }
+  .cr-svc__figure { padding: 14px; }
+}
+
 /* ---------- Very wide screens ---------- */
 @media (min-width: 1920px) { .cr-page { font-size: 18px; } }
 

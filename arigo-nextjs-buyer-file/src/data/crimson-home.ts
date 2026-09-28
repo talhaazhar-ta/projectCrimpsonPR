@@ -65,7 +65,7 @@ export const navItems: NavItem[] = [
   { label: "About", href: "/about" },
   {
     label: "Service",
-    href: `${SITE}/service/`,
+    href: "/service",
     children: [
       { label: "Ebook", href: `${SITE}/ebook/` },
       { label: "Media PR Articles", href: `${SITE}/media-pr-articles/` },
