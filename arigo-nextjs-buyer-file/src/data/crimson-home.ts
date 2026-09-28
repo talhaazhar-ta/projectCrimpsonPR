@@ -129,8 +129,8 @@ export const heroSlides = [
   },
   {
     id: "academia",
-    kicker: "Trusted by founders, executives & global professionals",
-    title: "Scientific publications for academia and talent-based visas",
+    kicker: "For researchers & academics",
+    title: "Scientific publications for talent-based visas",
     text: "Evidence of your authorship of scholarly articles in professional or major trade publications and other major media.",
     primary: { label: "Get publications", href: "/contact?service=scientific-publications" },
     secondary: { label: "Book a free consultation", href: "consult" },

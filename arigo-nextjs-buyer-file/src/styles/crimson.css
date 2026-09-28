@@ -275,11 +275,23 @@ html:has(.cr-page) body { background: #F7F3EC; }
 .cr-drawer__contact a { padding: 8px 0; word-break: break-word; }
 
 /* ---------- Hero slider ---------- */
-.cr-hero { padding-block: clamp(40px, 6vw, 80px) clamp(48px, 6vw, 80px); position: relative; }
+/* Every slide visual is drawn into one fixed "stage" (--stage-h), so all slides
+   share one height: no dead space under shorter slides, and the controls never
+   move when the slide changes (unlike Swiper autoHeight). */
+.cr-hero {
+  --stage-h: 500px; --clip-step: 142px;
+  padding-block: clamp(40px, 6vw, 80px) clamp(48px, 6vw, 80px); position: relative;
+}
 .cr-hero__swiper { overflow: hidden; }
-.cr-hero__slide { height: auto; background: var(--cr-ivory); }
+.cr-hero__slide { display: flex; height: auto; background: var(--cr-ivory); }
+.cr-hero__row { flex: 1 1 auto; min-width: 0; }
 .cr-hero__copy { padding-block: 12px; }
-.cr-hero__visual { display: flex; justify-content: center; -webkit-user-select: none; user-select: none; }
+.cr-hero__copy .cr-lead { max-width: 56ch; }
+.cr-hero__visual {
+  display: flex; justify-content: center; align-items: center;
+  height: var(--stage-h); min-width: 0;
+  -webkit-user-select: none; user-select: none;
+}
 .cr-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 32px; margin-bottom: 8px; }
 
 /* Slide content transitions in when its slide becomes active (only after Swiper init). */
@@ -311,10 +323,10 @@ html:has(.cr-page) body { background: #F7F3EC; }
   .cr-hero__arrows .cr-round-btn { width: 44px; height: 44px; }
 }
 
-/* Visual 1: clippings */
-.cr-clips { position: relative; width: 100%; height: 548px; max-width: 460px; margin-bottom: 32px; }
+/* Visual 1: clippings (room kept at the bottom for the seal) */
+.cr-clips { position: relative; width: 100%; max-width: 460px; height: calc(100% - 28px); margin-bottom: 28px; }
 .cr-clip {
-  position: absolute; left: calc(var(--i) * 28px); top: calc(var(--i) * 166px);
+  position: absolute; left: calc(var(--i) * 28px); top: calc(var(--i) * var(--clip-step));
   width: calc(100% - 56px);
   background: var(--cr-paper); border: 1px solid var(--cr-rule);
   padding: 22px 24px 20px; transform: rotate(var(--tilt));
@@ -325,11 +337,15 @@ html:has(.cr-page) body { background: #F7F3EC; }
 .cr-clip__mast {
   font-family: var(--cr-serif); font-weight: 700; font-size: 20px; letter-spacing: -.01em;
   padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid var(--cr-ink); text-align: center;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
 }
 .cr-clip__kicker { color: var(--cr-crimson); font-size: 10px; margin-bottom: 6px; }
 .cr-clip__head { font-family: var(--cr-serif); font-size: 20px; line-height: 1.25; margin-bottom: 12px; padding-right: 8px; }
 .cr-clip__lines { display: grid; gap: 7px; }
 .cr-clip:not(:last-of-type) .cr-clip__lines { display: none; }
+/* The next card covers everything below one line, so don't show a half-cut second line. */
+.cr-clip:not(:last-of-type) .cr-clip__head { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cr-clip:last-of-type .cr-clip__head { padding-right: 72px; } /* clear of the seal */
 .cr-clip__lines span { height: 6px; background: #E9E3D8; border-radius: 2px; }
 .cr-clip__lines span:nth-child(2) { width: 88%; }
 .cr-clip__lines span:nth-child(3) { width: 64%; }
@@ -343,19 +359,32 @@ html:has(.cr-page) body { background: #F7F3EC; }
 }
 .cr-seal strong { font-family: var(--cr-serif); font-size: 34px; line-height: 1; font-weight: 500; letter-spacing: 0; }
 
-/* Visual 2: logo wall */
-.cr-hero-logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 480px; }
-.cr-hero-logos li {
-  display: grid; place-items: center; aspect-ratio: 2 / 1; padding: 10px;
-  background: #fff; border: 1px solid var(--cr-rule); border-radius: var(--cr-radius);
-  box-shadow: 0 16px 30px -26px rgba(20, 23, 31, .5);
+/* Visual 2: logo wall on a paper "press board" that fills the stage */
+.cr-hero-logos {
+  display: flex; flex-direction: column; width: 100%; max-width: 460px; height: 100%;
+  padding: 20px; background: var(--cr-paper); border: 1px solid var(--cr-rule);
+  box-shadow: 0 30px 50px -30px rgba(20, 23, 31, .35);
 }
-.cr-hero-logos img { width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.cr-hero-logos__mast {
+  flex: none; margin: 0 0 16px; padding-bottom: 12px; border-bottom: 1px solid var(--cr-ink);
+  text-align: center; font-size: 11px; color: var(--cr-crimson);
+}
+.cr-hero-logos__grid {
+  flex: 1 1 auto; min-height: 0; display: grid; gap: 10px;
+  grid-template-columns: repeat(3, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr);
+}
+.cr-hero-logos li {
+  display: grid; place-items: center; min-height: 0; padding: 12px 14px;
+  background: #fff; border: 1px solid var(--cr-rule); border-radius: var(--cr-radius);
+}
+.cr-hero-logos img { width: 100%; height: 100%; max-height: 56px; min-width: 0; min-height: 0; object-fit: contain; }
 .swiper-initialized .cr-hero-logos li { transition: opacity .6s var(--cr-ease), transform .6s var(--cr-ease); transition-delay: calc(var(--i) * 60ms + 200ms); }
 .swiper-initialized .swiper-slide:not(.swiper-slide-active) .cr-hero-logos li { opacity: 0; transform: scale(.9); transition-delay: 0ms; }
 
-/* Visual 3: academia */
+/* Visual 3: academia (sized by the stage height; width follows the arch's ratio) */
 .cr-hero-academia { position: relative; width: 100%; max-width: 400px; padding: 0 40px 24px 0; }
+.cr-hero__visual .cr-hero-academia { width: auto; height: 100%; max-width: 100%; }
+.cr-hero__visual .cr-hero-academia__frame { height: 100%; max-width: 100%; }
 .cr-hero-academia__frame {
   border-radius: 200px 200px var(--cr-radius) var(--cr-radius); overflow: hidden;
   background: #fff; border: 1px solid var(--cr-rule); aspect-ratio: 400 / 520;
@@ -369,20 +398,36 @@ html:has(.cr-page) body { background: #F7F3EC; }
 .swiper-initialized .cr-hero-academia__badges li { transition: opacity .6s var(--cr-ease), transform .6s var(--cr-ease); transition-delay: calc(var(--i) * 120ms + 400ms); }
 .swiper-initialized .swiper-slide:not(.swiper-slide-active) .cr-hero-academia__badges li { opacity: 0; transform: translateX(20px); transition-delay: 0ms; }
 
+/* Stacked layout: copy pinned to the top and stage pinned to the bottom, so a
+   difference in text length becomes breathing room above the visual instead
+   of a gap above the controls. */
 @media (max-width: 991px) {
+  .cr-hero { --stage-h: 440px; --clip-step: 122px; }
+  .cr-hero__row { flex-direction: column; flex-wrap: nowrap; justify-content: space-between; align-items: stretch !important; }
   .cr-hero__visual { margin-top: 8px; }
-  .cr-clips { height: 540px; }
   .cr-hero-academia { max-width: 340px; }
 }
 @media (max-width: 575px) {
-  .cr-clips { height: 470px; }
-  .cr-clip { left: calc(var(--i) * 12px); top: calc(var(--i) * 144px); width: calc(100% - 24px); padding: 16px 18px; }
-  .cr-clip__head { font-size: 18px; }
-  .cr-seal { width: 78px; height: 78px; right: 6px; font-size: 8px; }
-  .cr-seal strong { font-size: 28px; }
-  .cr-hero-logos { gap: 8px; }
+  .cr-hero { --stage-h: 360px; --clip-step: 96px; }
+  .cr-clips { height: calc(100% - 22px); margin-bottom: 22px; }
+  .cr-clip { left: calc(var(--i) * 12px); width: calc(100% - 24px); padding: 14px 16px; }
+  .cr-clip__mast { font-size: 17px; padding-bottom: 8px; margin-bottom: 8px; }
+  .cr-clip__head { font-size: 17px; margin-bottom: 0; }
+  .cr-clip__lines, .cr-clip:not(:last-of-type) .cr-clip__kicker { display: none; }
+  .cr-clip:last-of-type .cr-clip__head { padding-right: 64px; }
+  .cr-seal { width: 74px; height: 74px; right: 6px; bottom: -18px; font-size: 8px; }
+  .cr-seal strong { font-size: 26px; }
+  .cr-hero-logos { padding: 14px; }
+  .cr-hero-logos__mast { margin-bottom: 12px; padding-bottom: 10px; }
+  .cr-hero-logos__grid { gap: 8px; }
+  .cr-hero-logos li { padding: 8px 10px; }
   .cr-hero-academia { max-width: 280px; padding: 0 28px 16px 0; }
+  .cr-hero__visual .cr-hero-academia { max-width: 100%; }
   .cr-hero-academia__badges li { width: 104px; padding: 6px 8px; }
+}
+@media (max-width: 359px) {
+  .cr-hero { --stage-h: 330px; --clip-step: 86px; }
+  .cr-clip__mast, .cr-clip__head { font-size: 15px; }
 }
 /* Short landscape phones: keep the message above the fold. */
 @media (max-height: 540px) and (orientation: landscape) {

@@ -44,13 +44,16 @@ function Visual({ kind }: { kind: string }) {
   }
   if (kind === "logos") {
     return (
-      <ul className="cr-hero-logos" aria-label="Examples of outlets">
-        {heroLogos.map((l, i) => (
-          <li key={l.name} style={{ ["--i" as string]: i }}>
-            <Image src={l.src} alt={l.name} width={240} height={120} sizes="140px" />
-          </li>
-        ))}
-      </ul>
+      <div className="cr-hero-logos">
+        <p className="cr-hero-logos__mast cr-mono" aria-hidden="true">Example outlets</p>
+        <ul className="cr-hero-logos__grid" aria-label="Examples of outlets">
+          {heroLogos.map((l, i) => (
+            <li key={l.name} style={{ ["--i" as string]: i }}>
+              <Image src={l.src} alt={l.name} width={240} height={120} sizes="140px" />
+            </li>
+          ))}
+        </ul>
+      </div>
     );
   }
   return (
@@ -139,7 +142,7 @@ export default function HeroSlider() {
             return (
               <SwiperSlide key={slide.id} className="cr-hero__slide">
                 {/* Faded-out slides stay in the DOM; inert keeps their links out of the tab order. */}
-                <div className="row align-items-center g-4 g-lg-5" inert={i !== active}>
+                <div className="row align-items-center g-4 g-lg-5 cr-hero__row" inert={i !== active}>
                   <div className="col-lg-7">
                     <div className="cr-hero__copy">
                       <span className="cr-kicker cr-hero__anim" style={{ ["--d" as string]: 0 }}>{slide.kicker}</span>
