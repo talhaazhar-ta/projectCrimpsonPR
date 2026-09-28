@@ -36,7 +36,7 @@ function matches(item: FaqItem, q: string) {
 export default function CrimsonFaqs() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState<Set<string>>(() => new Set([faqCategories[0].items[0].id]));
-  const [activeCat, setActiveCat] = useState(faqCategories[0].id);
+  const [activeCat, setActiveCat] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const navRef = useRef<HTMLUListElement | null>(null);
   const beforeSearch = useRef<Set<string> | null>(null);
@@ -119,7 +119,9 @@ export default function CrimsonFaqs() {
     const update = () => {
       ticking = false;
       const line = 200; // just below the sticky header; anchor jumps land a group at ~110px
-      let current = faqCategories[0].id;
+      // Only the sticky desktop sidebar defaults to the first category. On phones the pills scroll away
+      // with the page, so a pre-selected first pill would read as an applied filter.
+      let current: string | null = window.matchMedia("(min-width: 992px)").matches ? faqCategories[0].id : null;
       document.querySelectorAll<HTMLElement>("[data-cat]:not([hidden])").forEach((el) => {
         if (el.getBoundingClientRect().top <= line) current = el.dataset.cat ?? current;
       });
