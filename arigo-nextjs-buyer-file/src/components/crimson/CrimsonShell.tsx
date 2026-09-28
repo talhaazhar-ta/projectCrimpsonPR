@@ -3,12 +3,13 @@ import type { ReactNode } from "react";
 import CrimsonHeader from "./CrimsonHeader";
 import CrimsonFooter from "./CrimsonFooter";
 import BackToTop from "./BackToTop";
-import { useReveal } from "./hooks";
+import { useHashScroll, useReveal } from "./hooks";
 
 // Shared frame for every Crimson page. Scroll reveals come from `useReveal`;
 // the template's Wrapper (wowjs, custom cursor, GSAP text effects) is not used.
 export default function CrimsonShell({ children }: { children: ReactNode }) {
   useReveal();
+  useHashScroll();
 
   return (
     <div className="cr-page">

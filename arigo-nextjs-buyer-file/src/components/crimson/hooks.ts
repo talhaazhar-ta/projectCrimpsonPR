@@ -66,6 +66,60 @@ export function useReveal() {
   }, []);
 }
 
+/** Current `location.hash` without the "#", decoded; "" when absent or malformed. */
+export function readHash() {
+  const raw = window.location.hash.slice(1);
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Keeps a deep link like `/service#citations` on its section. Images, fonts and
+ * reveal transforms above the target shift layout after the browser's own jump,
+ * so re-align once the page has settled. Stops as soon as the visitor scrolls.
+ * Only `main section[id]` targets are handled; other pages manage their own hashes.
+ */
+export function useHashScroll() {
+  useEffect(() => {
+    const target = () => {
+      const id = readHash();
+      return id ? document.querySelector<HTMLElement>(`main section[id="${CSS.escape(id)}"]`) : null;
+    };
+    if (!target()) return;
+
+    let cancelled = false;
+    const timers: number[] = [];
+    const cancel = () => { cancelled = true; };
+    const align = () => {
+      const el = target();
+      if (cancelled || !el) return;
+      const offset = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+      // Only correct real drift; leave a landing within a few pixels alone.
+      if (Math.abs(el.getBoundingClientRect().top - offset) > 4) {
+        el.scrollIntoView({ behavior: "instant" as ScrollBehavior, block: "start" });
+      }
+    };
+
+    const events = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    events.forEach((e) => window.addEventListener(e, cancel, { once: true, passive: true }));
+
+    const settle = () => { timers.push(window.setTimeout(align, 150), window.setTimeout(align, 700)); };
+    if (document.readyState === "complete") settle();
+    else window.addEventListener("load", settle, { once: true });
+    if (document.fonts?.ready) document.fonts.ready.then(align);
+
+    return () => {
+      cancelled = true;
+      timers.forEach(clearTimeout);
+      window.removeEventListener("load", settle);
+      events.forEach((e) => window.removeEventListener(e, cancel));
+    };
+  }, []);
+}
+
 /** Header state: `scrolled` past a threshold, `hidden` while scrolling down. */
 export function useScrollHeader(threshold = 120) {
   const [state, setState] = useState({ scrolled: false, hidden: false });

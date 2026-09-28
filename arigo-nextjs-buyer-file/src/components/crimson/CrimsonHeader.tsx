@@ -4,17 +4,26 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { contact, EXTERNAL, navItems, type NavItem } from "@/data/crimson-home";
-import { useFocusTrap, useScrollHeader } from "./hooks";
+import { readHash, useFocusTrap, useScrollHeader } from "./hooks";
 
 const DESKTOP = "(min-width: 1200px)";
 
 const subId = (item: NavItem) => `cr-sub-${item.label.toLowerCase().replace(/\W+/g, "-")}`;
 const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
-// Story pages (/blog/<slug>) keep "Blog & News" marked as current.
-const isCurrent = (href: string | undefined, pathname: string) =>
-  !!href && (trim(href) === trim(pathname) || (trim(href) === "/blog" && trim(pathname).startsWith("/blog/")));
+const splitHref = (href: string) => {
+  const i = href.indexOf("#");
+  return i < 0 ? { path: href, hash: "" } : { path: href.slice(0, i) || "/", hash: href.slice(i + 1) };
+};
+// Story pages (/blog/<slug>) keep "Blog & News" marked as current. A link with a
+// #fragment (/service#citations) is current only while that fragment is in the URL.
+const isCurrent = (href: string | undefined, pathname: string, hash = "") => {
+  if (!href) return false;
+  const l = splitHref(href);
+  const path = trim(l.path);
+  return (path === trim(pathname) || (path === "/blog" && trim(pathname).startsWith("/blog/"))) && (!l.hash || l.hash === hash);
+};
 // A parent counts as current when one of its own pages is open (e.g. Support on /faqs).
-const hasCurrentChild = (item: NavItem, pathname: string) => !!item.children?.some((c) => isCurrent(c.href, pathname));
+const hasCurrentChild = (item: NavItem, pathname: string, hash = "") => !!item.children?.some((c) => isCurrent(c.href, pathname, hash));
 
 export default function CrimsonHeader() {
   const pathname = usePathname();
@@ -24,14 +33,39 @@ export default function CrimsonHeader() {
   const [drawerSubOpen, setDrawerSubOpen] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
+  // URL fragment, tracked so the service the visitor jumped to shows as current.
+  const [hash, setHash] = useState("");
+
+  useEffect(() => {
+    const sync = () => setHash(readHash());
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
+  }, [pathname]);
 
   // Open the drawer with the section that holds the current page already expanded.
   const openDrawer = () => {
-    setDrawerSubOpen(navItems.find((i) => hasCurrentChild(i, pathname))?.label ?? null);
+    setDrawerSubOpen(navItems.find((i) => hasCurrentChild(i, pathname, hash))?.label ?? null);
     setDrawerOpen(true);
   };
 
   const closeDrawer = useCallback(() => setDrawerOpen(false), []);
+
+  // Drawer links to a section of the page already open: the drawer locks body scroll,
+  // so let it release first, then scroll. Everything else navigates normally.
+  const onDrawerLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string | undefined) => {
+    closeDrawer();
+    if (!href || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    const l = splitHref(href);
+    if (!l.hash || trim(l.path) !== trim(pathname)) return;
+    const id = (() => { try { return decodeURIComponent(l.hash); } catch { return ""; } })();
+    e.preventDefault();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: "start" });
+      window.history.pushState(null, "", href);
+      setHash(id);
+    }));
+  };
   useFocusTrap(panelRef, drawerOpen, closeDrawer);
 
   // Lock page scroll while the drawer is open; always restore on close/unmount.
@@ -104,7 +138,7 @@ export default function CrimsonHeader() {
                 const open = subOpen === item.label;
                 const toggle = () => setSubOpen(open ? null : item.label);
                 return (
-                  <li key={item.label} className={`has-sub ${open ? "is-open" : ""} ${hasCurrentChild(item, pathname) ? "has-current" : ""}`}>
+                  <li key={item.label} className={`has-sub ${open ? "is-open" : ""} ${hasCurrentChild(item, pathname, hash) ? "has-current" : ""}`}>
                     {item.href ? (
                       <>
                         <a href={item.href} aria-current={current ? "page" : undefined}>{item.label}</a>
@@ -121,7 +155,7 @@ export default function CrimsonHeader() {
                       {item.children.map((c) => (
                         <li key={c.label}>
                           {/* Same-page anchors (e.g. /service#citations) don't reload, so close the menu here. */}
-                          <a href={c.href} onClick={() => setSubOpen(null)} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a>
+                          <a href={c.href} onClick={() => setSubOpen(null)} aria-current={isCurrent(c.href, pathname, hash) ? "page" : undefined}>{c.label}</a>
                         </li>
                       ))}
                     </ul>
@@ -189,7 +223,7 @@ export default function CrimsonHeader() {
                   </div>
                   <ul id={id} className={open ? "is-open" : ""} hidden={!open}>
                     {item.children.map((c) => (
-                      <li key={c.label}><a href={c.href} onClick={closeDrawer} aria-current={isCurrent(c.href, pathname) ? "page" : undefined}>{c.label}</a></li>
+                      <li key={c.label}><a href={c.href} onClick={(e) => onDrawerLink(e, c.href)} aria-current={isCurrent(c.href, pathname, hash) ? "page" : undefined}>{c.label}</a></li>
                     ))}
                   </ul>
                 </li>
