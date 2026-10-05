@@ -1,12 +1,12 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { outletLogos } from "@/data/crimson-home";
+import { outletLogos } from "@/data/crimson-site";
 
 const half = Math.ceil(outletLogos.length / 2);
 const rows = [outletLogos.slice(0, half), outletLogos.slice(half)];
 
-export default function LogoMarquee() {
+export default function LogoMarquee({ title = "Our clients have been featured in" }: { title?: string }) {
   const ref = useRef<HTMLElement | null>(null);
   const [visible, setVisible] = useState(true);
 
@@ -22,7 +22,7 @@ export default function LogoMarquee() {
   return (
     <section ref={ref} className={`cr-logos ${visible ? "" : "is-paused"}`} aria-labelledby="cr-logos-title">
       <div className="container">
-        <h2 id="cr-logos-title" className="cr-logos__title cr-mono">Our clients have been featured in</h2>
+        <h2 id="cr-logos-title" className="cr-logos__title cr-mono">{title}</h2>
       </div>
       <div className="cr-logos__rows">
         {rows.map((row, r) => (

@@ -48,8 +48,8 @@ export default function CountUp({ value, suffix = "", duration = 1800 }: Props) 
 
   return (
     <span ref={ref} className="cr-count">
-      <span aria-hidden="true">{shown}<span className="cr-count__suffix">{suffix}</span></span>
-      <span className="visually-hidden">{value}{suffix}</span>
+      <span aria-hidden="true">{shown.toLocaleString("en-US")}<span className="cr-count__suffix">{suffix}</span></span>
+      <span className="visually-hidden">{value.toLocaleString("en-US")}{suffix}</span>
     </span>
   );
 }

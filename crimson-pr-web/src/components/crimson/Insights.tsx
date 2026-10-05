@@ -2,7 +2,8 @@
 import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Pagination } from "swiper/modules";
-import { blogUrl, posts } from "@/data/crimson-home";
+import { posts } from "@/data/crimson-home";
+import { blogUrl } from "@/data/crimson-blog";
 import PostImage from "./PostImage";
 
 export default function Insights() {
@@ -11,8 +12,8 @@ export default function Insights() {
       <div className="container">
         <div className="cr-carousel-head">
           <div className="cr-head mb-0">
-            <span className="cr-kicker cr-reveal">PR, immigration &amp; business</span>
-            <h2 id="cr-insights-title" className="cr-h2 cr-reveal">Our latest news and blogs</h2>
+            <span className="cr-kicker cr-reveal">The Crimson Edit</span>
+            <h2 id="cr-insights-title" className="cr-h2 cr-reveal">Latest insights</h2>
           </div>
           <Link href={blogUrl} className="cr-btn cr-btn--link cr-reveal">All articles <span aria-hidden="true">→</span></Link>
         </div>

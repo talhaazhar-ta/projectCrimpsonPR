@@ -1,25 +1,33 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { contact, EXTERNAL } from "@/data/crimson-home";
+import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+
+type Crumb = { label: string; href: string };
 
 type Props = {
   crumb: string;
+  /** Pages between Home and this one. */
+  trail?: Crumb[];
   kicker: string;
   title: string;
   lead: string;
   visual?: ReactNode;
+  /** Main action. Defaults to "Start a project". */
+  primary?: { label: string; href: string };
 };
 
 /** Header band for inner pages: breadcrumb, h1, lead, actions and an optional visual. */
-export default function PageHero({ crumb, kicker, title, lead, visual }: Props) {
+export default function PageHero({ crumb, trail = [], kicker, title, lead, visual, primary }: Props) {
+  const main = primary ?? { label: cta.primary, href: contact.projectUrl };
   return (
     <section className="cr-pagehero" aria-labelledby="cr-page-title">
       <div className="container">
         <div className="row g-4 g-lg-5 align-items-center">
-          <div className={visual ? "col-lg-7" : "col-lg-9"}>
+          <div className={visual ? "col-lg-7" : "col-lg-10"}>
             <nav className="cr-crumbs" aria-label="Breadcrumb">
               <ol>
                 <li><Link href="/">Home</Link></li>
+                {trail.map((t) => <li key={t.href}><Link href={t.href}>{t.label}</Link></li>)}
                 <li aria-current="page">{crumb}</li>
               </ol>
             </nav>
@@ -27,9 +35,9 @@ export default function PageHero({ crumb, kicker, title, lead, visual }: Props) 
             <h1 id="cr-page-title" className="cr-display cr-reveal">{title}</h1>
             <p className="cr-lead cr-reveal">{lead}</p>
             <div className="cr-hero__actions cr-reveal">
-              <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">Book a free consultation</a>
-              <a href={contact.whatsappUrl} {...EXTERNAL} className="cr-btn cr-btn--link">
-                Message us on WhatsApp <span aria-hidden="true">→</span>
+              <Link href={main.href} className="cr-btn cr-btn--primary">{main.label}</Link>
+              <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--link">
+                {cta.secondary} <span aria-hidden="true">→</span>
               </a>
             </div>
           </div>

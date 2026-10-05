@@ -1,19 +1,23 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { contact, EXTERNAL } from "@/data/crimson-home";
-import { replyNote, serviceOptions, visaOptions } from "@/data/crimson-contact";
-import { LIMITS, SERVICE_IDS, VISA_VALUES, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact-schema";
+import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import { budgetOptions, replyNote, serviceOptions } from "@/data/crimson-contact";
+import { BUDGET_VALUES, LIMITS, SERVICE_IDS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact-schema";
 
 type Status = "idle" | "sending" | "success" | "error";
 type FieldName = keyof ContactErrors;
 
-const EMPTY: ContactInput = { name: "", email: "", phone: "", services: [], visa: "", message: "" };
+const EMPTY: ContactInput = { name: "", email: "", phone: "", company: "", website: "", country: "", industry: "", services: [], budget: "", message: "" };
 const DRAFT_KEY = "cr-contact-draft";
-const FIELD_ORDER: FieldName[] = ["name", "email", "phone", "services", "message"];
+const FIELD_ORDER: FieldName[] = ["name", "email", "company", "website", "country", "industry", "services", "phone", "message"];
 const FIELD_ID: Record<FieldName, string> = {
   name: "cr-c-name",
   email: "cr-c-email",
   phone: "cr-c-phone",
+  company: "cr-c-company",
+  website: "cr-c-website",
+  country: "cr-c-country",
+  industry: "cr-c-industry",
   services: "cr-c-services",
   message: "cr-c-message",
 };
@@ -33,8 +37,12 @@ const readDraft = (): ContactInput | null => {
       name: text(d.name, LIMITS.name + 20),
       email: text(d.email, LIMITS.email + 20),
       phone: text(d.phone, LIMITS.phone + 10),
+      company: text(d.company, LIMITS.company + 20),
+      website: text(d.website, LIMITS.website + 20),
+      country: text(d.country, LIMITS.country + 20),
+      industry: text(d.industry, LIMITS.industry + 20),
       services: Array.isArray(d.services) ? d.services.filter((s: unknown): s is string => typeof s === "string" && SERVICE_IDS.includes(s)) : [],
-      visa: typeof d.visa === "string" && VISA_VALUES.includes(d.visa) ? d.visa : "",
+      budget: typeof d.budget === "string" && BUDGET_VALUES.includes(d.budget) ? d.budget : "",
       message: text(d.message, LIMITS.message + 200),
     };
   } catch {
@@ -58,19 +66,23 @@ export default function ContactForm() {
   const [status, setStatus] = useState<Status>("idle");
   const [serverMsg, setServerMsg] = useState("");
   const [sentName, setSentName] = useState("");
-  const [company, setCompany] = useState(""); // honeypot
+  const [fax, setFax] = useState(""); // honeypot
   const openedAt = useRef(0);
   const [hydrated, setHydrated] = useState(false);
   const summaryRef = useRef<HTMLDivElement | null>(null);
   const thanksRef = useRef<HTMLHeadingElement | null>(null);
 
-  // Restore a draft (so a reload doesn't lose the message) and apply ?service= deep links.
+  // Restore a draft (so a reload doesn't lose the message) and apply ?service= and ?message= deep links.
   useEffect(() => {
     openedAt.current = Date.now();
     let next = readDraft() ?? EMPTY;
-    const wanted = new URLSearchParams(window.location.search).getAll("service");
+    const params = new URLSearchParams(window.location.search);
+    const wanted = params.getAll("service");
     const add = wanted.filter((w, i) => serviceOptions.some((s) => s.id === w) && wanted.indexOf(w) === i && !next.services.includes(w));
     if (add.length) next = { ...next, services: [...next.services, ...add] };
+    // A brief passed from another page (e.g. the media finder) never replaces what the visitor already wrote.
+    const brief = (params.get("message") ?? "").slice(0, LIMITS.message);
+    if (brief && !next.message) next = { ...next, message: brief };
     // Draft/query values only exist in the browser, so they can only be applied after mount.
     /* eslint-disable react-hooks/set-state-in-effect */
     if (next !== EMPTY) setValues(next);
@@ -80,7 +92,7 @@ export default function ContactForm() {
 
   useEffect(() => {
     if (!hydrated || status === "success") return;
-    const hasContent = values.name || values.email || values.phone || values.message || values.services.length || values.visa;
+    const hasContent = values.name || values.email || values.phone || values.company || values.website || values.country || values.industry || values.message || values.services.length || values.budget;
     writeDraft(hasContent ? values : null);
   }, [values, status, hydrated]);
 
@@ -130,7 +142,7 @@ export default function ContactForm() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: ctrl.signal,
-        body: JSON.stringify({ ...values, company, elapsed: since(openedAt.current) }),
+        body: JSON.stringify({ ...values, fax, elapsed: since(openedAt.current) }),
       });
       const data = await res.json().catch(() => ({}));
       if (res.ok && data.ok) {
@@ -172,7 +184,7 @@ export default function ContactForm() {
         <h3 ref={thanksRef} tabIndex={-1} className="cr-h3">Thank you{sentName ? `, ${sentName}` : ""}. Your message is on its way.</h3>
         <p>{replyNote} In the meantime, you can book a time that suits you.</p>
         <div className="cr-faq-item__actions">
-          <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">Book a free consultation</a>
+          <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">{cta.secondary}</a>
           <button type="button" className="cr-btn cr-btn--outline" onClick={reset}>Send another message</button>
         </div>
       </div>
@@ -211,7 +223,7 @@ export default function ContactForm() {
 
       <div className="row g-3 g-md-4">
         <div className="col-md-6 cr-field">
-          <label htmlFor={FIELD_ID.name}>Full name <span aria-hidden="true">*</span></label>
+          <label htmlFor={FIELD_ID.name}>Name <span aria-hidden="true">*</span></label>
           <input
             {...fieldProps("name")}
             type="text" name="name" autoComplete="name" required maxLength={LIMITS.name + 20}
@@ -220,7 +232,7 @@ export default function ContactForm() {
           {err("name")}
         </div>
         <div className="col-md-6 cr-field">
-          <label htmlFor={FIELD_ID.email}>Email address <span aria-hidden="true">*</span></label>
+          <label htmlFor={FIELD_ID.email}>Email <span aria-hidden="true">*</span></label>
           <input
             {...fieldProps("email")}
             type="email" name="email" inputMode="email" autoComplete="email" required maxLength={LIMITS.email + 20}
@@ -229,21 +241,41 @@ export default function ContactForm() {
           {err("email")}
         </div>
         <div className="col-md-6 cr-field">
-          <label htmlFor={FIELD_ID.phone}>Phone number <span aria-hidden="true">*</span></label>
+          <label htmlFor={FIELD_ID.company}>Company <span className="cr-field__opt">(optional)</span></label>
           <input
-            {...fieldProps("phone")}
-            type="tel" name="phone" inputMode="tel" autoComplete="tel" required maxLength={LIMITS.phone + 10}
-            placeholder="+1 305 765 2189"
-            value={values.phone} onChange={(e) => set("phone", e.target.value)}
+            {...fieldProps("company")}
+            type="text" name="organization" autoComplete="organization" maxLength={LIMITS.company + 20}
+            value={values.company} onChange={(e) => set("company", e.target.value)}
           />
-          {err("phone")}
+          {err("company")}
         </div>
         <div className="col-md-6 cr-field">
-          <label htmlFor="cr-c-visa">Visa category <span className="cr-field__opt">(optional)</span></label>
-          <select id="cr-c-visa" name="visa" value={values.visa} onChange={(e) => set("visa", e.target.value)}>
-            <option value="">Select a category</option>
-            {visaOptions.map((v) => <option key={v} value={v}>{v}</option>)}
-          </select>
+          <label htmlFor={FIELD_ID.website}>Website <span className="cr-field__opt">(optional)</span></label>
+          <input
+            {...fieldProps("website")}
+            type="text" name="website" inputMode="url" autoComplete="url" autoCapitalize="none" spellCheck={false} maxLength={LIMITS.website + 20}
+            placeholder="yourcompany.com"
+            value={values.website} onChange={(e) => set("website", e.target.value)}
+          />
+          {err("website")}
+        </div>
+        <div className="col-md-6 cr-field">
+          <label htmlFor={FIELD_ID.country}>Country <span className="cr-field__opt">(optional)</span></label>
+          <input
+            {...fieldProps("country")}
+            type="text" name="country" autoComplete="country-name" maxLength={LIMITS.country + 20}
+            value={values.country} onChange={(e) => set("country", e.target.value)}
+          />
+          {err("country")}
+        </div>
+        <div className="col-md-6 cr-field">
+          <label htmlFor={FIELD_ID.industry}>Industry <span className="cr-field__opt">(optional)</span></label>
+          <input
+            {...fieldProps("industry")}
+            type="text" name="industry" maxLength={LIMITS.industry + 20}
+            value={values.industry} onChange={(e) => set("industry", e.target.value)}
+          />
+          {err("industry")}
         </div>
 
         <div className="col-12 cr-field">
@@ -251,7 +283,7 @@ export default function ContactForm() {
             id={FIELD_ID.services}
             aria-describedby={visible("services") ? `${FIELD_ID.services}-err` : undefined}
           >
-            <legend>Services you need <span aria-hidden="true">*</span></legend>
+            <legend>What do you need help with? <span aria-hidden="true">*</span></legend>
             <div className="cr-chips">
               {serviceOptions.map((s) => {
                 const on = values.services.includes(s.id);
@@ -267,12 +299,29 @@ export default function ContactForm() {
           {err("services")}
         </div>
 
+        <div className="col-md-6 cr-field">
+          <label htmlFor="cr-c-budget">Budget range <span className="cr-field__opt">(optional)</span></label>
+          <select id="cr-c-budget" name="budget" value={values.budget} onChange={(e) => set("budget", e.target.value)}>
+            <option value="">Select a range</option>
+            {budgetOptions.map((b) => <option key={b} value={b}>{b}</option>)}
+          </select>
+        </div>
+        <div className="col-md-6 cr-field">
+          <label htmlFor={FIELD_ID.phone}>Phone <span className="cr-field__opt">(optional)</span></label>
+          <input
+            {...fieldProps("phone")}
+            type="tel" name="phone" inputMode="tel" autoComplete="tel" maxLength={LIMITS.phone + 10}
+            value={values.phone} onChange={(e) => set("phone", e.target.value)}
+          />
+          {err("phone")}
+        </div>
+
         <div className="col-12 cr-field">
-          <label htmlFor={FIELD_ID.message}>Tell us about your case <span className="cr-field__opt">(optional)</span></label>
+          <label htmlFor={FIELD_ID.message}>Tell us about your project <span className="cr-field__opt">(optional)</span></label>
           <textarea
             {...fieldProps("message")}
             name="message" rows={5} maxLength={LIMITS.message + 200}
-            placeholder="Your field, target visa, deadline and anything else we should know."
+            placeholder="What you are building or launching, who you want to reach and your timeline."
             value={values.message} onChange={(e) => set("message", e.target.value)}
           />
           <p className={`cr-field__count${values.message.length > LIMITS.message ? " is-over" : ""}`}>
@@ -284,7 +333,7 @@ export default function ContactForm() {
 
       {/* Honeypot: hidden from people and assistive tech; bots fill it. */}
       <div className="cr-hp" aria-hidden="true">
-        <label>Company<input type="text" name="company" tabIndex={-1} autoComplete="off" value={company} onChange={(e) => setCompany(e.target.value)} /></label>
+        <label>Fax<input type="text" name="fax" tabIndex={-1} autoComplete="off" value={fax} onChange={(e) => setFax(e.target.value)} /></label>
       </div>
 
       {status === "error" && (
@@ -295,7 +344,7 @@ export default function ContactForm() {
 
       <div className="cr-form__foot">
         <button type="submit" className="cr-btn cr-btn--primary" disabled={sending}>
-          {sending ? "Sending…" : "Send message"}
+          {sending ? "Sending…" : "Start the conversation"}
         </button>
         <p>Fields marked * are required. We only use your details to reply to you.</p>
       </div>

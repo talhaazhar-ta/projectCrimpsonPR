@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { serviceOptions } from "@/data/crimson-contact";
-import { LIMITS, VISA_VALUES, validateContact, type ContactInput } from "@/lib/contact-schema";
+import { BUDGET_VALUES, LIMITS, validateContact, type ContactInput } from "@/lib/contact-schema";
 import { clientIp, createRateLimiter, escapeHtml as esc, oneLine } from "@/lib/request";
 
 export const runtime = "nodejs";
@@ -34,13 +34,17 @@ export async function POST(req: Request) {
     name: str(body.name, LIMITS.name),
     email: str(body.email, LIMITS.email),
     phone: str(body.phone, LIMITS.phone),
+    company: str(body.company, LIMITS.company),
+    website: str(body.website, LIMITS.website),
+    country: str(body.country, LIMITS.country),
+    industry: str(body.industry, LIMITS.industry),
     services: Array.isArray(body.services) ? body.services.filter((s): s is string => typeof s === "string").slice(0, 12) : [],
-    visa: str(body.visa, 60),
+    budget: str(body.budget, 60),
     message: str(body.message, LIMITS.message),
   };
 
   // Honeypot filled: pretend it worked so the bot moves on.
-  if (str(body.company, 200)) return NextResponse.json({ ok: true });
+  if (str(body.fax, 200)) return NextResponse.json({ ok: true });
 
   const errors = validateContact(input);
   if (Object.keys(errors).length) return fail(422, { errors });
@@ -64,27 +68,28 @@ export async function POST(req: Request) {
   const to = CONTACT_TO || "hello@thecrimsonpr.com";
   const from = CONTACT_FROM || SMTP_USER;
   const serviceLabels = input.services.map((id) => serviceOptions.find((s) => s.id === id)?.label ?? id);
-  const visa = VISA_VALUES.includes(input.visa) ? input.visa : "";
+  const budget = BUDGET_VALUES.includes(input.budget) ? input.budget : "";
   const name = oneLine(input.name);
   const email = oneLine(input.email);
   const phone = oneLine(input.phone);
   const message = input.message.trim();
 
-  const lines = [
-    `Name: ${name}`,
-    `Email: ${email}`,
-    `Phone: ${phone}`,
-    `Services: ${serviceLabels.join(", ")}`,
-    `Visa category: ${visa || "Not given"}`,
-    "",
-    message || "(no message)",
+  // Every value is escaped and shown as text; only the email becomes a link.
+  const rows: [string, string][] = [
+    ["Name", name],
+    ["Email", email],
+    ["Company", oneLine(input.company)],
+    ["Website", oneLine(input.website)],
+    ["Country", oneLine(input.country)],
+    ["Industry", oneLine(input.industry)],
+    ["Phone", phone],
+    ["Needs help with", serviceLabels.join(", ")],
+    ["Budget range", budget],
   ];
+  const lines = [...rows.map(([k, v]) => `${k}: ${v || "Not given"}`), "", message || "(no message)"];
+  const cell = (k: string, v: string) => (k === "Email" ? `<a href="mailto:${esc(v)}">${esc(v)}</a>` : esc(v || "Not given"));
   const html = `<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px">
-<tr><td><b>Name</b></td><td>${esc(name)}</td></tr>
-<tr><td><b>Email</b></td><td><a href="mailto:${esc(email)}">${esc(email)}</a></td></tr>
-<tr><td><b>Phone</b></td><td>${esc(phone)}</td></tr>
-<tr><td><b>Services</b></td><td>${esc(serviceLabels.join(", "))}</td></tr>
-<tr><td><b>Visa category</b></td><td>${esc(visa || "Not given")}</td></tr>
+${rows.map(([k, v]) => `<tr><td><b>${k}</b></td><td>${cell(k, v)}</td></tr>`).join("")}
 </table>
 <p style="font-family:Arial,sans-serif;font-size:15px;white-space:pre-wrap">${esc(message || "(no message)")}</p>`;
 

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { contact, EXTERNAL } from "@/data/crimson-home";
+import { contact, EXTERNAL } from "@/data/crimson-site";
 import { featuredFaqs } from "@/data/crimson-faqs";
 
 type Faq = { q: string; a: string };
@@ -13,7 +13,7 @@ export default function FaqAccordion({ items = featuredFaqs }: { items?: Faq[] }
             <div className="cr-head">
               <span className="cr-kicker cr-reveal">FAQs</span>
               <h2 id="cr-faq-title" className="cr-h2 cr-reveal">Frequently asked questions</h2>
-              <p className="cr-sub cr-reveal">Still unsure? Talk it through with us. The first call is free.</p>
+              <p className="cr-sub cr-reveal">Still unsure? Talk it through with us.</p>
               <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--outline">Ask us directly</a>
             </div>
           </div>

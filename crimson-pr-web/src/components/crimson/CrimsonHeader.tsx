@@ -3,10 +3,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { contact, EXTERNAL, navItems, type NavItem } from "@/data/crimson-home";
+import { contact, cta, EXTERNAL, navItems, tagline, type NavItem } from "@/data/crimson-site";
 import { readHash, useFocusTrap, useScrollHeader } from "./hooks";
 
-const DESKTOP = "(min-width: 1200px)";
+const DESKTOP = "(min-width: 1280px)";
 
 const subId = (item: NavItem) => `cr-sub-${item.label.toLowerCase().replace(/\W+/g, "-")}`;
 const trim = (p: string) => (p.length > 1 ? p.replace(/\/+$/, "") : p);
@@ -14,15 +14,15 @@ const splitHref = (href: string) => {
   const i = href.indexOf("#");
   return i < 0 ? { path: href, hash: "" } : { path: href.slice(0, i) || "/", hash: href.slice(i + 1) };
 };
-// Story pages (/blog/<slug>) keep "Blog & News" marked as current. A link with a
-// #fragment (/service#citations) is current only while that fragment is in the URL.
+// Story pages (/insights/<slug>) keep "Insights" marked as current. A link with a
+// #fragment (/who-we-help#founders) is current only while that fragment is in the URL.
 const isCurrent = (href: string | undefined, pathname: string, hash = "") => {
   if (!href) return false;
   const l = splitHref(href);
   const path = trim(l.path);
-  return (path === trim(pathname) || (path === "/blog" && trim(pathname).startsWith("/blog/"))) && (!l.hash || l.hash === hash);
+  return (path === trim(pathname) || (path === "/insights" && trim(pathname).startsWith("/insights/"))) && (!l.hash || l.hash === hash);
 };
-// A parent counts as current when one of its own pages is open (e.g. Support on /faqs).
+// A parent counts as current when one of its own pages is open (e.g. What we do on /pr-agency).
 const hasCurrentChild = (item: NavItem, pathname: string, hash = "") => !!item.children?.some((c) => isCurrent(c.href, pathname, hash));
 
 export default function CrimsonHeader() {
@@ -33,7 +33,7 @@ export default function CrimsonHeader() {
   const [drawerSubOpen, setDrawerSubOpen] = useState<string | null>(null);
   const panelRef = useRef<HTMLDivElement | null>(null);
   const navRef = useRef<HTMLElement | null>(null);
-  // URL fragment, tracked so the service the visitor jumped to shows as current.
+  // URL fragment, tracked so the section the visitor jumped to shows as current.
   const [hash, setHash] = useState("");
 
   useEffect(() => {
@@ -109,7 +109,7 @@ export default function CrimsonHeader() {
     <>
       <div className="cr-topbar">
         <div className="container cr-topbar__inner">
-          <span className="cr-mono">PR for Immigration · Academia · Business</span>
+          <span className="cr-mono">{tagline}</span>
           <div className="cr-topbar__links">
             <a href={contact.phoneHref}><i className="fas fa-phone-alt" aria-hidden="true" /> {contact.phone}</a>
             <a href={`mailto:${contact.email}`}><i className="far fa-envelope" aria-hidden="true" /> {contact.email}</a>
@@ -151,10 +151,10 @@ export default function CrimsonHeader() {
                         {item.label} <i className="fas fa-chevron-down" aria-hidden="true" />
                       </button>
                     )}
-                    <ul className="cr-dropdown" id={id}>
+                    <ul className={`cr-dropdown${item.children.length > 8 ? " cr-dropdown--wide" : ""}`} id={id}>
                       {item.children.map((c) => (
                         <li key={c.label}>
-                          {/* Same-page anchors (e.g. /service#citations) don't reload, so close the menu here. */}
+                          {/* Same-page anchors (e.g. /who-we-help#startups) don't reload, so close the menu here. */}
                           <a href={c.href} onClick={() => setSubOpen(null)} aria-current={isCurrent(c.href, pathname, hash) ? "page" : undefined}>{c.label}</a>
                         </li>
                       ))}
@@ -165,9 +165,9 @@ export default function CrimsonHeader() {
             </ul>
           </nav>
 
-          <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary cr-nav__cta">
-            Book a free consultation
-          </a>
+          <Link href={contact.projectUrl} className="cr-btn cr-btn--primary cr-nav__cta">
+            {cta.primary}
+          </Link>
 
           <button
             type="button"
@@ -230,7 +230,10 @@ export default function CrimsonHeader() {
               );
             })}
           </ul>
-          <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary w-100">Book a free consultation</a>
+          <div className="cr-drawer__actions">
+            <Link href={contact.projectUrl} onClick={closeDrawer} className="cr-btn cr-btn--primary w-100">{cta.primary}</Link>
+            <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--outline w-100">{cta.secondary}</a>
+          </div>
           <div className="cr-drawer__contact">
             <a href={contact.phoneHref}>{contact.phone}</a>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
