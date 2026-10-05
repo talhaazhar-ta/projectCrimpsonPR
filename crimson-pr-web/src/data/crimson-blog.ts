@@ -1,5 +1,5 @@
-// Copy for /blog and /blog/[slug]. Post text comes from the original WordPress
-// posts (short excerpts that point to the full feature on Grit Daily).
+// Copy for /insights ("The Crimson Edit") and /insights/[slug]. Post text comes from the original
+// WordPress posts (short excerpts that point to the full feature on Grit Daily).
 
 export type BlogPost = {
   slug: string;
@@ -20,16 +20,27 @@ export type BlogPost = {
 };
 
 export const blogHero = {
-  kicker: "Blog and news",
-  title: "Client features and press coverage",
-  lead: "Interviews and features from founders, executives and specialists we have worked with, published in the outlets that matter for a petition.",
+  kicker: "Insights",
+  title: "The Crimson Edit",
+  lead: "Notes on PR, influence, personal brand and the media, with features from the founders, executives and specialists we have worked with.",
 };
 
 export const blogCta = {
-  kicker: "Get published in just 3 days",
-  title: "Want your own story in print?",
-  text: "We write, place and document media features that USCIS officers recognise. Tell us about your case and we will suggest the right outlets.",
+  kicker: "PR. Media. Influence. Growth.",
+  title: "Want your own story told?",
+  text: "Tell us what you're building, launching or trying to make visible. We will suggest the right media and channels.",
 };
+
+// The seven sections of The Crimson Edit. A section only shows once it has a post.
+export const editCategories = [
+  { name: "PR", text: "Media strategy, reputation and communications." },
+  { name: "Influence", text: "Creators, influencer marketing and digital culture." },
+  { name: "Business", text: "Founders, companies and growth." },
+  { name: "AI", text: "AI, technology and the future of marketing." },
+  { name: "Personal Brand", text: "LinkedIn, executive visibility and thought leadership." },
+  { name: "Media", text: "Industry trends and global media." },
+  { name: "Immigration Visibility", text: "Professional visibility and media strategy for immigration-related profiles." },
+];
 
 export const blogPosts: BlogPost[] = [
   {
@@ -37,7 +48,7 @@ export const blogPosts: BlogPost[] = [
     title: "Innovation and Leadership: An Exclusive Interview with Sarim Nadeem",
     date: "2026-02-08",
     displayDate: "February 8, 2026",
-    category: "Media Appearances",
+    category: "Media",
     img: "/assets/img/crimson/blog-sarim-nadeem.webp",
     imgAlt: "Sarim Nadeem, founder of tech and e-commerce ventures",
     excerpt:
@@ -55,7 +66,7 @@ export const blogPosts: BlogPost[] = [
     title: "Salman Shahid: The CMO Who Builds Empires",
     date: "2026-02-02",
     displayDate: "February 2, 2026",
-    category: "Media Appearances",
+    category: "Media",
     img: "/assets/img/crimson/blog-salman-shahid.jpg",
     imgAlt: "Salman Shahid, chief marketing officer at DevBatch",
     excerpt:
@@ -73,7 +84,7 @@ export const blogPosts: BlogPost[] = [
     title: "Saqib ur Rehman Is Building the Kashmir Premier League",
     date: "2026-02-02",
     displayDate: "February 2, 2026",
-    category: "Media Appearances",
+    category: "Media",
     img: "/assets/img/crimson/blog-saqib-ur-rehman.png",
     imgAlt: "Saqib ur Rehman, sports branding entrepreneur",
     excerpt:
@@ -90,8 +101,7 @@ export const blogPosts: BlogPost[] = [
     title: "Aviation Architecture in US",
     date: "2026-02-02",
     displayDate: "February 2, 2026",
-    // TODO(client): the original site filed this post as "Uncategorized".
-    category: "Media Appearances",
+    category: "Media",
     img: "/assets/img/crimson/blog-roberto-moraga.jpg",
     imgAlt: "Aviation architecture project by Roberto Moraga Guerrero",
     excerpt:
@@ -107,11 +117,13 @@ export const blogPosts: BlogPost[] = [
 // Newest first; same-day posts keep the order above.
 export const sortedPosts = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
 
-export const blogCategories = Array.from(new Set(blogPosts.map((p) => p.category)));
+// In the order of editCategories, limited to sections that have at least one post.
+export const blogCategories = editCategories.map((c) => c.name).filter((name) => blogPosts.some((p) => p.category === name));
 
 export const getPost = (slug: string) => blogPosts.find((p) => p.slug === slug);
 
-export const postHref = (slug: string) => `/blog/${slug}`;
+export const blogUrl = "/insights";
+export const postHref = (slug: string) => `${blogUrl}/${slug}`;
 
 /** The two posts after this one in date order, wrapping around (never the post itself). */
 export function relatedPosts(slug: string, count = 3) {

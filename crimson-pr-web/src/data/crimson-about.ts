@@ -1,57 +1,47 @@
 // Content for The Crimson PR About page. Edit copy here, not in components.
-// Source: the original About page (aboutPage/), with typos fixed and template filler removed.
+// Source: the rebrand brief (section 23).
 
 export const aboutHero = {
-  kicker: "PR for visas, academia and business",
-  title: "About The Crimson PR",
-  lead:
-    "We help visa petitioners, researchers and professionals build the published record that backs their story: media coverage, scientific publications and business plans.",
+  kicker: "About",
+  title: "We believe great stories deserve great distribution.",
+  lead: "The Crimson PR is a global PR and marketing studio built around one simple idea: visibility creates opportunity.",
 };
 
-export const heroBadges = [
-  { value: "11+", label: "Professional writers" },
-  { value: "25+", label: "PhD students" },
-  { value: "5+", label: "Years of experience" },
-];
-
-export const whatWeDo = {
-  kicker: "Our work",
-  title: "What we do for you",
+export const aboutStory = {
+  kicker: "Who we are",
+  title: "Visibility creates opportunity.",
   paragraphs: [
-    "At The Crimson PR, we specialize in elevating your profile for visa and immigration petitions, including O-1, EB-1, EB-2 NIW, E-2 and U.S. green cards, as well as developing business plans for visa applications.",
-    "We also assist PhD students and professionals in gaining recognition through impactful scientific publications and strategic press coverage, positioning them for prestigious scholarships and academic opportunities.",
-    "Our tailored PR strategies create compelling narratives that showcase your unique contributions and qualifications, enhancing your public presence and increasing your chances of success in a competitive global landscape. Whether you're pursuing a visa, advancing in academia or building your brand, we're here to ensure your story is told effectively.",
+    "We work with founders, companies, executives, creators and ambitious brands to transform expertise, ideas and stories into visibility across media, social platforms, creators and digital channels.",
+    "We don't believe in one-size-fits-all marketing. Every client needs a different combination of credibility, reach, influence and conversion.",
+    "That's why we build campaigns around the objective, not around a fixed list of services.",
   ],
-  visas: ["O-1", "EB-1", "EB-2 NIW", "E-2", "L-1", "U.S. green cards"],
+  equationLabel: "Our work sits at the intersection of",
 };
 
-export const audiences = [
-  {
-    no: "01",
-    title: "Visa and immigration petitioners",
-    text: "Media placements, publications and business plans for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitions, ready for your attorney.",
-  },
-  {
-    no: "02",
-    title: "PhD students and academics",
-    text: "Scientific publications matched to your field and written with PhD researchers, for scholarships and academic opportunities.",
-  },
-  {
-    no: "03",
-    title: "Founders and professionals",
-    text: "Press coverage and a credible public profile that strengthen your brand and your standing in a competitive global market.",
-  },
+export const aboutEquation = ["PR", "Media", "Influence", "Content", "Digital"];
+
+// What the studio combines (rebrand brief, section 35).
+export const pillars = [
+  { title: "PR", text: "Get talked about.", href: "/pr-agency" },
+  { title: "Media", text: "Get credible.", href: "/global-media" },
+  { title: "Influence", text: "Get trusted.", href: "/influencer-marketing" },
+  { title: "Social", text: "Stay relevant.", href: "/social-media-marketing" },
+  { title: "Content", text: "Tell the story.", href: "/content-production" },
+  { title: "Performance", text: "Drive growth.", href: "/performance-marketing" },
+  { title: "Personal brand", text: "Build authority.", href: "/personal-branding" },
+  { title: "Podcasts", text: "Own the conversation.", href: "/podcast-production" },
+  { title: "AI", text: "Lead the future.", href: "/ai-pr" },
+  { title: "Global media", text: "Reach the world.", href: "/global-media" },
+  { title: "Visa media", text: "Strengthen professional visibility.", href: "/media-for-visa" },
 ];
 
-export const aboutStats = [
-  { value: 11, suffix: "+", label: "Professional writers" },
-  { value: 25, suffix: "+", label: "PhD students" },
-  { value: 800, suffix: "+", label: "Media publications" },
-  { value: 300, suffix: "+", label: "Scientific publications" },
-];
+export const pillarsHead = {
+  kicker: "A global visibility studio",
+  title: "Not just a PR company.",
+};
 
 export const aboutCta = {
   kicker: "Work with us",
-  title: "Become a brand and get the well-deserved PR",
-  text: "We're committed to delivering high quality services for your PR. Tell us about your goals and we'll map the fastest route.",
+  title: "Have something worth talking about?",
+  text: "Tell us what you're building, launching or trying to make visible.",
 };

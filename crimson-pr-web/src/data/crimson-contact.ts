@@ -1,36 +1,41 @@
 // Content for the Contact page. Edit copy here, not in components.
-// TODO(client): confirm the reply-time promise and the office hours before launch.
+// TODO(client): confirm the reply-time promise before launch.
 
 export const contactHero = {
-  kicker: "Contact us",
-  title: "Let's get in touch",
-  lead: "Tell us your visa category, your field and your timeline. We will reply with a clear plan and a custom offer. The first call is free.",
+  kicker: "Contact",
+  title: "Have something worth talking about?",
+  lead: "Tell us what you're building, launching or trying to make visible. We'll recommend the right combination of PR, media, creators, content and digital marketing.",
 };
 
-/** Services from the original contact form, plus the query value used for deep links (?service=). */
+/** "What do you need help with?" options, plus the query value used for deep links (?service=). */
 export const serviceOptions = [
-  { id: "media-pr-articles", label: "Get published in media outlets" },
-  { id: "scientific-publications", label: "Scientific publications" },
-  { id: "citations", label: "Citations" },
-  { id: "business-plan", label: "Business plan" },
-  { id: "ebook", label: "Ebook" },
-  { id: "influencer-marketing", label: "Influencer marketing" },
+  { id: "pr-media", label: "PR & Media" },
+  { id: "influencer-marketing", label: "Influencer Marketing" },
+  { id: "social-media", label: "Social Media" },
+  { id: "performance-marketing", label: "Performance Marketing" },
+  { id: "linkedin", label: "LinkedIn" },
+  { id: "personal-branding", label: "Personal Branding" },
+  { id: "podcast", label: "Podcast" },
+  { id: "content-production", label: "Content Production" },
+  { id: "ai-tech-pr", label: "AI/Tech PR" },
+  { id: "visa-media", label: "Visa/Immigration Media" },
+  { id: "full-campaign", label: "Full Marketing Campaign" },
+  { id: "other", label: "Other" },
 ] as const;
 
-export const visaOptions = [
-  "O-1",
-  "EB-1",
-  "EB-2 NIW",
-  "E-2",
-  "L-1",
-  "Academic or other talent visa",
+export const budgetOptions = [
+  "Under $1,000",
+  "$1,000–$3,000",
+  "$3,000–$5,000",
+  "$5,000–$10,000",
+  "$10,000+",
   "Not sure yet",
 ] as const;
 
 export const contactSteps = [
-  { no: "I", title: "We reply", text: "A member of the team answers within one business day, usually sooner." },
-  { no: "II", title: "Free consultation", text: "A 30-minute call to understand your profile, visa category and deadline." },
-  { no: "III", title: "Custom offer", text: "You get a written plan and price for the services that fit your petition." },
+  { no: "01", title: "We reply", text: "A member of the team answers within one business day, usually sooner." },
+  { no: "02", title: "Consultation", text: "A 30-minute call to understand your goals, audience and timeline." },
+  { no: "03", title: "Proposal", text: "You get a written plan and price for the mix of services that fits." },
 ];
 
 export const contactStepsHead = {
@@ -40,18 +45,20 @@ export const contactStepsHead = {
 
 export const contactCta = {
   kicker: "Prefer to talk?",
-  title: "Book a free 30-minute consultation",
-  text: "Walk through your case with us and leave with a clear plan, whether or not you decide to work with us.",
+  title: "Book a 30-minute consultation",
+  text: "Walk through your goals with us and leave with a clear recommendation.",
 };
 
 /** Ids of questions from crimson-faqs.ts shown on this page. */
-export const contactFaqIds = ["custom-offer", "how-long", "outlet-cost", "law-firm"];
+export const contactFaqIds = ["where-to-start", "pricing", "how-long", "law-firm"];
 
 export const replyNote = "We reply within one business day.";
 
-/** Service taglines from the original contact page. */
 export const helpWith = [
-  { for: "E-2, EB-2 NIW, L-1", what: "Business plans" },
-  { for: "O-1, EB-1, EB-2", what: "Media and publications" },
-  { for: "Academia and talent-based visas", what: "Scientific publications" },
+  "PR and global media",
+  "Influencers and social",
+  "Performance marketing",
+  "LinkedIn and personal brand",
+  "Podcasts and content",
+  "Visa and immigration media",
 ];
