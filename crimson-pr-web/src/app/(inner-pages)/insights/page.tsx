@@ -1,18 +1,18 @@
 import CrimsonBlog from "@/components/inner-pages/crimson-blog"
-import { blogHero, sortedPosts, postHref } from "@/data/crimson-blog"
-import { siteUrl } from "@/data/crimson-home"
+import { blogHero, blogUrl, sortedPosts, postHref } from "@/data/crimson-blog"
+import { siteUrl } from "@/data/crimson-site"
 import { Metadata } from "next"
 
-const title = "Blog and News – Client Features and Press Coverage"
+const title = "The Crimson Edit – Insights on PR, Media and Influence"
 const description = blogHero.lead
 
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: blogUrl },
   openGraph: {
     type: "website",
-    url: "/blog",
+    url: blogUrl,
     siteName: "The Crimson PR",
     title,
     description,
@@ -25,8 +25,8 @@ const jsonLd = [
   {
     "@context": "https://schema.org",
     "@type": "Blog",
-    name: "The Crimson PR Blog",
-    url: `${siteUrl}/blog`,
+    name: "The Crimson Edit",
+    url: `${siteUrl}${blogUrl}`,
     publisher: { "@type": "Organization", name: "The Crimson PR", url: siteUrl },
     blogPost: sortedPosts.map((p) => ({
       "@type": "BlogPosting",
@@ -40,7 +40,7 @@ const jsonLd = [
     "@type": "BreadcrumbList",
     itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-      { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+      { "@type": "ListItem", position: 2, name: "Insights", item: `${siteUrl}${blogUrl}` },
     ],
   },
 ]

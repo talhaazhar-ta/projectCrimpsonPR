@@ -1,11 +1,11 @@
 import CrimsonFaqs from "@/components/inner-pages/crimson-faqs"
-import { siteUrl } from "@/data/crimson-home"
+import { siteUrl } from "@/data/crimson-site"
 import { allFaqs } from "@/data/crimson-faqs"
 import { Metadata } from "next"
 
-const title = "FAQs – The Crimson PR"
+const title = "FAQs"
 const description =
-  "Answers about media placements, scientific publications, pricing, timelines and working with your immigration attorney for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitions."
+  "Answers about how The Crimson PR works: PR, media, influencer and digital marketing services, pricing, timelines and our specialist visa media service."
 
 export const metadata: Metadata = {
   title,

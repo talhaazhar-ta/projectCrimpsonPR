@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { EXTERNAL } from "@/data/crimson-home";
+import { EXTERNAL } from "@/data/crimson-site";
 
 export default function ShareLinks({ url, title }: { url: string; title: string }) {
   const [copied, setCopied] = useState<"idle" | "ok" | "fail">("idle");

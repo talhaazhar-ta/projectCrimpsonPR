@@ -1,10 +1,10 @@
 import CrimsonContact from "@/components/inner-pages/crimson-contact"
-import { contact, siteUrl } from "@/data/crimson-home"
+import { contact, jsonLdHtml, siteUrl } from "@/data/crimson-site"
 import { Metadata } from "next"
 
-const title = "Contact – The Crimson PR"
+const title = "Contact – Start a Project"
 const description =
-  "Contact The Crimson PR about media placements, scientific publications, citations and business plans for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitions. The first consultation is free."
+  "Tell The Crimson PR what you are building, launching or trying to make visible. We will recommend the right mix of PR, media, creators, content and digital marketing."
 
 export const metadata: Metadata = {
   title,
@@ -55,7 +55,7 @@ const jsonLd = [
 export default function ContactPage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <CrimsonContact />
     </>
   )

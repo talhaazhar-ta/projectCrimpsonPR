@@ -3,8 +3,8 @@ import { useCallback, useEffect, useMemo, useRef, useState, type MouseEvent } fr
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";
 import CtaBand from "@/components/crimson/CtaBand";
-import { contact, EXTERNAL } from "@/data/crimson-home";
-import { allFaqs, faqCategories, faqQuickFacts, type FaqItem } from "@/data/crimson-faqs";
+import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import { allFaqs, faqCategories, faqQuickFacts, faqsHero, type FaqItem } from "@/data/crimson-faqs";
 
 const catAnchor = (id: string) => `cat-${id}`;
 
@@ -162,9 +162,9 @@ export default function CrimsonFaqs() {
     <CrimsonShell>
       <PageHero
         crumb="FAQs"
-        kicker="Questions and answers"
-        title="Frequently asked questions"
-        lead="What to expect when you work with The Crimson PR: media placements, scientific publications, pricing, timelines and how we fit in with your attorney."
+        kicker={faqsHero.kicker}
+        title={faqsHero.title}
+        lead={faqsHero.lead}
         visual={<HeroVisual onPick={pick} />}
       />
 
@@ -250,7 +250,7 @@ export default function CrimsonFaqs() {
                           {f.contactActions && (
                             <div className="cr-faq-item__actions">
                               <a href={`mailto:${contact.email}`} className="cr-btn cr-btn--outline">Email us</a>
-                              <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">Book a free consultation</a>
+                              <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">{cta.secondary}</a>
                             </div>
                           )}
                         </details>
@@ -263,7 +263,7 @@ export default function CrimsonFaqs() {
               {shown === 0 && (
                 <div className="cr-faq-empty" role="status">
                   <h2 className="cr-h3">No questions match &ldquo;{query.trim()}&rdquo;</h2>
-                  <p>Try a shorter word, or ask us directly. The first call is free.</p>
+                  <p>Try a shorter word, or ask us directly.</p>
                   <div className="cr-faq-item__actions">
                     <button type="button" className="cr-btn cr-btn--outline" onClick={clear}>Clear search</button>
                     <a href={`mailto:${contact.email}`} className="cr-btn cr-btn--primary">Email us</a>
@@ -280,13 +280,13 @@ export default function CrimsonFaqs() {
           <div className="cr-head cr-head--center">
             <span className="cr-kicker cr-reveal">Still have a question?</span>
             <h2 id="cr-help-title" className="cr-h2 cr-reveal">Talk to a person</h2>
-            <p className="cr-sub cr-reveal">Tell us your visa category and timeline and we will reply with a clear plan.</p>
+            <p className="cr-sub cr-reveal">Tell us what you are working on and we will reply with a clear recommendation.</p>
           </div>
           <ul className="cr-help-cards" data-reveal-stagger>
             <li className="cr-reveal">
               <span className="cr-mono">Email</span>
               <a href={`mailto:${contact.email}`}>{contact.email}</a>
-              <p>Send us your question and any details about your case.</p>
+              <p>Send us your question and a few details about your project.</p>
             </li>
             <li className="cr-reveal">
               <span className="cr-mono">Phone</span>
@@ -294,9 +294,9 @@ export default function CrimsonFaqs() {
               <p>Call or message us on WhatsApp.</p>
             </li>
             <li className="cr-reveal">
-              <span className="cr-mono">Free consultation</span>
+              <span className="cr-mono">Consultation</span>
               <a href={contact.consultUrl} {...EXTERNAL}>Book a 30-minute call</a>
-              <p>Walk through your case and get a custom offer.</p>
+              <p>Walk through your goals and get a custom offer.</p>
             </li>
           </ul>
         </div>

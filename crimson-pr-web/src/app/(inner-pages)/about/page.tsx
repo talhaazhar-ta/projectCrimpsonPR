@@ -1,10 +1,10 @@
 import CrimsonAbout from "@/components/inner-pages/crimson-about"
-import { contact, siteUrl } from "@/data/crimson-home"
+import { contact, siteUrl } from "@/data/crimson-site"
 import { Metadata } from "next"
 
-const title = "About The Crimson PR – PR for Visa Petitioners and Researchers"
+const title = "About – A Global PR and Marketing Studio"
 const description =
-  "The Crimson PR builds media coverage, scientific publications and business plans for O-1, EB-1, EB-2 NIW, E-2 and L-1 petitioners, PhD students and professionals."
+  "The Crimson PR is a global PR and marketing studio built around one idea: visibility creates opportunity. PR, media, influence, content and digital for founders, companies and creators."
 
 export const metadata: Metadata = {
   title,

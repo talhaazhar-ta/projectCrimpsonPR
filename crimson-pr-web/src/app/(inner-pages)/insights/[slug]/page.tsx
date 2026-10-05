@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation"
 import PostDetail from "@/components/inner-pages/crimson-blog/PostDetail"
-import { blogPosts, getPost, postHref } from "@/data/crimson-blog"
-import { siteUrl } from "@/data/crimson-home"
+import { blogPosts, blogUrl, getPost, postHref } from "@/data/crimson-blog"
+import { siteUrl } from "@/data/crimson-site"
 import { Metadata } from "next"
 
 type Params = { slug: string }
@@ -54,7 +54,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
       "@type": "BreadcrumbList",
       itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
-        { "@type": "ListItem", position: 2, name: "Blog", item: `${siteUrl}/blog` },
+        { "@type": "ListItem", position: 2, name: "Insights", item: `${siteUrl}${blogUrl}` },
         { "@type": "ListItem", position: 3, name: post.title, item: `${siteUrl}${postHref(post.slug)}` },
       ],
     },

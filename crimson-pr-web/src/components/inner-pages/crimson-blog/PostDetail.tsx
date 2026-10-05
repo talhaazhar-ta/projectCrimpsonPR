@@ -2,8 +2,8 @@ import Link from "next/link";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import CtaBand from "@/components/crimson/CtaBand";
 import PostImage from "@/components/crimson/PostImage";
-import { EXTERNAL, siteUrl } from "@/data/crimson-home";
-import { blogCta, postHref, relatedPosts, sortedPosts, type BlogPost } from "@/data/crimson-blog";
+import { EXTERNAL, siteUrl } from "@/data/crimson-site";
+import { blogCta, blogUrl, postHref, relatedPosts, sortedPosts, type BlogPost } from "@/data/crimson-blog";
 import PostCard from "./PostCard";
 import ShareLinks from "./ShareLinks";
 
@@ -22,7 +22,7 @@ export default function PostDetail({ post }: { post: BlogPost }) {
             <nav className="cr-crumbs" aria-label="Breadcrumb">
               <ol>
                 <li><Link href="/">Home</Link></li>
-                <li><Link href="/blog">Blog</Link></li>
+                <li><Link href={blogUrl}>Insights</Link></li>
                 <li aria-current="page">{post.category}</li>
               </ol>
             </nav>
@@ -89,7 +89,7 @@ export default function PostDetail({ post }: { post: BlogPost }) {
           <div className="container">
             <div className="cr-carousel-head">
               <h2 id="cr-more-title" className="cr-h2 cr-reveal mb-0">More stories</h2>
-              <Link href="/blog" className="cr-btn cr-btn--link cr-reveal">All stories <span aria-hidden="true">→</span></Link>
+              <Link href={blogUrl} className="cr-btn cr-btn--link cr-reveal">All stories <span aria-hidden="true">→</span></Link>
             </div>
             <div className="cr-blog-grid" data-reveal-stagger>
               {more.map((p) => (

@@ -41,7 +41,7 @@ export default function BlogIndex() {
   const inputRef = useRef<HTMLInputElement | null>(null);
   const showCats = blogCategories.length > 1;
 
-  // Deep links: /blog?q=... and /blog?category=... (read once, then kept in sync).
+  // Deep links: /insights?q=... and /insights?category=... (read once, then kept in sync).
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const q = params.get("q") ?? "";
