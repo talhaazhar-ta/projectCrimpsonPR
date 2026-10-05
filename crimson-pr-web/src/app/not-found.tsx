@@ -2,10 +2,10 @@ import { Metadata } from "next"
 import Link from "next/link"
 import CrimsonHeader from "@/components/crimson/CrimsonHeader"
 import CrimsonFooter from "@/components/crimson/CrimsonFooter"
-import { contact, EXTERNAL } from "@/data/crimson-home"
+import { contact, cta, EXTERNAL } from "@/data/crimson-site"
 
 export const metadata: Metadata = {
-  title: "Page not found – The Crimson PR",
+  title: "Page not found",
   robots: { index: false },
 }
 
@@ -21,7 +21,7 @@ export default function NotFound() {
           <div className="cr-hero__actions">
             <Link href="/" className="cr-btn cr-btn--primary">Back to the home page</Link>
             <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--link">
-              Book a free consultation <span aria-hidden="true">→</span>
+              {cta.secondary} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

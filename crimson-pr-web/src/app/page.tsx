@@ -1,13 +1,14 @@
 import CrimsonHome from "@/components/homes/crimson"
-import { contact, siteUrl } from "@/data/crimson-home"
+import { contact, jsonLdHtml, positioning, siteUrl } from "@/data/crimson-site"
 import { Metadata } from "next"
 
-const title = "The Crimson PR – PR for Immigration, Visa, Academia, Scientific Publications, Business Plans"
+// Absolute: the home page title is the full brand line, without the layout's " | The Crimson PR" suffix.
+const title = "The Crimson PR – PR. Media. Influence. Growth."
 const description =
-  "Strategic media placements, scientific publications and USCIS-ready business plans for EB-1, O-1, EB-2 NIW, E-2 and L-1 petitioners. Get published in top outlets in 3 days."
+  "A global PR and marketing studio helping brands, founders, executives and creators build visibility through media, influence, content and digital growth."
 
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   alternates: { canonical: "/" },
   openGraph: {
@@ -26,6 +27,7 @@ const jsonLd = {
   "@type": "Organization",
   name: "The Crimson PR",
   legalName: "CrimsonMark LLC",
+  slogan: positioning,
   url: siteUrl,
   logo: `${siteUrl}/assets/img/crimson/logo-new-sm.png`,
   email: contact.email,
@@ -36,7 +38,7 @@ const jsonLd = {
 export default function HomePage() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLdHtml(jsonLd)} />
       <CrimsonHome />
     </>
   )

@@ -16,8 +16,8 @@ const sourceSans = Source_Sans_3({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://thecrimsonpr.com"),
-  title: "The Crimson PR",
-  description: "PR for immigration, visa, academia, scientific publications and business plans.",
+  title: { default: "The Crimson PR – PR. Media. Influence. Growth.", template: "%s | The Crimson PR" },
+  description: "A global PR and marketing studio for brands, founders, executives and creators.",
 };
 
 export const viewport: Viewport = {
