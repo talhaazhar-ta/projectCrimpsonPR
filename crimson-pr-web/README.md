@@ -1,6 +1,6 @@
 # The Crimson PR — website
 
-Next.js site for [thecrimsonpr.com](https://thecrimsonpr.com): PR for immigration and visa petitioners (EB-1, O-1, EB-2 NIW, E-2, L-1), academia, scientific publications and business plans.
+Next.js site for [thecrimsonpr.com](https://thecrimsonpr.com): a global PR and marketing studio (PR, media, influencer marketing, social, paid, LinkedIn, personal branding, podcasts and content), with media for visa and immigration applicants as one specialist service.
 
 Stack: Next.js 16 (App Router), React 19, Bootstrap grid, Swiper, nodemailer.
 
@@ -15,10 +15,10 @@ npm run build    # needs network access (fonts come from Google Fonts)
 
 ## Layout
 
-- `src/app/` — routes: `/`, `/about`, `/service`, `/blog`, `/blog/[slug]`, `/faqs`, `/contact`, plus `api/contact` and `api/subscribe`. Redirects for old WordPress URLs live in `next.config.ts`.
+- `src/app/` — routes: `/`, `/services`, one page per service from `[service]` (`/pr-agency`, `/influencer-marketing`, ...), `/us-visa-media`, `/global-media`, `/who-we-help`, `/our-work`, `/about`, `/insights`, `/insights/[slug]`, `/faqs`, `/contact`, plus `api/contact` and `api/subscribe`. Redirects for old URLs live in `next.config.ts`.
 - `src/components/crimson/` — shared site kit (header, footer, `CrimsonShell`, `PageHero`, sliders, FAQ accordion, CTA band, hooks).
 - `src/components/homes/crimson/`, `src/components/inner-pages/crimson-*/` — page components.
-- `src/data/crimson-*.ts` — all page copy.
+- `src/data/crimson-*.ts` — all page copy. A new service is one entry in `crimson-services.ts`. Case studies, testimonials and team go in `crimson-work.ts`; their sections stay hidden while the lists are empty.
 - `src/styles/crimson.css` — the Crimson design system (`cr-` classes, scoped under `.cr-page`). `public/assets/css/*` is the base stylesheet it overrides.
 
 ## Email (contact form and newsletter)
