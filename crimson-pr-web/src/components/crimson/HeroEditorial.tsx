@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { hero } from "@/data/crimson-home";
+import { HeroCollage } from "./Visuals";
+
+/** Home hero: one headline, two actions and an editorial collage. */
+export default function HeroEditorial() {
+  return (
+    <section className="cr-hero" aria-labelledby="cr-hero-title">
+      <div className="container">
+        <div className="row g-4 g-lg-5 align-items-center">
+          <div className="col-md-7 cr-hero__copy">
+            <span className="cr-kicker cr-reveal">{hero.kicker}</span>
+            <h1 id="cr-hero-title" className="cr-display cr-display--xl cr-reveal">{hero.title}</h1>
+            <p className="cr-lead cr-reveal">{hero.text[0]}</p>
+            <p className="cr-hero__more cr-reveal">{hero.text[1]}</p>
+            <div className="cr-hero__actions cr-reveal">
+              <Link href={hero.primary.href} className="cr-btn cr-btn--primary">{hero.primary.label}</Link>
+              <Link href={hero.secondary.href} className="cr-btn cr-btn--link">
+                {hero.secondary.label} <span aria-hidden="true">→</span>
+              </Link>
+            </div>
+          </div>
+          <div className="col-md-5 cr-hero__visual cr-reveal">
+            <HeroCollage />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
