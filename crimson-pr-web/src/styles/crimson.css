@@ -8,6 +8,7 @@ html:has(.cr-page),
 html:has(.cr-page) body { background: #F7F3EC; }
 html[data-theme="dark"]:has(.cr-page),
 html[data-theme="dark"]:has(.cr-page) body { background: #0F1115; }
+html[data-theme="light"] { color-scheme: light; }
 html[data-theme="dark"] { color-scheme: dark; }
 @media (prefers-reduced-motion: no-preference) {
   html:has(.cr-page) { scroll-behavior: smooth !important; }
@@ -44,7 +45,7 @@ html[data-theme="dark"] { color-scheme: dark; }
   --cr-mono: var(--font-source-sans), system-ui, sans-serif; /* labels: sans small caps, no monospace */
 
   /* Space, shape, motion */
-  --cr-section: clamp(80px, 11vw, 148px);
+  --cr-section: clamp(72px, 9vw, 124px);
   --cr-radius: 4px;
   --cr-ease: cubic-bezier(.2, .7, .2, 1);
   --cr-header-h: 80px;
@@ -236,6 +237,7 @@ html.cr-theming .cr-page, html.cr-theming .cr-page *, html.cr-theming .cr-page *
 /* ---------- Header (sticky: no layout jump) ---------- */
 .cr-header {
   position: sticky; top: 0; z-index: 100;
+  background: var(--cr-ivory);
   background: color-mix(in srgb, var(--cr-ivory) 92%, transparent);
   -webkit-backdrop-filter: saturate(1.4) blur(12px); backdrop-filter: saturate(1.4) blur(12px);
   border-bottom: 1px solid var(--cr-rule);
@@ -781,7 +783,8 @@ img.cr-quote__avatar { object-fit: cover; }
 .cr-page .cr-field input:focus-visible, .cr-page .cr-field select:focus-visible, .cr-page .cr-field textarea:focus-visible {
   outline: 0; border-color: var(--cr-crimson); background: var(--cr-card); box-shadow: 0 0 0 3px rgba(155, 17, 30, .16);
 }
-.cr-field [aria-invalid="true"] { border-color: var(--cr-crimson); }
+/* Needs the extra class to outrank the base field border. */
+.cr-page .cr-field [aria-invalid="true"] { border-color: var(--cr-accent); }
 .cr-field__err { margin: 8px 0 0; font-size: 14px !important; line-height: 1.45 !important; font-weight: 500; color: var(--cr-accent) !important; }
 .cr-field__count { margin: 6px 0 0; text-align: right; font-size: 13px !important; color: var(--cr-ink-3) !important; font-variant-numeric: tabular-nums; }
 .cr-field__count.is-over { color: var(--cr-accent) !important; font-weight: 600; }
@@ -1400,7 +1403,7 @@ img.cr-quote__avatar { object-fit: cover; }
   .cr-sticky {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 85; display: flex; gap: 8px;
     padding: 10px var(--cr-gutter) max(10px, env(safe-area-inset-bottom));
-    background: color-mix(in srgb, var(--cr-ivory) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    background: var(--cr-ivory); background: color-mix(in srgb, var(--cr-ivory) 94%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
     border-top: 1px solid var(--cr-rule); box-shadow: 0 -12px 30px -22px rgba(20, 23, 31, .5);
     transform: translateY(110%); visibility: hidden; transition: transform .35s var(--cr-ease), visibility .35s;
   }
@@ -1420,51 +1423,57 @@ img.cr-quote__avatar { object-fit: cover; }
 @media (max-width: 991px) { .cr-edit__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .cr-edit__grid { grid-template-columns: 1fr; } }
 
-/* ---------- Home page refinements ----------
-   Scoped to the home page (`.cr-home` on the shell), so inner pages keep their rhythm. */
-.cr-home { --cr-section: clamp(72px, 9vw, 124px); }
+/* ---------- Site refinements ----------
+   Shared by every page, so the home page and the inner pages read as one design. */
 
-/* Hero: a soft wash of crimson behind the collage gives the page a focal point in both themes. */
-.cr-home .cr-hero::before {
+/* Heroes: a soft wash of crimson gives the top of each page a focal point in both themes. */
+.cr-hero::before, .cr-pagehero::before {
   content: ""; position: absolute; inset: 0; pointer-events: none;
   background: radial-gradient(60% 70% at 82% 42%, var(--cr-glow), transparent 70%);
 }
-.cr-home .cr-hero > .container { position: relative; }
+.cr-hero > .container, .cr-pagehero > .container { position: relative; }
 /* The collage drifts slowly once it has landed. `translate` leaves each item's own rotation alone. */
 .cr-collage__item { animation: cr-float 8s ease-in-out infinite; animation-delay: calc(var(--i) * -1.3s); }
 .cr-collage__item:nth-child(even) { animation-duration: 9.5s; animation-direction: reverse; }
 @keyframes cr-float { 50% { translate: 0 -1.6cqw; } }
 
-.cr-home .cr-btn--primary { transition: background-color .25s var(--cr-ease), transform .25s var(--cr-ease), box-shadow .25s var(--cr-ease); }
+.cr-btn--primary { transition: background-color .25s var(--cr-ease), transform .25s var(--cr-ease), box-shadow .25s var(--cr-ease); }
 @media (hover: hover) {
-  .cr-home .cr-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -14px var(--cr-crimson); }
-  .cr-home .cr-btn--primary:active { transform: scale(.98); }
+  .cr-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 26px -14px var(--cr-crimson); }
+  .cr-btn--primary:active { transform: scale(.98); }
 }
 
 /* Small labels were hard to read at 11-12px. */
-.cr-home .cr-stats__item dt { font-size: 13.5px; letter-spacing: .05em; color: var(--cr-on-dark); opacity: .78; }
-.cr-home .cr-logos__title { font-size: 13px !important; font-weight: 600 !important; }
-.cr-home .cr-gm__cats li { font-size: 13.5px; }
+.cr-stats__item dt { font-size: 13.5px; letter-spacing: .05em; color: var(--cr-on-dark); opacity: .78; }
+.cr-logos__title { font-size: 13px !important; font-weight: 600 !important; }
+.cr-gm__cats li { font-size: 13.5px; }
 
 /* Service cards: less dead space above the title, and an arrow that reads as a control. */
-.cr-home .cr-card { min-height: 212px; }
-.cr-home .cr-card__no { margin-bottom: clamp(18px, 2.4vw, 32px); }
-.cr-home .cr-card__text { margin-bottom: 20px; }
-.cr-home .cr-card__arrow { display: grid; place-items: center; width: 40px; height: 40px; margin-top: auto; padding: 0; border: 1px solid var(--cr-rule); border-radius: 50%; font-size: 17px; transition: transform .35s var(--cr-ease), color .35s, border-color .35s; }
+.cr-card { min-height: 212px; }
+.cr-card__no { margin-bottom: clamp(18px, 2.4vw, 32px); }
+.cr-card__text { margin-bottom: 20px; }
+.cr-card__arrow { display: grid; place-items: center; width: 40px; height: 40px; margin-top: auto; padding: 0; border: 1px solid var(--cr-rule); border-radius: 50%; font-size: 17px; transition: transform .35s var(--cr-ease), color .35s, border-color .35s; }
 @media (hover: hover) {
-  .cr-home .cr-card:hover .cr-card__arrow { transform: rotate(-45deg); border-color: rgba(255, 255, 255, .6); }
+  .cr-card:hover .cr-card__arrow { transform: rotate(-45deg); border-color: rgba(255, 255, 255, .6); }
 }
-@media (max-width: 1199px) { .cr-home .cr-card { min-height: 180px; } }
+@media (max-width: 1199px) { .cr-card { min-height: 180px; } }
 @media (max-width: 575px) {
-  .cr-home .cr-card { min-height: 0; }
-  .cr-home .cr-card__text { margin-bottom: 0; }
-  .cr-home .cr-card__arrow { margin: 0; }
+  .cr-card { min-height: 0; }
+  .cr-card__text { margin-bottom: 0; }
+  .cr-card__arrow { margin: 0; }
 }
 
 /* Digital growth: the funnel no longer stretches the full container. */
-.cr-home .cr-growth .cr-flow--funnel { max-width: 860px; margin-inline: auto; }
-.cr-home .cr-growth__card { transition: border-color .3s var(--cr-ease), transform .3s var(--cr-ease); }
-@media (hover: hover) { .cr-home .cr-growth__card:hover { border-top-color: var(--cr-crimson); transform: translateY(-4px); } }
+.cr-growth .cr-flow--funnel { max-width: 860px; margin-inline: auto; }
+.cr-growth__card { transition: border-color .3s var(--cr-ease), transform .3s var(--cr-ease); }
+@media (hover: hover) { .cr-growth__card:hover { border-top-color: var(--cr-crimson); transform: translateY(-4px); } }
+
+/* Inner pages: the same small-label floor and card behaviour as the home page. */
+.cr-topbar .cr-mono { font-size: 12px; }
+.cr-footer__title { font-size: 13px !important; }
+.cr-edit__grid .cr-mono { font-size: 13px; }
+.cr-audience__card, .cr-help-cards li { transition: transform .3s var(--cr-ease); }
+@media (hover: hover) { .cr-audience__card:hover { transform: translateY(-4px); } }
 
 /* ---------- Very wide screens ---------- */
 @media (min-width: 1920px) { .cr-page { font-size: 18px; } }
@@ -1485,6 +1494,7 @@ img.cr-quote__avatar { object-fit: cover; }
   .cr-js .cr-reveal { opacity: 1 !important; transform: none !important; }
   .cr-page { background: #fff; }
   .cr-theme { display: none !important; }
+  html:has(.cr-page), html:has(.cr-page) body { background: #fff !important; color-scheme: light; }
   /* Paper is light: print the light palette whatever the screen theme. */
   html[data-theme="dark"] .cr-page {
     --cr-ivory: #fff; --cr-paper: #fff; --cr-ink: #14171F; --cr-ink-2: #4A4F5C; --cr-ink-3: #6B6F7A; --cr-rule: #DED7CB;
