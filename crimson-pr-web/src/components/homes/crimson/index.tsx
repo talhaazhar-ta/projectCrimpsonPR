@@ -24,7 +24,7 @@ const about: Feature = { id: "about", ...aboutTeaser };
 // Section order follows the rebrand brief (section 29).
 export default function CrimsonHome() {
   return (
-    <CrimsonShell>
+    <CrimsonShell className="cr-home">
       {/* 01 */}
       <HeroEditorial />
       <BrandTicker />

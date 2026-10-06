@@ -40,7 +40,16 @@ export default function CountUp({ value, suffix = "", duration = 1800 }: Props) 
     }, { threshold: 0.4 });
     io.observe(el);
 
+    // Printing before the number has been scrolled to must not print a zero.
+    const onPrint = () => {
+      io.disconnect();
+      cancelAnimationFrame(raf);
+      setShown(value);
+    };
+    window.addEventListener("beforeprint", onPrint);
+
     return () => {
+      window.removeEventListener("beforeprint", onPrint);
       io.disconnect();
       cancelAnimationFrame(raf);
     };

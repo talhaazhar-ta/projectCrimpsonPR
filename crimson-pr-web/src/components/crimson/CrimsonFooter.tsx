@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { contact, cta, EXTERNAL, footerCompany, footerServices, statement, tagline } from "@/data/crimson-site";
 import SubscribeForm from "./SubscribeForm";
+import ThemeToggle from "./ThemeToggle";
 
 export default function CrimsonFooter() {
   return (
@@ -54,6 +55,7 @@ export default function CrimsonFooter() {
 
         <div className="cr-footer__bottom">
           <p>© 2026 The Crimson PR by CrimsonMark LLC. All rights reserved.</p>
+          <ThemeToggle labelled />
           <p className="cr-footer__disclaimer">
             The Crimson PR is a PR and marketing studio, not a law firm, and does not provide legal advice.
           </p>

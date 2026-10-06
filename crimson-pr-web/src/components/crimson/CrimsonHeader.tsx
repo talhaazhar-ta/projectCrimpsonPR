@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { contact, cta, EXTERNAL, navItems, tagline, type NavItem } from "@/data/crimson-site";
 import { readHash, useFocusTrap, useScrollHeader } from "./hooks";
+import ThemeToggle from "./ThemeToggle";
 
 const DESKTOP = "(min-width: 1280px)";
 
@@ -120,7 +121,8 @@ export default function CrimsonHeader() {
       <header className={`cr-header ${scrolled ? "is-scrolled" : ""} ${hidden && !drawerOpen && subOpen === null ? "is-hidden" : ""}`}>
         <div className="container cr-nav__inner">
           <Link href="/" className="cr-logo" aria-label="The Crimson PR — home">
-            <Image src="/assets/img/crimson/logo-new-sm.png" alt="The Crimson PR" width={400} height={125} priority sizes="160px" />
+            <Image src="/assets/img/crimson/logo-new-sm.png" alt="The Crimson PR" width={400} height={125} priority sizes="160px" className="cr-logo__light" />
+            <Image src="/assets/img/crimson/logo-new-sm-wh.png" alt="The Crimson PR" width={400} height={125} loading="eager" sizes="160px" className="cr-logo__dark" />
           </Link>
 
           <nav aria-label="Main" className="cr-nav__menu" ref={navRef}>
@@ -169,6 +171,8 @@ export default function CrimsonHeader() {
             {cta.primary}
           </Link>
 
+          <ThemeToggle />
+
           <button
             type="button"
             className="cr-burger"
@@ -186,7 +190,8 @@ export default function CrimsonHeader() {
         <div className="cr-drawer__backdrop" onClick={closeDrawer} />
         <div className="cr-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu" ref={panelRef}>
           <div className="cr-drawer__head">
-            <Image src="/assets/img/crimson/logo-new-sm.png" alt="The Crimson PR" width={400} height={125} sizes="140px" />
+            <Image src="/assets/img/crimson/logo-new-sm.png" alt="The Crimson PR" width={400} height={125} sizes="140px" className="cr-logo__light" />
+            <Image src="/assets/img/crimson/logo-new-sm-wh.png" alt="The Crimson PR" width={400} height={125} sizes="140px" className="cr-logo__dark" />
             <button type="button" className="cr-drawer__close" aria-label="Close menu" onClick={closeDrawer}>
               <i className="fas fa-times" aria-hidden="true" />
             </button>
@@ -234,6 +239,7 @@ export default function CrimsonHeader() {
             <Link href={contact.projectUrl} onClick={closeDrawer} className="cr-btn cr-btn--primary w-100">{cta.primary}</Link>
             <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--outline w-100">{cta.secondary}</a>
           </div>
+          <ThemeToggle labelled />
           <div className="cr-drawer__contact">
             <a href={contact.phoneHref}>{contact.phone}</a>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
