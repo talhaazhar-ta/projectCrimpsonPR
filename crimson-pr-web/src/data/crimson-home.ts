@@ -20,6 +20,8 @@ export const hero = {
   ],
   primary: { label: "Start a project", href: "/contact" },
   secondary: { label: "Explore our services", href: "/services" },
+  // Heading for the five points beside the headline (the points are `benefits` in crimson-site.ts).
+  arcLabel: "Why The Crimson PR",
 };
 
 // 02 Global reach
@@ -54,7 +56,7 @@ export const whatWeDo = {
 export const globalMedia = {
   kicker: "Global media",
   title: "Your story. The world's media.",
-  statement: "3,000+ media outlets. Global reach.",
+  statement: "500+ media outlets. Global reach.",
   text: "We work across a broad network of media outlets spanning business, technology, finance, entrepreneurship, lifestyle, healthcare, innovation, AI and specialist industries.",
   categories: ["Business", "Tech", "Finance", "AI", "Startups", "Lifestyle", "Healthcare", "Entrepreneurship"],
   cta: { label: "Explore our media network", href: "/global-media" },

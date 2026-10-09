@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { hero } from "@/data/crimson-home";
-import { HeroCollage } from "./Visuals";
+import { benefits } from "@/data/crimson-site";
+import { BenefitArc } from "./Visuals";
 
-/** Home hero: one headline, two actions and an editorial collage. */
+/** Home hero: one headline, two actions and the five reasons to choose the studio. */
 export default function HeroEditorial() {
   return (
     <section className="cr-hero" aria-labelledby="cr-hero-title">
@@ -21,7 +22,7 @@ export default function HeroEditorial() {
             </div>
           </div>
           <div className="col-md-5 cr-hero__visual cr-reveal">
-            <HeroCollage />
+            <BenefitArc items={benefits} label={hero.arcLabel} />
           </div>
         </div>
       </div>

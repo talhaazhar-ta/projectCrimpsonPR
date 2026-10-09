@@ -10,42 +10,29 @@ const Wave = ({ n = 18 }: { n?: number }) => (
   <span className="cr-v-wave">{Array.from({ length: n }, (_, i) => <span key={i} style={{ ["--i" as string]: i }} />)}</span>
 );
 
-/** Hero: magazine cover, headline, profile, reel, podcast and network, layered as an editorial collage. */
-export function HeroCollage() {
+// Node positions on the arc, in the 100 x 132 viewBox. Each one points at its card (see .cr-arc in crimson.css).
+const arcNodes: [number, number][] = [[8.5, 22.4], [29, 44.2], [34, 66], [29, 87.8], [8.5, 109.6]];
+
+/** Hero: the five reasons to choose the studio, set along an arc. Real content, so it is not hidden from assistive tech. */
+export function BenefitArc({ items, label }: { items: { title: string; text: string }[]; label: string }) {
   return (
-    <div className="cr-collage" aria-hidden="true">
-      <div className="cr-collage__item cr-collage__cover" style={{ ["--i" as string]: 0 }}>
-        <span className="cr-v-mast">The Crimson Edit</span>
-        <span className="cr-v-issue">The visibility issue</span>
-        <span className="cr-v-coverline">The people shaping what comes next</span>
-        <span className="cr-v-foot">PR · Media · Influence · Growth</span>
-      </div>
-      <div className="cr-collage__item cr-collage__clip" style={{ ["--i" as string]: 1 }}>
-        <span className="cr-v-tag">Founder feature</span>
-        <span className="cr-v-head">The founder turning expertise into attention</span>
-        <Lines />
-      </div>
-      <div className="cr-collage__item cr-collage__profile" style={{ ["--i" as string]: 2 }}>
-        <span className="cr-v-avatar" />
-        <span className="cr-v-profile">
-          <span className="cr-v-name" />
-          <span className="cr-v-role" />
-        </span>
-        <span className="cr-v-chip">Thought leadership</span>
-        <Lines n={2} />
-      </div>
-      <div className="cr-collage__item cr-collage__phone" style={{ ["--i" as string]: 3 }}>
-        <span className="cr-v-screen"><i className="fas fa-play" /></span>
-        <span className="cr-v-tag">Reel</span>
-      </div>
-      <div className="cr-collage__item cr-collage__pod" style={{ ["--i" as string]: 4 }}>
-        <i className="fas fa-microphone" />
-        <Wave />
-        <span className="cr-v-tag">On air</span>
-      </div>
-      <div className="cr-collage__item cr-collage__net" style={{ ["--i" as string]: 5 }}>
-        <i className="fas fa-globe" />
-        <span><strong>3,000+</strong> media outlets</span>
+    <div className="cr-arc-wrap">
+      <div className="cr-arc">
+        <svg className="cr-arc__line" viewBox="0 0 100 132" aria-hidden="true">
+          <path d="M1.1 19 A50 50 0 0 1 1.1 113" pathLength={1} />
+          <circle className="cr-arc__end" cx="1.1" cy="19" r="1" />
+          <circle className="cr-arc__end" cx="1.1" cy="113" r="1" />
+          {arcNodes.map(([x, y], i) => <circle key={i} className="cr-arc__node" cx={x} cy={y} r="1.9" style={{ ["--i" as string]: i }} />)}
+        </svg>
+        <p className="cr-arc__label" id="cr-arc-label">{label}</p>
+        <ul aria-labelledby="cr-arc-label">
+          {items.slice(0, arcNodes.length).map((b, i) => (
+            <li key={b.title} style={{ ["--i" as string]: i }}>
+              <strong>{b.title}</strong>
+              <span>{b.text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </div>
   );

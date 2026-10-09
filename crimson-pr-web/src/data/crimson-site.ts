@@ -84,13 +84,14 @@ export const footerServices: NavLink[] = [
   { label: "AI & technology PR", href: "/ai-pr" },
 ];
 
-// Figures from the rebrand brief.
-// TODO(client): confirm each number before launch; remove any that cannot be substantiated.
-export const stats = [
-  { value: 3000, suffix: "+", label: "Global media outlets" },
-  { value: 50, suffix: "+", label: "Markets reached" },
-  { value: 100, suffix: "+", label: "Campaigns and client projects" },
-  { value: 5, suffix: "+", label: "Years of experience" },
+// The five points from the client's graphic (hero arc and the stats band).
+// TODO(client): the prices and the competitor comparison are the client's own claims; keep them current.
+export const benefits = [
+  { title: "Save on PR", text: "Competitors charge $400–$500+." },
+  { title: "Start at $50–$100", text: "Professional PR at a better price." },
+  { title: "Reach 500+ media outlets", text: "Get your story in front of premium publishers." },
+  { title: "One-time payment", text: "No long-term contracts or recurring fees." },
+  { title: "No hidden charges", text: "Simple, transparent pricing from the start." },
 ];
 
 // Sliced from the original site's logos-pub.png (public/assets/img/crimson/outlets/).

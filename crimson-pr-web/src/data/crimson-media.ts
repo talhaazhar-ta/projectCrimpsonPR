@@ -3,7 +3,7 @@
 
 export const mediaHero = {
   kicker: "Global media network",
-  title: "3,000+ media outlets. One global network.",
+  title: "500+ media outlets. One global network.",
   lead: "We work with media opportunities across regions and industries, from regional publications to international business, technology and lifestyle media.",
 };
 

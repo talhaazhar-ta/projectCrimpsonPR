@@ -4,7 +4,7 @@ import { jsonLdHtml } from "@/data/crimson-site"
 import { crumbsLd, pageMeta } from "@/lib/seo"
 
 export const metadata = pageMeta({
-  title: "Global Media Network – 3,000+ Media Outlets",
+  title: "Global Media Network – 500+ Media Outlets",
   description: mediaHero.lead,
   path: "/global-media",
 })
