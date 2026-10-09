@@ -1,5 +1,5 @@
 // Content for /global-media and the world map. Edit copy here, not in components.
-// The map shows regions, industries and formats. It is not a list of individual outlets.
+// The map shows regions, industries and formats. Named outlets are listed separately in `outletGroups`.
 
 export const mediaHero = {
   kicker: "Global media network",
@@ -40,6 +40,45 @@ export const mediaFinder = {
   text: "Choose a region, the industries you work in and the formats you have in mind. Send us the selection and we will reply with the media that fit.",
   cta: "Find the right media for your story",
 };
+
+// Named outlets, as supplied by the client (publication options list).
+// TODO(client): keep this list current; remove an outlet when it is no longer available.
+export const outletDirectory = {
+  kicker: "Outlets in our network",
+  title: "Publications, podcasts and magazines we place stories in",
+  text: "A selection of the named outlets available through our network, from business and technology media to city and luxury magazines.",
+  cta: { label: "See the full list", href: "/global-media#outlets" },
+};
+
+export type OutletGroup = { title: string; outlets: string[] };
+
+export const outletGroups: OutletGroup[] = [
+  {
+    title: "Media and publications",
+    outlets: [
+      "Grit Daily", "Apple News", "TheStreet", "Investing.com", "The Defiant", "Smartech Daily", "Meditech Today",
+      "Financial Tech Times", "BlockTelegraph", "Transit Tomorrow", "High Net Worth Mag", "CEO Official Magazine",
+      "PharmaTech News", "Luxury LA Magazine", "Luxury Miami Magazine", "Law News Day", "Game Tech Daily",
+      "Wealth Tech Daily", "Sports Tech Daily", "Meditech Wire", "Coin Review News", "Mens Golf Journal",
+      "Quantum Tech Daily", "InnoTechToday", "Dataconomy", "CSQ", "AI Journal", "MSN", "Cointelegraph",
+      "Healthcare Business Today", "CannaTech Today",
+    ],
+  },
+  {
+    title: "Podcasts and digital TV",
+    outlets: ["Startup Show", "Beyond the Bank", "Innovation Saves Lives", "CryptoCurrents", "Plugged In", "From the Ground Up"],
+  },
+  {
+    title: "Luxury print and digital magazines",
+    outlets: [
+      "The Atlantan", "Miami Magazine", "Hampton's Magazine", "San Francisco Magazine", "Boston Common Magazine",
+      "San Diego Magazine", "Silicon Valley Magazine", "Modern Luxury DC", "Modern Luxury Nashville",
+      "Modern Luxury Houston", "Modern Luxury Scottsdale", "Modern Luxury Austin", "Aspen Magazine",
+      "Modern Luxury Angeleno", "Manhattan Magazine", "Hawaii Magazine", "Palm Beach Magazine", "Philadelphia Style",
+      "Riviera Magazine", "Modern Luxury Dallas", "Chicago Style Magazine",
+    ],
+  },
+];
 
 export const mediaHow = {
   kicker: "How it works",

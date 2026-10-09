@@ -4,6 +4,7 @@ import BrandTicker from "@/components/crimson/BrandTicker";
 import StatsBand from "@/components/crimson/StatsBand";
 import ServicesIndex from "@/components/crimson/ServicesIndex";
 import GlobalMedia from "@/components/crimson/GlobalMedia";
+import OutletDirectory from "@/components/crimson/OutletDirectory";
 import LogoMarquee from "@/components/crimson/LogoMarquee";
 import FeatureSection from "@/components/crimson/FeatureSection";
 import DigitalGrowth from "@/components/crimson/DigitalGrowth";
@@ -34,6 +35,7 @@ export default function CrimsonHome() {
       <ServicesIndex layout="cards" />
       {/* 04 */}
       <GlobalMedia />
+      <OutletDirectory limit={6} />
       <LogoMarquee />
       {/* 05 */}
       <FeatureSection feature={influence} visual={<CreatorPhones labels={influence.platforms ?? []} />} />

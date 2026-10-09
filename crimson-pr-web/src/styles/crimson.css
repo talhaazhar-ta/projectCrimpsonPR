@@ -558,7 +558,7 @@ img.cr-quote__avatar { object-fit: cover; }
 @media (max-width: 575px) { .cr-cta__actions .cr-btn { width: 100%; } }
 
 /* After a section with its own background the band needs air above it. */
-:is(.cr-faq, .cr-edit, .cr-feat--paper, .cr-feat--dark, .cr-campaign, .cr-stats, .cr-logos, .cr-audience, .cr-growth, .cr-who--alt, .cr-svc--alt, .cr-faqhelp, .cr-gm) + .cr-cta { padding-top: clamp(48px, 6vw, 80px); }
+:is(.cr-faq, .cr-edit, .cr-feat--paper, .cr-feat--dark, .cr-campaign, .cr-stats, .cr-logos, .cr-audience, .cr-growth, .cr-who--alt, .cr-svc--alt, .cr-faqhelp, .cr-gm, .cr-outlets) + .cr-cta { padding-top: clamp(48px, 6vw, 80px); }
 
 /* ---------- Footer ---------- */
 .cr-footer { background: var(--cr-night); color: var(--cr-on-dark-2); padding-top: clamp(64px, 8vw, 96px); padding-bottom: env(safe-area-inset-bottom); font-size: 15px; }
@@ -1425,6 +1425,25 @@ img.cr-quote__avatar { object-fit: cover; }
 .cr-edit__grid .cr-mono { font-size: 12px; color: var(--cr-accent); }
 @media (max-width: 991px) { .cr-edit__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .cr-edit__grid { grid-template-columns: 1fr; } }
+
+/* ---------- Outlet directory ---------- */
+.cr-outlets { background: var(--cr-paper); border-block: 1px solid var(--cr-rule); }
+.cr-outlets--teaser { padding-top: 0; border-top: 0; }
+.cr-outlets--teaser + .cr-logos { border-top: 0; }
+.cr-outlets .cr-head { margin-bottom: clamp(32px, 4vw, 56px); }
+.cr-outlets__groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 4vw, 56px); align-items: start; }
+.cr-outlets:not(.cr-outlets--teaser) .cr-outlets__groups { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 2fr); }
+.cr-outlets__title { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 6px !important; padding-bottom: 12px; border-bottom: 1px solid var(--cr-ink); font-family: var(--cr-serif) !important; font-size: 21px !important; font-weight: 600 !important; line-height: 1.25 !important; color: var(--cr-ink) !important; }
+.cr-outlets__count { font-family: var(--cr-sans); font-size: 14px; font-weight: 700; color: var(--cr-accent); }
+.cr-outlets__group ul { margin: 0; padding: 0; list-style: none; }
+.cr-outlets__group.is-long ul { columns: 2; column-gap: 24px; }
+.cr-outlets__group li { padding: 9px 0; border-bottom: 1px solid var(--cr-rule); font-size: 16px; line-height: 1.35; color: var(--cr-ink); break-inside: avoid; }
+.cr-outlets__more { margin: 10px 0 0; font-size: 14.5px !important; color: var(--cr-ink-3) !important; }
+.cr-outlets__foot { margin-top: 32px; }
+@media (max-width: 991px) {
+  .cr-outlets__groups, .cr-outlets:not(.cr-outlets--teaser) .cr-outlets__groups { grid-template-columns: 1fr; }
+}
+@media (max-width: 400px) { .cr-outlets__group.is-long ul { columns: 1; } }
 
 /* ---------- Site refinements ----------
    Shared by every page, so the home page and the inner pages read as one design. */
