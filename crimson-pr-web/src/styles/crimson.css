@@ -37,6 +37,10 @@ html[data-theme="dark"] { color-scheme: dark; }
   --cr-line: #E9E3D8;
   --cr-dot: #CDC4B4;
   --cr-logo-tile: #fff;
+  /* The logo keeps the colours of the brand board, not the site palette. */
+  --cr-mark-ink: #1C1A1B;
+  --cr-mark-rule: #881C2E;
+  --cr-mark-pr: #881C2E;
   --cr-glow: rgba(155, 17, 30, .09);
 
   /* Type */
@@ -82,6 +86,9 @@ html[data-theme="dark"] .cr-page {
   --cr-line: #343947;
   --cr-dot: #3A3F4C;
   --cr-logo-tile: #EDE8DF;
+  --cr-mark-ink: #F5F1E6;
+  --cr-mark-rule: #B45D6E;
+  --cr-mark-pr: #D9A8B4;
   --cr-glow: rgba(214, 40, 60, .16);
 }
 html[data-theme="dark"] .cr-page ::selection { background: #B3182A; color: #fff; }
@@ -248,11 +255,14 @@ html.cr-theming .cr-page, html.cr-theming .cr-page *, html.cr-theming .cr-page *
 .cr-nav__inner { display: flex; align-items: center; gap: 28px; min-height: var(--cr-header-h); transition: min-height .3s var(--cr-ease); }
 .cr-header.is-scrolled .cr-nav__inner { min-height: 68px; }
 .cr-logo { flex-shrink: 0; }
-.cr-logo img { width: 160px; height: auto; display: block; transition: width .3s var(--cr-ease); }
-/* One logo per theme; both are in the markup so the swap needs no script. */
-.cr-page .cr-logo__dark, html[data-theme="dark"] .cr-page .cr-logo__light { display: none; }
-html[data-theme="dark"] .cr-page .cr-logo__dark { display: block; }
-.cr-header.is-scrolled .cr-logo img { width: 140px; }
+/* The logo is one inline SVG (CrimsonLogo.tsx); its colours follow the theme through --cr-mark-*. */
+.cr-mark { display: block; width: auto; overflow: visible; }
+.cr-mark__ink { fill: var(--cr-mark-ink); }
+.cr-mark__rule { fill: var(--cr-mark-rule); }
+.cr-mark__pr { fill: var(--cr-mark-pr); }
+@media (forced-colors: active) { .cr-mark :is(path, rect) { fill: CanvasText; } }
+.cr-logo .cr-mark { height: 28px; transition: height .3s var(--cr-ease); }
+.cr-header.is-scrolled .cr-logo .cr-mark { height: 25px; }
 .cr-nav__menu { margin-left: auto; }
 .cr-nav__menu > ul { display: flex; gap: 26px; }
 @media (max-width: 1439px) { .cr-nav__menu > ul { gap: 20px; } .cr-nav__inner { gap: 20px; } }
@@ -320,7 +330,7 @@ html[data-theme="dark"] .cr-theme__sun { opacity: 1; transform: none; }
   .cr-burger { display: flex; }
   html:not([data-theme]) .cr-burger { margin-left: auto; }
   @media (forced-colors: active) { .cr-burger { margin-left: auto; } }
-  .cr-logo img, .cr-header.is-scrolled .cr-logo img { width: 136px; }
+  .cr-logo .cr-mark, .cr-header.is-scrolled .cr-logo .cr-mark { height: 22px; }
 }
 
 /* ---------- Mobile drawer ---------- */
@@ -337,7 +347,7 @@ html[data-theme="dark"] .cr-theme__sun { opacity: 1; transform: none; }
 }
 .cr-drawer.is-open .cr-drawer__panel { transform: none; }
 .cr-drawer__head { display: flex; justify-content: space-between; align-items: center; }
-.cr-drawer__head img { width: 136px; height: auto; }
+.cr-drawer__head .cr-mark { height: 22px; }
 .cr-drawer__close { width: 48px; height: 48px; font-size: 20px; color: var(--cr-ink); }
 .cr-drawer__list > li { border-bottom: 1px solid var(--cr-rule); }
 .cr-drawer__list > li > a, .cr-drawer__row > a {
@@ -562,7 +572,8 @@ img.cr-quote__avatar { object-fit: cover; }
 
 /* ---------- Footer ---------- */
 .cr-footer { background: var(--cr-night); color: var(--cr-on-dark-2); padding-top: clamp(64px, 8vw, 96px); padding-bottom: env(safe-area-inset-bottom); font-size: 15px; }
-.cr-footer__logo { width: 180px; height: auto; margin-bottom: 24px; }
+/* The footer is dark in both themes, so the mark always takes its dark colours here. */
+.cr-footer__logo { width: min(250px, 100%); height: auto; margin-bottom: 24px; --cr-mark-ink: #F5F1E6; --cr-mark-rule: #B45D6E; --cr-mark-pr: #D9A8B4; }
 .cr-footer__lead {
   display: flex; justify-content: space-between; align-items: center; gap: 24px 48px; flex-wrap: wrap;
   padding-bottom: clamp(40px, 5vw, 64px); margin-bottom: clamp(40px, 5vw, 64px); border-bottom: 1px solid rgba(255,255,255,.12);
@@ -1160,6 +1171,40 @@ img.cr-quote__avatar { object-fit: cover; }
 .cr-phones__meta .cr-v-lines span { height: 4px; }
 .cr-phones__phone .cr-v-tag { position: absolute; left: 16px; top: 16px; color: #fff; }
 
+/* Influence: the same phones with real players in them (VideoPhones.tsx).
+   --pw is the screen width in px, without a unit, so the 328px-wide player can be scaled to it:
+   Instagram's embed breaks when it is laid out any narrower. */
+.cr-phones--live { --pw: 174; display: block; padding-block: 18px 0; }
+.cr-phones__row { display: flex; justify-content: center; align-items: flex-start; gap: 16px; margin: 0; padding: 18px 0 0; list-style: none; }
+.cr-phones--live .cr-phones__phone { flex: 0 0 auto; max-width: none; aspect-ratio: auto; width: calc(var(--pw) * 1px + 12px); }
+.cr-phones--live .cr-video__frame { width: calc(var(--pw) * 1px); border: 0; border-radius: 16px 16px 0 0; }
+.cr-phones--live .cr-video__frame iframe { inset: 0 auto auto 0; width: 328px; height: calc(328px * 16 / 9); transform-origin: 0 0; transform: scale(calc(var(--pw) / 328)); }
+.cr-phones--live .cr-video__play span { width: 44px; height: 44px; font-size: 14px; padding-left: 3px; }
+.cr-phones--live .cr-video__wait { font-size: 28px; }
+.cr-phones--live .cr-phones__meta { gap: 9px; padding: 9px 10px; color: var(--cr-ink) !important; min-width: 0; }
+.cr-phones--live .cr-phones__meta > i { flex-shrink: 0; width: 16px; text-align: center; font-size: 15px; color: var(--cr-accent); }
+.cr-phones--live .cr-phones__meta > span { display: grid; min-width: 0; line-height: 1.25; }
+.cr-phones--live .cr-phones__meta strong { font-size: 13px; font-weight: 700; }
+.cr-phones--live .cr-phones__meta span span { font-size: 12px; color: var(--cr-ink-3); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (hover: hover) { .cr-phones--live .cr-phones__meta:hover strong { color: var(--cr-accent); } }
+.cr-phones__note { margin: 16px 0 0 !important; text-align: center; font-size: 13px !important; color: var(--cr-ink-3) !important; }
+/* The column is narrower than three full-size phones until the container reaches its full width. */
+@media (min-width: 1200px) and (max-width: 1279px) { .cr-phones--live { --pw: 156; } }
+@media (min-width: 992px) and (max-width: 1199px) { .cr-phones--live { --pw: 122; } .cr-phones__row { gap: 12px; } }
+@media (min-width: 576px) and (max-width: 767px) { .cr-phones--live { --pw: 146; } }
+/* Phones: a swipe row, so each video is large enough to watch. */
+@media (max-width: 575px) {
+  .cr-phones--live { --pw: 228; }
+  .cr-phones__row {
+    justify-content: flex-start; margin-inline: calc(var(--cr-gutter) * -1); padding: 6px var(--cr-gutter) 14px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--cr-gutter); scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  }
+  .cr-phones__row::-webkit-scrollbar { display: none; }
+  .cr-phones--live .cr-phones__phone { scroll-snap-align: start; }
+  .cr-phones--live .cr-phones__phone:nth-child(2) { transform: none; }
+  .cr-phones__note { text-align: left; margin-top: 4px !important; }
+}
+
 /* Personal brand: profile card */
 .cr-profilecard { max-width: 460px; padding: clamp(20px, 3vw, 28px); background: var(--cr-card); border: 1px solid var(--cr-rule); border-top: 3px solid var(--cr-crimson); border-radius: var(--cr-radius); box-shadow: 0 30px 50px -34px rgba(20, 23, 31, .4); }
 .cr-profilecard__top { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
@@ -1537,7 +1582,7 @@ img.cr-quote__avatar { object-fit: cover; }
 
 /* ---------- Print ---------- */
 @media print {
-  .cr-topbar, .cr-header, .cr-drawer, .cr-top, .cr-sticky, .cr-ticker, .cr-svcnav, .cr-crumbs, .cr-faq-tools, .cr-blog-tools, .cr-share, .cr-postnav, .cr-faq-nav, .cr-carousel-nav, .cr-dots, .cr-logos, .cr-videos { display: none !important; }
+  .cr-topbar, .cr-header, .cr-drawer, .cr-top, .cr-sticky, .cr-ticker, .cr-svcnav, .cr-crumbs, .cr-faq-tools, .cr-blog-tools, .cr-share, .cr-postnav, .cr-faq-nav, .cr-carousel-nav, .cr-dots, .cr-logos, .cr-videos, .cr-phones--live { display: none !important; }
   .cr-js .cr-reveal { opacity: 1 !important; transform: none !important; }
   .cr-js .cr-arc li { opacity: 1 !important; }
   .cr-page { background: #fff; }
@@ -1548,7 +1593,6 @@ img.cr-quote__avatar { object-fit: cover; }
     --cr-ivory: #fff; --cr-paper: #fff; --cr-ink: #14171F; --cr-ink-2: #4A4F5C; --cr-ink-3: #6B6F7A; --cr-rule: #DED7CB;
     --cr-crimson: #9B111E; --cr-crimson-deep: #6E0B15; --cr-crimson-tint: #F3E4E2; --cr-accent: #9B111E; --cr-accent-deep: #6E0B15;
     --cr-night: #14171F; --cr-card: #fff; --cr-line: #E9E3D8; --cr-dot: #CDC4B4; --cr-logo-tile: #fff;
+    --cr-mark-ink: #1C1A1B; --cr-mark-rule: #881C2E; --cr-mark-pr: #881C2E;
   }
-  html[data-theme="dark"] .cr-page .cr-logo__light { display: block; }
-  html[data-theme="dark"] .cr-page .cr-logo__dark { display: none; }
 }

@@ -38,7 +38,7 @@ export function BenefitArc({ items, label }: { items: { title: string; text: str
   );
 }
 
-/** Influence: three creator screens. */
+/** Three drawn creator screens. The Influence section uses VideoPhones, with real videos, instead. */
 export function CreatorPhones({ labels }: { labels: string[] }) {
   return (
     <div className="cr-phones cr-reveal" aria-hidden="true">

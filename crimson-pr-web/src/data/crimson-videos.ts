@@ -12,6 +12,7 @@ export const videoSection = {
   title: "PR, brand and influence, in short videos.",
   text: "A few videos we think are worth your time, from people who talk about visibility for a living.",
   note: "Videos belong to their creators and play from YouTube, Instagram, TikTok and Facebook.",
+  phoneNote: "Videos belong to their creators.",
 };
 
 export type Platform = "YouTube" | "Instagram" | "TikTok" | "Facebook";
@@ -37,6 +38,11 @@ export const videos: Video[] = [
   { platform: "TikTok", id: "7570767909862018359", handle: "morgannllee", title: "How creators pitch themselves to brands", author: "Morgan Lee" },
   { platform: "Facebook", id: "1451959683538606", page: "neilkpatel", title: "How to get AI to surface your brand", author: "Neil Patel" },
 ];
+
+// The Influence phones play the first video of each of these platforms; the row below shows the rest.
+const phonePlatforms: Platform[] = ["Instagram", "TikTok", "YouTube"];
+export const phoneVideos = phonePlatforms.flatMap((p) => videos.find((v) => v.platform === p) ?? []);
+export const rowVideos = videos.filter((v) => !phoneVideos.includes(v));
 
 /** The video's page on its own platform. */
 export const videoUrl = (v: Video) => {

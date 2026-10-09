@@ -1,5 +1,6 @@
 import CrimsonContact from "@/components/inner-pages/crimson-contact"
 import { contact, jsonLdHtml, siteUrl } from "@/data/crimson-site"
+import { OG_IMAGE } from "@/lib/seo"
 import { Metadata } from "next"
 
 const title = "Contact – Start a Project"
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "The Crimson PR",
     title,
     description,
-    images: [{ url: "/assets/img/crimson/logos-pub.png", width: 576, height: 403, alt: "News outlets featuring The Crimson PR clients" }],
+    images: [OG_IMAGE],
   },
   twitter: { card: "summary_large_image", title, description },
 }

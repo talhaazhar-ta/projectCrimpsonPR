@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import { contact, cta, EXTERNAL, footerCompany, footerServices, statement, tagline } from "@/data/crimson-site";
+import CrimsonLogo from "./CrimsonLogo";
 import SubscribeForm from "./SubscribeForm";
 import ThemeToggle from "./ThemeToggle";
 
@@ -15,7 +15,7 @@ export default function CrimsonFooter() {
 
         <div className="row g-4 g-lg-5">
           <div className="col-lg-3">
-            <Image src="/assets/img/crimson/logo-new-sm-wh.png" alt="The Crimson PR" width={400} height={125} sizes="180px" className="cr-footer__logo" />
+            <CrimsonLogo variant="masthead" className="cr-footer__logo" />
             <p className="cr-footer__tagline cr-mono">{tagline}</p>
             <ul className="cr-footer__links">
               <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>

@@ -1,67 +1,15 @@
 "use client";
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import { EXTERNAL } from "@/data/crimson-site";
-import { videoEmbed, videoSection, videoUrl, videos, type Video } from "@/data/crimson-videos";
+import { rowVideos as videos, videoSection, videoUrl, type Video } from "@/data/crimson-videos";
+import VideoFrame, { platformIcons } from "./VideoFrame";
 
-const icons: Record<Video["platform"], string> = {
-  YouTube: "fab fa-youtube",
-  Instagram: "fab fa-instagram",
-  TikTok: "fab fa-tiktok",
-  Facebook: "fab fa-facebook-f",
-};
-
-type CardProps = {
-  video: Video;
-  /** YouTube only: this card's player is the one open. */
-  playing: boolean;
-  onPlay: () => void;
-};
-
-function VideoCard({ video: v, playing, onPlay }: CardProps) {
-  const ref = useRef<HTMLLIElement | null>(null);
-  const isYouTube = v.platform === "YouTube";
-  // YouTube has a thumbnail, so its player loads on click. The others load once the card is near the screen.
-  const [near, setNear] = useState(false);
-  const live = isYouTube ? playing : near;
-
-  useEffect(() => {
-    const el = ref.current;
-    if (isYouTube || !el || !("IntersectionObserver" in window)) return;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) { setNear(true); io.disconnect(); }
-    }, { rootMargin: "200px" });
-    io.observe(el);
-    return () => io.disconnect();
-  }, [isYouTube]);
-
-  const label = `${v.title}, ${v.author} on ${v.platform}`;
-
+function VideoCard({ video: v }: { video: Video }) {
   return (
-    <li ref={ref} className="cr-video">
-      <div className="cr-video__frame">
-        {live ? (
-          <iframe
-            src={videoEmbed(v)}
-            title={label}
-            loading="lazy"
-            allow="autoplay; encrypted-media; picture-in-picture; fullscreen; clipboard-write; web-share"
-            allowFullScreen
-            referrerPolicy="strict-origin-when-cross-origin"
-          />
-        ) : isYouTube ? (
-          // A link, so it still opens the video where scripts do not run; with scripts it plays in place.
-          <a href={videoUrl(v)} {...EXTERNAL} className="cr-video__play" onClick={(e) => { e.preventDefault(); onPlay(); }} aria-label={`Play: ${label}`}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={`https://i.ytimg.com/vi/${v.id}/oar2.jpg`} alt="" loading="lazy" decoding="async" />
-            <span aria-hidden="true"><i className="fas fa-play" /></span>
-          </a>
-        ) : (
-          // Shown until the player loads. The title below is the same link, so this one stays out of the tab order.
-          <a href={videoUrl(v)} {...EXTERNAL} className="cr-video__wait" tabIndex={-1} aria-hidden="true"><i className={icons[v.platform]} /></a>
-        )}
-      </div>
+    <li className="cr-video">
+      <VideoFrame video={v} />
       <div className="cr-video__meta">
-        <span className="cr-v-tag"><i className={icons[v.platform]} aria-hidden="true" /> {v.platform}</span>
+        <span className="cr-v-tag"><i className={platformIcons[v.platform]} aria-hidden="true" /> {v.platform}</span>
         <a href={videoUrl(v)} {...EXTERNAL} className="cr-video__title">{v.title}</a>
         <span className="cr-video__by">{v.author}</span>
       </div>
@@ -69,11 +17,9 @@ function VideoCard({ video: v, playing, onPlay }: CardProps) {
   );
 }
 
-/** A row of public videos from other creators. Renders nothing if crimson-videos.ts is empty. */
+/** A row of public videos from other creators. Renders nothing if there are none left after the Influence phones. */
 export default function VideoShowcase() {
   const track = useRef<HTMLUListElement | null>(null);
-  // One YouTube player at a time: starting another puts the first back to its thumbnail, so two never sound together.
-  const [playing, setPlaying] = useState<string | null>(null);
   if (!videos.length) return null;
 
   const move = (dir: 1 | -1) => {
@@ -101,7 +47,7 @@ export default function VideoShowcase() {
 
       <div className="cr-videos__viewport cr-reveal">
         <ul ref={track} className="cr-videos__track" tabIndex={0} aria-label="Videos">
-          {videos.map((v) => <VideoCard key={`${v.platform}-${v.id}`} video={v} playing={playing === v.id} onPlay={() => setPlaying(v.id)} />)}
+          {videos.map((v) => <VideoCard key={`${v.platform}-${v.id}`} video={v} />)}
         </ul>
       </div>
 

@@ -9,6 +9,8 @@ export type Faq = { q: string; a: string };
 export type ServiceVisual =
   | { kind: "headlines"; items: { tag: string; head: string }[] }
   | { kind: "phones"; labels: string[] }
+  /** The phones with real videos in them (see crimson-videos.ts). */
+  | { kind: "videos" }
   | { kind: "profile"; assets: string[] }
   | { kind: "deck" }
   | { kind: "funnel" };
@@ -87,7 +89,7 @@ export const services: Service[] = [
   },
   {
     slug: "influencer-marketing",
-    visual: { kind: "phones", labels: ["Instagram", "TikTok", "YouTube"] },
+    visual: { kind: "videos" },
     no: "02",
     navLabel: "Influencer Marketing",
     title: "Influencer Marketing",

@@ -6,6 +6,7 @@ import ServicesIndex from "@/components/crimson/ServicesIndex";
 import GlobalMedia from "@/components/crimson/GlobalMedia";
 import OutletDirectory from "@/components/crimson/OutletDirectory";
 import LogoMarquee from "@/components/crimson/LogoMarquee";
+import VideoPhones from "@/components/crimson/VideoPhones";
 import VideoShowcase from "@/components/crimson/VideoShowcase";
 import FeatureSection from "@/components/crimson/FeatureSection";
 import DigitalGrowth from "@/components/crimson/DigitalGrowth";
@@ -14,7 +15,7 @@ import IntegratedCampaign from "@/components/crimson/IntegratedCampaign";
 import CaseStudies from "@/components/crimson/CaseStudies";
 import Testimonials from "@/components/crimson/Testimonials";
 import CtaBand from "@/components/crimson/CtaBand";
-import { CreatorPhones, Equation, HeadlineStack, ProfileCard, StudioDeck } from "@/components/crimson/Visuals";
+import { Equation, HeadlineStack, ProfileCard, StudioDeck } from "@/components/crimson/Visuals";
 import {
   aboutTeaser, aiHeadlines, aiTech, influence, personalBrand, personalBrandAssets, reach, studio, visaCategories, visaMedia, type Feature,
 } from "@/data/crimson-home";
@@ -39,7 +40,7 @@ export default function CrimsonHome() {
       <OutletDirectory limit={6} />
       <LogoMarquee />
       {/* 05 */}
-      <FeatureSection feature={influence} visual={<CreatorPhones labels={influence.platforms ?? []} />} />
+      <FeatureSection feature={influence} visual={<VideoPhones />} />
       <VideoShowcase />
       {/* 06 */}
       <DigitalGrowth />

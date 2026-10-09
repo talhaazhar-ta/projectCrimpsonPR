@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { siteUrl } from "@/data/crimson-site";
 
-const OG_IMAGE = { url: "/assets/img/crimson/logos-pub.png", width: 576, height: 403, alt: "The Crimson PR" };
+/** The share card: the masthead on ivory. */
+export const OG_IMAGE = { url: "/assets/img/crimson/logo/og-image.png", width: 1200, height: 630, alt: "The Crimson PR" };
 
 /** Title, description, canonical and social cards for one page. */
 export function pageMeta({ title, description, path }: { title: string; description: string; path: string }): Metadata {

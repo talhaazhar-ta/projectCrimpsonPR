@@ -1,5 +1,6 @@
 import CrimsonHome from "@/components/homes/crimson"
 import { contact, jsonLdHtml, positioning, siteUrl } from "@/data/crimson-site"
+import { OG_IMAGE } from "@/lib/seo"
 import { Metadata } from "next"
 
 // Absolute: the home page title is the full brand line, without the layout's " | The Crimson PR" suffix.
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
     siteName: "The Crimson PR",
     title,
     description,
-    images: [{ url: "/assets/img/crimson/logos-pub.png", width: 576, height: 403, alt: "News outlets featuring The Crimson PR clients" }],
+    images: [OG_IMAGE],
   },
   twitter: { card: "summary_large_image", title, description },
 }
@@ -29,7 +30,7 @@ const jsonLd = {
   legalName: "CrimsonMark LLC",
   slogan: positioning,
   url: siteUrl,
-  logo: `${siteUrl}/assets/img/crimson/logo-new-sm.png`,
+  logo: `${siteUrl}/assets/img/crimson/logo/masthead.png`,
   email: contact.email,
   telephone: "+1-305-765-2189",
   sameAs: ["https://www.linkedin.com/company/the-crimson-pr"],
