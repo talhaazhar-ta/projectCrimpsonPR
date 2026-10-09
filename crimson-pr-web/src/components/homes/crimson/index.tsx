@@ -6,6 +6,7 @@ import ServicesIndex from "@/components/crimson/ServicesIndex";
 import GlobalMedia from "@/components/crimson/GlobalMedia";
 import OutletDirectory from "@/components/crimson/OutletDirectory";
 import LogoMarquee from "@/components/crimson/LogoMarquee";
+import VideoShowcase from "@/components/crimson/VideoShowcase";
 import FeatureSection from "@/components/crimson/FeatureSection";
 import DigitalGrowth from "@/components/crimson/DigitalGrowth";
 import FlowDiagram from "@/components/crimson/FlowDiagram";
@@ -39,6 +40,7 @@ export default function CrimsonHome() {
       <LogoMarquee />
       {/* 05 */}
       <FeatureSection feature={influence} visual={<CreatorPhones labels={influence.platforms ?? []} />} />
+      <VideoShowcase />
       {/* 06 */}
       <DigitalGrowth />
       {/* 07 */}

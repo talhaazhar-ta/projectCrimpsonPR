@@ -1426,6 +1426,36 @@ img.cr-quote__avatar { object-fit: cover; }
 @media (max-width: 991px) { .cr-edit__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 575px) { .cr-edit__grid { grid-template-columns: 1fr; } }
 
+/* ---------- Videos (public videos from other creators) ---------- */
+.cr-videos { overflow: visible; }
+.cr-videos .cr-carousel-head { margin-bottom: clamp(28px, 4vw, 44px); }
+.cr-videos .cr-head .cr-sub { margin: 0 !important; }
+.cr-videos .cr-head .cr-h2 { margin-bottom: 14px !important; }
+/* The row runs to the screen edge and lines up with the container on its left. */
+.cr-videos__viewport { --cr-videos-pad: max(var(--cr-gutter), calc((100vw - 1296px) / 2)); }
+.cr-videos__track {
+  display: flex; gap: 20px; margin: 0; padding: 4px var(--cr-videos-pad) 20px; list-style: none;
+  overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: var(--cr-videos-pad); overscroll-behavior-x: contain;
+  scrollbar-width: thin; scrollbar-color: var(--cr-rule) transparent;
+}
+.cr-video { flex: 0 0 auto; width: min(328px, calc(100vw - 56px)); display: grid; gap: 14px; align-content: start; scroll-snap-align: start; }
+.cr-video__frame { position: relative; aspect-ratio: 9 / 16; overflow: hidden; background: var(--cr-night); border: 1px solid var(--cr-rule); border-radius: 14px; }
+.cr-video__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+.cr-video__play { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; display: grid; place-items: center; cursor: pointer; }
+.cr-video__play img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cr-video__play span { position: relative; display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: var(--cr-crimson); color: #fff; font-size: 20px; padding-left: 4px; transition: transform .25s var(--cr-ease); }
+@media (hover: hover) { .cr-video__play:hover span { transform: scale(1.08); } }
+.cr-video__wait { position: absolute; inset: 0; display: grid; place-items: center; font-size: 36px; color: rgba(255, 255, 255, .5) !important; }
+/* The frame clips, so the focus ring is drawn inside it. */
+.cr-page .cr-video__play:focus-visible { outline: 3px solid #fff; outline-offset: -6px; }
+.cr-video__meta { display: grid; gap: 4px; }
+.cr-video__meta .cr-v-tag { font-size: 12px; }
+.cr-video__title { font-family: var(--cr-serif); font-size: 19px; font-weight: 600; line-height: 1.25; color: var(--cr-ink) !important; }
+@media (hover: hover) { .cr-video__title:hover { color: var(--cr-accent) !important; } }
+.cr-video__by { font-size: 15px; color: var(--cr-ink-3); }
+.cr-videos__note { margin: 12px 0 0; font-size: 14px !important; color: var(--cr-ink-3) !important; }
+@media (max-width: 575px) { .cr-videos .cr-carousel-nav { display: none; } }
+
 /* ---------- Outlet directory ---------- */
 .cr-outlets { background: var(--cr-paper); border-block: 1px solid var(--cr-rule); }
 .cr-outlets--teaser { padding-top: 0; border-top: 0; }
@@ -1507,7 +1537,7 @@ img.cr-quote__avatar { object-fit: cover; }
 
 /* ---------- Print ---------- */
 @media print {
-  .cr-topbar, .cr-header, .cr-drawer, .cr-top, .cr-sticky, .cr-ticker, .cr-svcnav, .cr-crumbs, .cr-faq-tools, .cr-blog-tools, .cr-share, .cr-postnav, .cr-faq-nav, .cr-carousel-nav, .cr-dots, .cr-logos { display: none !important; }
+  .cr-topbar, .cr-header, .cr-drawer, .cr-top, .cr-sticky, .cr-ticker, .cr-svcnav, .cr-crumbs, .cr-faq-tools, .cr-blog-tools, .cr-share, .cr-postnav, .cr-faq-nav, .cr-carousel-nav, .cr-dots, .cr-logos, .cr-videos { display: none !important; }
   .cr-js .cr-reveal { opacity: 1 !important; transform: none !important; }
   .cr-js .cr-arc li { opacity: 1 !important; }
   .cr-page { background: #fff; }
