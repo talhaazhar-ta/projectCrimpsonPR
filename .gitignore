@@ -25,3 +25,8 @@ wordpress/*.zip
 
 # old WordPress site snapshots (local reference only)
 oldSiteResources/
+
+# local working files, not part of the site
+/new
+/brand/
+/crimson-pr-web-deploy.zip

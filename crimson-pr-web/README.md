@@ -24,7 +24,7 @@ npm run build    # needs network access (fonts come from Google Fonts)
 
 ## Forms (enquiry and newsletter)
 
-The forms are sent by WordPress, so they appear only in the WordPress build (`formsBase` in `src/data/crimson-site.ts`): the enquiry form on `/contact`, above the booking card, and the newsletter box in the footer. The plugin receives them at `/wp-json/crimson/v1/contact` and `/subscribe` and emails them with `wp_mail()`, to the addresses set under Settings → Crimson PR Site. Everywhere else (dev, the VPS preview) the site shows no forms and every contact button opens the Calendly booking page.
+The forms are sent by WordPress, so they appear only in the WordPress build (`formsBase` in `src/data/crimson-site.ts`): the enquiry form on `/contact`, above the booking card, and the newsletter box in the footer. The plugin receives them at `/wp-json/crimson/v1/contact` and `/subscribe` and emails them with `wp_mail()`, to the addresses set under Settings → Crimson PR Site. Everywhere else (dev, or a plain Node host) the site shows no forms and every contact button opens the Calendly booking page.
 
 The form rules live twice: `src/lib/contact-schema.ts` (browser) and `crimson-pr-site.php` (server). Change both together.
 
@@ -43,13 +43,4 @@ The script exports the site as static files into the plugin's `site/` folder, wr
 - The plugin folder must stay named `crimson-pr-site`: JS, CSS, fonts and images load from `/wp-content/plugins/crimson-pr-site/site` so the web server sends them without starting WordPress.
 - After going live, clear any page cache the host or another plugin keeps.
 
-## Deploy (VPS preview)
-
-App directory `/var/www/crimson-pr`, pm2 process `crimson-pr` on `127.0.0.1:3010`, behind nginx (`/etc/nginx/sites-available/crimson-pr.conf`, which whitelists the live paths).
-
-```bash
-# upload the source without node_modules/.next, then on the server:
-npm ci && npm run build && pm2 restart crimson-pr --update-env
-```
-
-New routes also need a matching `location` entry in the nginx config. The preview is temporary; the live site runs on the client's WordPress.
+The earlier preview on a VPS (crimsonpr.srv1719477.hstgr.cloud, Node behind nginx) was removed on 2026-10-10. `npm run build && npm start` still runs the site on any Node host.
