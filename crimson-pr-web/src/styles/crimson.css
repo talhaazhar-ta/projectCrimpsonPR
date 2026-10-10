@@ -768,8 +768,10 @@ img.cr-quote__avatar { object-fit: cover; }
 }
 
 .cr-formcard { position: relative; padding: clamp(24px, 4vw, 48px); background: var(--cr-paper); border: 1px solid var(--cr-rule); border-top: 2px solid var(--cr-crimson); }
+.cr-formcard + .cr-formcard { margin-top: clamp(24px, 3vw, 40px); }
 .cr-formcard .cr-h2 { margin-bottom: 12px !important; }
 .cr-formcard .cr-sub { margin-bottom: 32px !important; }
+.cr-formcard .cr-hero__actions { margin-top: 28px; }
 
 .cr-field label, .cr-field legend {
   display: block; margin-bottom: 8px; padding: 0; float: none; width: auto;

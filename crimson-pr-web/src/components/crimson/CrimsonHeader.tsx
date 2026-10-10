@@ -1,8 +1,9 @@
 "use client";
 import { useCallback, useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { usePathname } from "next/navigation";
-import { contact, cta, EXTERNAL, navItems, tagline, type NavItem } from "@/data/crimson-site";
+import { contact, cta, navItems, tagline, type NavItem } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 import { readHash, useFocusTrap, useScrollHeader } from "./hooks";
 import CrimsonLogo from "./CrimsonLogo";
 import ThemeToggle from "./ThemeToggle";
@@ -166,9 +167,9 @@ export default function CrimsonHeader() {
             </ul>
           </nav>
 
-          <Link href={contact.projectUrl} className="cr-btn cr-btn--primary cr-nav__cta">
+          <ActionLink href={contact.projectUrl} className="cr-btn cr-btn--primary cr-nav__cta">
             {cta.primary}
-          </Link>
+          </ActionLink>
 
           <ThemeToggle />
 
@@ -234,9 +235,7 @@ export default function CrimsonHeader() {
             })}
           </ul>
           <div className="cr-drawer__actions">
-            <Link href={contact.projectUrl} onClick={closeDrawer} className="cr-btn cr-btn--primary w-100">{cta.primary}</Link>
-            <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--outline w-100">{cta.secondary}</a>
-          </div>
+            <ActionLink href={contact.projectUrl} onClick={closeDrawer} className="cr-btn cr-btn--primary w-100">{cta.primary}</ActionLink>          </div>
           <ThemeToggle labelled />
           <div className="cr-drawer__contact">
             <a href={contact.phoneHref}>{contact.phone}</a>

@@ -399,7 +399,6 @@ export const services: Service[] = [
 
 export const getService = (slug: string) => services.find((s) => s.slug === slug);
 export const serviceHref = (slug: string) => `/${slug}`;
-export const contactHref = (contactId: string) => `/contact?service=${contactId}`;
 
 /** Previous and next service in list order, wrapping around. */
 export function serviceNeighbours(slug: string) {

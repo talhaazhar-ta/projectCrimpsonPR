@@ -18,7 +18,8 @@ export const hero = {
     "The Crimson PR is a global PR and marketing studio helping brands, founders, executives and creators build visibility through media, influence, content and digital growth.",
     "From global media relations and influencer campaigns to social media, paid advertising and executive positioning, we turn expertise into attention and attention into opportunity.",
   ],
-  primary: { label: "Start a project", href: "/contact" },
+  // Label of the main button; it opens the booking page (`contact.projectUrl` in crimson-site.ts).
+  primary: "Start a project",
   secondary: { label: "Explore our services", href: "/services" },
   // Heading for the five points beside the headline (the points are `benefits` in crimson-site.ts).
   arcLabel: "Why The Crimson PR",

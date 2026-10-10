@@ -1,5 +1,5 @@
 import { Metadata } from "next"
-import Link from "next/link"
+import Link from "@/components/crimson/SiteLink"
 import CrimsonHeader from "@/components/crimson/CrimsonHeader"
 import CrimsonFooter from "@/components/crimson/CrimsonFooter"
 import { contact, cta, EXTERNAL } from "@/data/crimson-site"

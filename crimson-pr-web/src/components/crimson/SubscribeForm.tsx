@@ -1,5 +1,6 @@
 "use client";
 import { FormEvent, useState } from "react";
+import { formsBase } from "@/data/crimson-site";
 import { isValidEmail } from "@/lib/contact-schema";
 
 type Status = "idle" | "loading" | "success" | "error";
@@ -25,7 +26,7 @@ export default function SubscribeForm() {
     const timer = setTimeout(() => ctrl.abort(), 15_000);
     let failure = "Something went wrong. Please try again.";
     try {
-      const res = await fetch("/api/subscribe", {
+      const res = await fetch(`${formsBase}/subscribe`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email: value, company: honeypot }),

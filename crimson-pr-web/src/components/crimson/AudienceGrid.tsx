@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { audiencesHero, homeAudiences } from "@/data/crimson-audiences";
 
 /** "Who we work with": the six audience cards. */

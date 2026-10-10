@@ -1,6 +1,7 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { hero } from "@/data/crimson-home";
-import { benefits } from "@/data/crimson-site";
+import { benefits, contact } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 import { BenefitArc } from "./Visuals";
 
 /** Home hero: one headline, two actions and the five reasons to choose the studio. */
@@ -15,7 +16,7 @@ export default function HeroEditorial() {
             <p className="cr-lead cr-reveal">{hero.text[0]}</p>
             <p className="cr-hero__more cr-reveal">{hero.text[1]}</p>
             <div className="cr-hero__actions cr-reveal">
-              <Link href={hero.primary.href} className="cr-btn cr-btn--primary">{hero.primary.label}</Link>
+              <ActionLink href={contact.projectUrl} className="cr-btn cr-btn--primary">{hero.primary}</ActionLink>
               <Link href={hero.secondary.href} className="cr-btn cr-btn--link">
                 {hero.secondary.label} <span aria-hidden="true">→</span>
               </Link>

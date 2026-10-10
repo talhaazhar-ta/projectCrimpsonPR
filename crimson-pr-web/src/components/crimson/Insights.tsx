@@ -1,5 +1,5 @@
 "use client";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { A11y, Keyboard, Pagination } from "swiper/modules";
 import { posts } from "@/data/crimson-home";

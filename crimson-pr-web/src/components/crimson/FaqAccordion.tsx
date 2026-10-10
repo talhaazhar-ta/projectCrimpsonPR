@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { contact, EXTERNAL } from "@/data/crimson-site";
 import { featuredFaqs } from "@/data/crimson-faqs";
 

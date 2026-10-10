@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
 import Image from "next/image";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { caseStudies, workCategories, type CaseStudy } from "@/data/crimson-work";
 
 const ALL = "All";

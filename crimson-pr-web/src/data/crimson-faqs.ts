@@ -89,7 +89,7 @@ export const faqCategories: FaqCategory[] = [
       {
         id: "pricing",
         q: "How much does it cost?",
-        a: "It depends on the scope. After a first conversation we send a written proposal with a clear price. The contact form asks for a budget range so we can recommend something realistic.",
+        a: "It depends on the scope. After a first conversation we send a written proposal with a clear price. On the call we ask for a budget range so we can recommend something realistic.",
         featured: true,
         contactActions: true,
       },

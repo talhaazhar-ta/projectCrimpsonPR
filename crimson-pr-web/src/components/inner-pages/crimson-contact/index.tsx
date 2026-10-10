@@ -5,15 +5,14 @@ import ContactForm from "@/components/crimson/ContactForm";
 import ProcessSteps from "@/components/crimson/ProcessSteps";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import CtaBand from "@/components/crimson/CtaBand";
-import { contact, EXTERNAL } from "@/data/crimson-site";
+import { contact, cta, EXTERNAL, formsBase } from "@/data/crimson-site";
 import { allFaqs } from "@/data/crimson-faqs";
-import { contactCta, contactFaqIds, contactHero, contactSteps, helpWith, contactStepsHead, replyNote } from "@/data/crimson-contact";
+import { contactBooking, contactCta, contactFaqIds, contactForm, contactHero, contactSteps, helpWith, contactStepsHead, replyNote } from "@/data/crimson-contact";
 
 const channels = [
   { label: "Phone", value: contact.phone, href: contact.phoneHref, note: "Call us directly." },
   { label: "WhatsApp", value: "Message us", href: contact.whatsappUrl, note: "Quick questions, any time zone.", external: true },
   { label: "Email", value: contact.email, href: `mailto:${contact.email}`, note: "Send us your brief." },
-  { label: "Consultation", value: "Book a 30-minute call", href: contact.consultUrl, note: "Walk through your goals with us.", external: true },
 ];
 
 const faqs = contactFaqIds
@@ -23,16 +22,28 @@ const faqs = contactFaqIds
 export default function CrimsonContact() {
   return (
     <CrimsonShell>
-      <PageHero crumb="Contact" kicker={contactHero.kicker} title={contactHero.title} lead={contactHero.lead} primary={{ label: "Start a project", href: "#cr-form-title" }} />
+      <PageHero crumb="Contact" kicker={contactHero.kicker} title={contactHero.title} lead={contactHero.lead} primary={{ label: cta.secondary, href: contact.consultUrl }} />
 
-      <section className="cr-section cr-contact" aria-labelledby="cr-form-title">
+      <section className="cr-section cr-contact" aria-labelledby="cr-book-title">
         <div className="container">
           <div className="row g-4 g-lg-5">
             <div className="col-lg-7">
+              {formsBase && (
+                <div className="cr-formcard cr-reveal">
+                  <h2 className="cr-h2">{contactForm.title}</h2>
+                  <p className="cr-sub">{replyNote} {contactForm.text}</p>
+                  <ContactForm />
+                </div>
+              )}
               <div className="cr-formcard cr-reveal">
-                <h2 id="cr-form-title" className="cr-h2">Start a project</h2>
-                <p className="cr-sub">{replyNote} Tell us what you need and we will come back with a recommendation.</p>
-                <ContactForm />
+                <h2 id="cr-book-title" className="cr-h2">{contactBooking.title}</h2>
+                <p className="cr-sub">{contactBooking.text}</p>
+                <ul className="cr-checks">
+                  {contactBooking.points.map((p) => <li key={p}>{p}</li>)}
+                </ul>
+                <div className="cr-hero__actions">
+                  <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">Choose a time</a>
+                </div>
               </div>
             </div>
 
@@ -71,7 +82,7 @@ export default function CrimsonContact() {
 
       <ProcessSteps items={contactSteps} kicker={contactStepsHead.kicker} title={contactStepsHead.title} />
       <FaqAccordion items={faqs} />
-      <CtaBand kicker={contactCta.kicker} title={contactCta.title} text={contactCta.text} primary={{ label: "Book a consultation", href: contact.consultUrl }} secondary={{ label: "Message us on WhatsApp", href: contact.whatsappUrl }} />
+      <CtaBand kicker={contactCta.kicker} title={contactCta.title} text={contactCta.text} primary={{ label: cta.secondary, href: contact.consultUrl }} secondary={{ label: "Message us on WhatsApp", href: contact.whatsappUrl }} />
     </CrimsonShell>
   );
 }

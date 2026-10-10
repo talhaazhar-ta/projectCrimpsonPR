@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import CtaBand from "@/components/crimson/CtaBand";
 import PostImage from "@/components/crimson/PostImage";

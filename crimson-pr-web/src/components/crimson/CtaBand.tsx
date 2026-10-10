@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import { contact, cta } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 import { finalCta } from "@/data/crimson-home";
 
 type Action = { label: string; href: string };
@@ -13,16 +13,6 @@ type Props = {
   secondary?: Action | false;
 };
 
-const isExternal = (href: string) => /^https?:\/\//.test(href);
-
-function Button({ action, className }: { action: Action; className: string }) {
-  return isExternal(action.href) ? (
-    <a href={action.href} {...EXTERNAL} className={className}>{action.label}</a>
-  ) : (
-    <Link href={action.href} className={className}>{action.label}</Link>
-  );
-}
-
 export default function CtaBand({ kicker = finalCta.kicker, title = finalCta.title, text = finalCta.text, primary, secondary }: Props) {
   const main = primary ?? { label: cta.primary, href: contact.projectUrl };
   const second = secondary === false ? null : secondary ?? { label: cta.secondary, href: contact.consultUrl };
@@ -34,9 +24,9 @@ export default function CtaBand({ kicker = finalCta.kicker, title = finalCta.tit
           <h2 id="cr-cta-title" className="cr-h2 cr-reveal">{title}</h2>
           <p>{text}</p>
           <div className="cr-cta__actions">
-            <Button action={main} className="cr-btn cr-btn--light" />
+            <ActionLink href={main.href} className="cr-btn cr-btn--light">{main.label}</ActionLink>
             {/* Never two buttons to the same place. */}
-            {second && second.href !== main.href && <Button action={second} className="cr-btn cr-btn--ghost" />}
+            {second && second.href !== main.href && <ActionLink href={second.href} className="cr-btn cr-btn--ghost">{second.label}</ActionLink>}
           </div>
         </div>
       </div>

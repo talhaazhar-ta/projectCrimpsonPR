@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";
 import ProcessSteps from "@/components/crimson/ProcessSteps";

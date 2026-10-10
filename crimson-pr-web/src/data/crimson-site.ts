@@ -3,8 +3,15 @@
 
 import { serviceHref, services } from "./crimson-services";
 import { audiences } from "./crimson-audiences";
+import { asset } from "@/lib/asset";
 
 export const siteUrl = "https://thecrimsonpr.com";
+
+/**
+ * Where the enquiry and newsletter forms post to. Set only in the WordPress build
+ * (`/wp-json/crimson/v1`, served by the plugin in ../wordpress). When empty the site shows no forms.
+ */
+export const formsBase = process.env.NEXT_PUBLIC_FORMS_BASE ?? "";
 
 /** Small brand descriptor (top bar, footer, metadata). */
 export const tagline = "PR. Media. Influence. Growth.";
@@ -12,12 +19,15 @@ export const tagline = "PR. Media. Influence. Growth.";
 export const statement = "Make your brand impossible to ignore.";
 export const positioning = "We build visibility for brands, founders and people shaping what comes next.";
 
+const consultUrl = "https://calendly.com/hello-thecrimsonpr/30min";
+
 export const contact = {
   phone: "+1 (305) 765-2189",
   phoneHref: "tel:+13057652189",
   email: "hello@thecrimsonpr.com",
-  consultUrl: "https://calendly.com/hello-thecrimsonpr/30min",
-  projectUrl: "/contact",
+  consultUrl,
+  // "Start a project" opens the booking page too; the enquiry form, when there is one, sits on /contact.
+  projectUrl: consultUrl,
   whatsappUrl: "https://wa.me/13057652189",
   // TODO(client): only LinkedIn is a confirmed profile. Add the real URL to each of the others to show it in the footer.
   socials: [
@@ -112,7 +122,7 @@ const outletNames: [string, string][] = [
 
 export const outletLogos = outletNames.map(([file, name]) => ({
   name,
-  src: `/assets/img/crimson/outlets/${file}.png`,
+  src: asset(`/assets/img/crimson/outlets/${file}.png`),
 }));
 
 /** rel for links that open in a new tab. */

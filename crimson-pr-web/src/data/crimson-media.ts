@@ -37,7 +37,7 @@ export const formats = ["Online", "Print", "Podcast", "Interview", "Feature", "P
 export const mediaFinder = {
   kicker: "Find your media",
   title: "Where should your story appear?",
-  text: "Choose a region, the industries you work in and the formats you have in mind. Send us the selection and we will reply with the media that fit.",
+  text: "Choose a region, the industries you work in and the formats you have in mind. Then book a call and we will walk you through the media that fit.",
   cta: "Find the right media for your story",
 };
 

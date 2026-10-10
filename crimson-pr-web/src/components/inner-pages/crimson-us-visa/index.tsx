@@ -1,12 +1,13 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import CtaBand from "@/components/crimson/CtaBand";
-import { contactHref } from "@/data/crimson-services";
+import ActionLink from "@/components/crimson/ActionLink";
+import { contact } from "@/data/crimson-site";
 import { usVisaFaqs, usVisaHero, usVisaLegal, usVisaPillars, usVisaRole, usVisaWho } from "@/data/crimson-visa";
 
-const primary = { label: usVisaHero.cta, href: contactHref("visa-media") };
+const primary = { label: usVisaHero.cta, href: contact.projectUrl };
 
 export default function CrimsonUsVisa() {
   return (
@@ -45,7 +46,7 @@ export default function CrimsonUsVisa() {
                 ))}
               </dl>
               <div className="cr-hero__actions cr-reveal">
-                <Link href={primary.href} className="cr-btn cr-btn--primary">{primary.label}</Link>
+                <ActionLink href={primary.href} className="cr-btn cr-btn--primary">{primary.label}</ActionLink>
                 <Link href="/media-for-visa" className="cr-btn cr-btn--link">
                   See the visa media service <span aria-hidden="true">→</span>
                 </Link>

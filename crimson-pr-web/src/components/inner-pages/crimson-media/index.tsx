@@ -8,7 +8,8 @@ import CaseStudies from "@/components/crimson/CaseStudies";
 import CtaBand from "@/components/crimson/CtaBand";
 import { reach } from "@/data/crimson-home";
 import { mediaCta, mediaFinder, mediaHero, mediaHow } from "@/data/crimson-media";
-import { contactHref, getService } from "@/data/crimson-services";
+import { getService } from "@/data/crimson-services";
+import { contact } from "@/data/crimson-site";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import MediaFinder from "./MediaFinder";
 
@@ -26,7 +27,7 @@ export default function CrimsonMedia() {
       <ProcessSteps items={mediaHow.steps} kicker={mediaHow.kicker} title={mediaHow.title} />
       <CaseStudies service="pr-agency" limit={3} kicker="Our work" title="Media campaigns" />
       <FaqAccordion items={faqs} />
-      <CtaBand kicker={mediaCta.kicker} title={mediaCta.title} text={mediaCta.text} primary={{ label: "Get media strategy", href: contactHref("pr-media") }} />
+      <CtaBand kicker={mediaCta.kicker} title={mediaCta.title} text={mediaCta.text} primary={{ label: "Get media strategy", href: contact.projectUrl }} />
     </CrimsonShell>
   );
 }

@@ -1,8 +1,8 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
 import WorldMap from "@/components/crimson/WorldMap";
 import { formats, industries, mediaFinder, regions } from "@/data/crimson-media";
+import { contact, EXTERNAL } from "@/data/crimson-site";
 
 const toggle = (list: string[], v: string) => (list.includes(v) ? list.filter((x) => x !== v) : [...list, v]);
 
@@ -25,7 +25,7 @@ function Group({ title, options, picked, onPick }: GroupProps) {
 
 /**
  * Region, industry and format filters. There is no outlet database behind them: the selection
- * becomes a short brief that is carried to the contact form, where the team replies with matching media.
+ * helps the visitor frame what they want before booking a call with the team.
  */
 export default function MediaFinder() {
   const [region, setRegion] = useState<string[]>([]);
@@ -37,15 +37,6 @@ export default function MediaFinder() {
   const active = region[region.length - 1] ?? null;
   const focus = regions.find((r) => r.id === active);
   const count = region.length + industry.length + format.length;
-
-  const brief = [
-    "I am looking for media for my story.",
-    regionNames.length ? `Regions: ${regionNames.join(", ")}.` : "",
-    industry.length ? `Industries: ${industry.join(", ")}.` : "",
-    format.length ? `Formats: ${format.join(", ")}.` : "",
-  ].filter(Boolean).join("\n");
-  const params = new URLSearchParams({ service: "pr-media" });
-  if (count) params.set("message", brief);
 
   const reset = () => { setRegion([]); setIndustry([]); setFormat([]); };
 
@@ -87,11 +78,11 @@ export default function MediaFinder() {
           <p role="status">
             {count
               ? [regionNames.join(", "), industry.join(", "), format.join(", ")].filter(Boolean).join(" · ")
-              : "Nothing selected yet. You can also send us your story without choosing."}
+              : "Nothing selected yet. You can also book a call without choosing."}
           </p>
           <div className="cr-finder__actions">
             {count > 0 && <button type="button" className="cr-btn cr-btn--link" onClick={reset}>Clear selection</button>}
-            <Link href={`/contact?${params.toString()}`} className="cr-btn cr-btn--primary">{mediaFinder.cta}</Link>
+            <a href={contact.projectUrl} {...EXTERNAL} className="cr-btn cr-btn--primary">{mediaFinder.cta}</a>
           </div>
         </div>
       </div>

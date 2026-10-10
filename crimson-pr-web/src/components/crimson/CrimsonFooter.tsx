@@ -1,5 +1,6 @@
-import Link from "next/link";
-import { contact, cta, EXTERNAL, footerCompany, footerServices, statement, tagline } from "@/data/crimson-site";
+import Link from "@/components/crimson/SiteLink";
+import { contact, cta, EXTERNAL, footerCompany, footerServices, formsBase, statement, tagline } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 import CrimsonLogo from "./CrimsonLogo";
 import SubscribeForm from "./SubscribeForm";
 import ThemeToggle from "./ThemeToggle";
@@ -10,7 +11,7 @@ export default function CrimsonFooter() {
       <div className="container">
         <div className="cr-footer__lead">
           <p className="cr-footer__statement">{statement}</p>
-          <Link href={contact.projectUrl} className="cr-btn cr-btn--light">{cta.primary}</Link>
+          <ActionLink href={contact.projectUrl} className="cr-btn cr-btn--light">{cta.primary}</ActionLink>
         </div>
 
         <div className="row g-4 g-lg-5">
@@ -47,9 +48,9 @@ export default function CrimsonFooter() {
           <div className="col-lg-4">
             <h3 className="cr-footer__title cr-mono">The Crimson Edit</h3>
             <p className="cr-footer__note">
-              PR, media, influence and personal brand. Notes from our studio, sent occasionally.
+              PR, media, influence and personal brand. Notes from our studio{formsBase ? ", sent occasionally" : ""}.
             </p>
-            <SubscribeForm />
+            {formsBase ? <SubscribeForm /> : <Link href="/insights" className="cr-btn cr-btn--ghost">Read the latest</Link>}
           </div>
         </div>
 

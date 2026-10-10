@@ -1,6 +1,6 @@
 "use client";
 import { FormEvent, useCallback, useEffect, useRef, useState } from "react";
-import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import { contact, cta, EXTERNAL, formsBase } from "@/data/crimson-site";
 import { budgetOptions, replyNote, serviceOptions } from "@/data/crimson-contact";
 import { BUDGET_VALUES, LIMITS, SERVICE_IDS, validateContact, type ContactErrors, type ContactInput } from "@/lib/contact-schema";
 
@@ -138,7 +138,7 @@ export default function ContactForm() {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), SEND_TIMEOUT_MS);
     try {
-      const res = await fetch("/api/contact", {
+      const res = await fetch(`${formsBase}/contact`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         signal: ctrl.signal,

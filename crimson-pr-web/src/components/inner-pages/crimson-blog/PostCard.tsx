@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import PostImage from "@/components/crimson/PostImage";
 import { postHref, type BlogPost } from "@/data/crimson-blog";
 

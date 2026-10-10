@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 
 type Crumb = { label: string; href: string };
 
@@ -35,10 +36,13 @@ export default function PageHero({ crumb, trail = [], kicker, title, lead, visua
             <h1 id="cr-page-title" className="cr-display cr-reveal">{title}</h1>
             <p className="cr-lead cr-reveal">{lead}</p>
             <div className="cr-hero__actions cr-reveal">
-              <Link href={main.href} className="cr-btn cr-btn--primary">{main.label}</Link>
-              <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--link">
-                {cta.secondary} <span aria-hidden="true">→</span>
-              </a>
+              <ActionLink href={main.href} className="cr-btn cr-btn--primary">{main.label}</ActionLink>
+              {/* Never two buttons to the same place. */}
+              {main.href !== contact.consultUrl && (
+                <a href={contact.consultUrl} {...EXTERNAL} className="cr-btn cr-btn--link">
+                  {cta.secondary} <span aria-hidden="true">→</span>
+                </a>
+              )}
             </div>
           </div>
           {visual && <div className="col-lg-5 cr-pagehero__visual cr-reveal">{visual}</div>}

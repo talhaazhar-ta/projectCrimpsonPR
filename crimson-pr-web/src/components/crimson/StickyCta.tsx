@@ -1,8 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { contact, cta, EXTERNAL } from "@/data/crimson-site";
+import ActionLink from "./ActionLink";
 
 const FIELD = "input, textarea, select";
 
@@ -54,7 +54,7 @@ export default function StickyCta() {
   if (!enabled) return null;
   return (
     <div className={`cr-sticky${show ? " is-visible" : ""}`} inert={!show}>
-      <Link href={contact.projectUrl} className="cr-btn cr-btn--primary">{cta.primary}</Link>
+      <ActionLink href={contact.projectUrl} className="cr-btn cr-btn--primary">{cta.primary}</ActionLink>
       <a href={contact.whatsappUrl} {...EXTERNAL} className="cr-sticky__icon" aria-label="Message us on WhatsApp (opens in a new tab)">
         <i className="fab fa-whatsapp" aria-hidden="true" />
       </a>

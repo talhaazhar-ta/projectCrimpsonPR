@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { digitalGrowth } from "@/data/crimson-home";
 import { funnelSteps } from "@/data/crimson-services";
 import FlowDiagram from "./FlowDiagram";

@@ -1,4 +1,5 @@
-// Shared by the contact form (client) and /api/contact (server) so the rules can't drift.
+// Rules for the contact form. The WordPress plugin (../wordpress/crimson-pr-site) checks the same
+// rules again on the server: change both together.
 import { budgetOptions, serviceOptions } from "@/data/crimson-contact";
 
 export const LIMITS = { name: 100, email: 254, phone: 24, company: 120, website: 200, country: 80, industry: 80, message: 1000 } as const;

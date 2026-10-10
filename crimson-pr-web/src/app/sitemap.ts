@@ -3,6 +3,9 @@ import { blogPosts, postHref } from "@/data/crimson-blog"
 import { serviceHref, services } from "@/data/crimson-services"
 import { siteUrl } from "@/data/crimson-site"
 
+// Needed for the static export (WordPress build).
+export const dynamic = "force-static"
+
 const pages = ["", "/services", "/global-media", "/who-we-help", "/our-work", "/about", "/insights", "/us-visa-media", "/faqs", "/contact"]
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { outletDirectory, outletGroups } from "@/data/crimson-media";
 
 type Props = {

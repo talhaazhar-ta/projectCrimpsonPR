@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import CrimsonShell from "@/components/crimson/CrimsonShell";
 import PageHero from "@/components/crimson/PageHero";
 import FlowDiagram from "@/components/crimson/FlowDiagram";
@@ -6,8 +6,10 @@ import CaseStudies from "@/components/crimson/CaseStudies";
 import ProcessSteps from "@/components/crimson/ProcessSteps";
 import FaqAccordion from "@/components/crimson/FaqAccordion";
 import CtaBand from "@/components/crimson/CtaBand";
+import ActionLink from "@/components/crimson/ActionLink";
+import { contact } from "@/data/crimson-site";
 import {
-  contactHref, getService, legacyVisaServices, pipelineSteps, serviceHref, serviceNeighbours, type Service,
+  getService, legacyVisaServices, pipelineSteps, serviceHref, serviceNeighbours, type Service,
 } from "@/data/crimson-services";
 import ServiceVisual from "./ServiceVisual";
 
@@ -17,7 +19,7 @@ const diagrams = {
 
 /** One page per service, built from crimson-services.ts. */
 export default function CrimsonService({ service: s }: { service: Service }) {
-  const primary = { label: s.cta, href: contactHref(s.contactId) };
+  const primary = { label: s.cta, href: contact.projectUrl };
   const related = s.related.map(getService).filter((r): r is Service => Boolean(r));
   const diagram = s.diagram ? diagrams[s.diagram] : null;
   const { prev, next } = serviceNeighbours(s.slug);
@@ -82,7 +84,7 @@ export default function CrimsonService({ service: s }: { service: Service }) {
                 </div>
               )}
               <div className="cr-hero__actions cr-reveal">
-                <Link href={primary.href} className="cr-btn cr-btn--primary">{primary.label}</Link>
+                <ActionLink href={primary.href} className="cr-btn cr-btn--primary">{primary.label}</ActionLink>
               </div>
             </div>
           </div>

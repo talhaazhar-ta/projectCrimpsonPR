@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useMemo, useRef, useState } from "react";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import PostImage from "@/components/crimson/PostImage";
 import { blogCategories, postHref, sortedPosts, type BlogPost } from "@/data/crimson-blog";
 import PostCard from "./PostCard";

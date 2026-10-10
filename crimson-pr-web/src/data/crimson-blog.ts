@@ -1,6 +1,8 @@
 // Copy for /insights ("The Crimson Edit") and /insights/[slug]. Post text comes from the original
 // WordPress posts (short excerpts that point to the full feature on Grit Daily).
 
+import { asset } from "@/lib/asset";
+
 export type BlogPost = {
   slug: string;
   title: string;
@@ -49,7 +51,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-08",
     displayDate: "February 8, 2026",
     category: "Media",
-    img: "/assets/img/crimson/blog-sarim-nadeem.webp",
+    img: asset("/assets/img/crimson/blog-sarim-nadeem.webp"),
     imgAlt: "Sarim Nadeem, founder of tech and e-commerce ventures",
     excerpt:
       "An interview with Sarim Nadeem, founder of a tech company, an e-commerce logistics business, the Omni-Channel platform PixelOne and the cable brand Connect With Taar.",
@@ -67,7 +69,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-02",
     displayDate: "February 2, 2026",
     category: "Media",
-    img: "/assets/img/crimson/blog-salman-shahid.jpg",
+    img: asset("/assets/img/crimson/blog-salman-shahid.jpg"),
     imgAlt: "Salman Shahid, chief marketing officer at DevBatch",
     excerpt:
       "Boardrooms, bazaars and the art of the perfect tea: the CMO of a $2.1 million AI-powered digital agency on closing deals before noon and building cardboard castles with his kids.",
@@ -85,7 +87,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-02",
     displayDate: "February 2, 2026",
     category: "Media",
-    img: "/assets/img/crimson/blog-saqib-ur-rehman.png",
+    img: asset("/assets/img/crimson/blog-saqib-ur-rehman.png"),
     imgAlt: "Saqib ur Rehman, sports branding entrepreneur",
     excerpt:
       "How an award-winning sports branding entrepreneur turned the Kashmir Premier League into a commercial success and a vehicle for regional identity.",
@@ -102,7 +104,7 @@ export const blogPosts: BlogPost[] = [
     date: "2026-02-02",
     displayDate: "February 2, 2026",
     category: "Media",
-    img: "/assets/img/crimson/blog-roberto-moraga.jpg",
+    img: asset("/assets/img/crimson/blog-roberto-moraga.jpg"),
     imgAlt: "Aviation architecture project by Roberto Moraga Guerrero",
     excerpt:
       "The work of Roberto Moraga Guerrero, and how American architecture is folding technology, sustainability metrics and human-centered design into one data-driven discipline.",

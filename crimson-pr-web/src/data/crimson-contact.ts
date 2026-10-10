@@ -32,15 +32,28 @@ export const budgetOptions = [
   "Not sure yet",
 ] as const;
 
+/** The enquiry form card. Shown only where the forms can send (`formsBase` in crimson-site.ts). */
+export const contactForm = {
+  title: "Send us your brief",
+  text: "Tell us what you need and we will come back with a recommendation.",
+};
+
+/** The booking card. */
+export const contactBooking = {
+  title: "Book a consultation",
+  text: "Pick a time that suits you. The call is 30 minutes, and you leave with a clear recommendation.",
+  points: ["Times are shown in your own time zone", "You get a confirmation and a calendar invite by email"],
+};
+
 export const contactSteps = [
-  { no: "01", title: "We reply", text: "A member of the team answers within one business day, usually sooner." },
+  { no: "01", title: "You book", text: "Choose a time on our calendar. You get a confirmation and a calendar invite." },
   { no: "02", title: "Consultation", text: "A 30-minute call to understand your goals, audience and timeline." },
   { no: "03", title: "Proposal", text: "You get a written plan and price for the mix of services that fits." },
 ];
 
 export const contactStepsHead = {
   kicker: "What happens next",
-  title: "From your message to a plan",
+  title: "From your call to a plan",
 };
 
 export const contactCta = {

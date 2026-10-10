@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import Link from "next/link";
+import Link from "@/components/crimson/SiteLink";
 import { globalMedia } from "@/data/crimson-home";
 import { regions } from "@/data/crimson-media";
 import WorldMap from "./WorldMap";
