@@ -7,7 +7,8 @@ import IntegratedCampaign from "@/components/crimson/IntegratedCampaign";
 import Testimonials from "@/components/crimson/Testimonials";
 import CtaBand from "@/components/crimson/CtaBand";
 import PostCard from "@/components/inner-pages/crimson-blog/PostCard";
-import { blogUrl, sortedPosts } from "@/data/crimson-blog";
+import ClientList from "@/components/crimson/ClientList";
+import { blogUrl, clientFeatures } from "@/data/crimson-blog";
 import { workCta, workHero, workPress } from "@/data/crimson-work";
 
 export default function CrimsonWork() {
@@ -17,6 +18,8 @@ export default function CrimsonWork() {
 
       {/* Shown once verified case studies exist. */}
       <CaseStudies filter />
+
+      <ClientList />
 
       <section className="cr-section cr-press" id="press" aria-labelledby="cr-press-title">
         <div className="container">
@@ -29,7 +32,7 @@ export default function CrimsonWork() {
             <Link href={blogUrl} className="cr-btn cr-btn--link cr-reveal">All stories <span aria-hidden="true">→</span></Link>
           </div>
           <div className="cr-blog-grid cr-blog-grid--4" data-reveal-stagger>
-            {sortedPosts.slice(0, 4).map((p) => (
+            {clientFeatures.slice(0, 4).map((p) => (
               <div key={p.slug} className="cr-reveal"><PostCard post={p} /></div>
             ))}
           </div>

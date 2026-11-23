@@ -2,6 +2,7 @@
 // WordPress posts (short excerpts that point to the full feature on Grit Daily).
 
 import { asset } from "@/lib/asset";
+import { founderProfiles } from "./crimson-founders";
 
 export type BlogPost = {
   slug: string;
@@ -17,14 +18,16 @@ export type BlogPost = {
   /** Headline of the original feature, shown under the page title. */
   subtitle?: string;
   body: string[];
-  /** Full feature. `url` is missing where the original page did not link to it. */
-  source: { name: string; url?: string };
+  /** Full feature elsewhere. Missing when the complete story is published here. `url` is missing where the original page did not link to it. */
+  source?: { name: string; url?: string };
+  /** The subject is not a Crimson client: keep this story out of "Client features". */
+  independent?: boolean;
 };
 
 export const blogHero = {
   kicker: "Insights",
   title: "The Crimson Edit",
-  lead: "Notes on PR, influence, personal brand and the media, with features from the founders, executives and specialists we have worked with.",
+  lead: "Notes on PR, influence, personal brand and the media, with profiles of the founders, executives and specialists shaping business and AI.",
 };
 
 export const blogCta = {
@@ -45,6 +48,7 @@ export const editCategories = [
 ];
 
 export const blogPosts: BlogPost[] = [
+  ...founderProfiles,
   {
     slug: "innovation-and-leadership-an-exclusive-interview-with-sarim-nadeem-founder-of-tech-and-e-commerce-ventures",
     title: "Innovation and Leadership: An Exclusive Interview with Sarim Nadeem",
@@ -118,6 +122,9 @@ export const blogPosts: BlogPost[] = [
 
 // Newest first; same-day posts keep the order above.
 export const sortedPosts = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : a.date > b.date ? -1 : 0));
+
+// Stories about actual clients, for the "Client features" section on /our-work.
+export const clientFeatures = sortedPosts.filter((p) => !p.independent);
 
 // In the order of editCategories, limited to sections that have at least one post.
 export const blogCategories = editCategories.map((c) => c.name).filter((name) => blogPosts.some((p) => p.category === name));

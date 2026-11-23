@@ -1,6 +1,8 @@
 // Proof content: case studies, testimonials and team. Edit copy here, not in components.
 // Everything in this file must be real and verified. While a list is empty, its section is not rendered anywhere.
 
+import { asset } from "@/lib/asset";
+
 export const workCategories = ["PR", "Influencer", "Personal branding", "AI", "Social", "Media", "Podcast", "Performance"] as const;
 export type WorkCategory = (typeof workCategories)[number];
 
@@ -48,6 +50,36 @@ export type TeamMember = {
 
 // TODO(client): supply team members with real photographs.
 export const team: TeamMember[] = [];
+
+export type Client = {
+  name: string;
+  /** Company name, when the client is listed with one. */
+  company?: string;
+  work: string;
+  logo?: string;
+};
+
+// From the client's "Crimson_PR_Client_List" document (latest version: 12 clients, 6 logos).
+// A client who also has an Insights profile must not have `independent: true` in crimson-founders.ts.
+export const clients: Client[] = [
+  { name: "Abdul Rashid", company: "Luxury Bookings", work: "Luxury Bookings FZE (UAE) & Luxury Bookings USA LLC. Luxury hospitality.", logo: asset("/assets/img/crimson/clients/luxury-bookings.webp") },
+  { name: "Usman Tariq", company: "DentalAssist.ai", work: "AI patient communication for dental practices.", logo: asset("/assets/img/crimson/clients/dentalassist.webp") },
+  { name: "Sultan Saber Shad", company: "Boston Industries", work: "Custom apparel manufacturer, Sialkot.", logo: asset("/assets/img/crimson/clients/boston-industries.webp") },
+  { name: "Zeeshan Sikander", company: "Zenkoders", work: "Software, mobile app and AI development.", logo: asset("/assets/img/crimson/clients/zenkoders.webp") },
+  { name: "Muhammad Nabeel Shamim", company: "DigiReps", work: "Remote workforce and talent solutions (New York). Also Prodigy Solutions.", logo: asset("/assets/img/crimson/clients/digireps.webp") },
+  { name: "Muhammad Jahanzeb", company: "Prismdrill", work: "Marketplace management agency (Temu, eBay, Walmart, TikTok Shop).", logo: asset("/assets/img/crimson/clients/prismdrill.webp") },
+  { name: "Muhammad Haseeb Jameel", work: "Senior project manager, power infrastructure & EPC" },
+  { name: "Owais Wali", work: "Talent acquisition professional" },
+  { name: "Tauseef Malik", work: "Senior finance leader, chartered management accountant" },
+  { name: "Mohammad Usama Anwer", work: "Marketplace & eCommerce operator" },
+  { name: "Burhan Rasool", work: "GovTech expert, World Bank consultant, KPITB Board member" },
+  { name: "Haris Ali Shamsi", work: "Sales trainer and consultant" },
+];
+
+export const workClients = {
+  kicker: "Our clients",
+  title: "Founders, companies and leaders we work with",
+};
 
 export const workHero = {
   kicker: "Our work",
