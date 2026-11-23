@@ -54,7 +54,7 @@ Merged to `main`:
 
 Still open:
 
-- [ ] **Upload the plugin zip in `wp-admin`.** Until then none of the above is on the live site. Remove this item once it is done and checked.
+- [ ] **Re-upload the latest plugin zip in `wp-admin`.** A live check on 2026-11-23 found an earlier build: the 21 Insights stories are up, but `/our-work` shows 11 clients and 5 logos, with no DigiReps. Run `npm run build:wordpress` from current `main`, upload, then confirm `/our-work#clients` shows 12 clients and 6 logos. Remove this item once that is checked.
 - [ ] Client to confirm that all 12 clients agree to be named publicly.
 - [ ] Molagri funding: the two Molagri articles say $5.8M, as most sources do, but BetaKit reports $5.2M.
 - [ ] Only the main claims for Databricks, Applied Compute, The Altruists, CruiseCup and RLabs were spot-checked. The other profiles are as supplied.
