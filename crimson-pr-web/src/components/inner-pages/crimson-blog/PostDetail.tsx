@@ -46,20 +46,22 @@ export default function PostDetail({ post }: { post: BlogPost }) {
             <div className="cr-article__prose cr-prose">
               {post.body.map((para, k) => <p key={k}>{para}</p>)}
 
-              <aside className="cr-source" aria-label="Full feature">
-                <span className="cr-mono">Original feature</span>
-                {post.source.url ? (
-                  <>
-                    <p>This is a summary. The complete article is published on {post.source.name}.</p>
-                    <a href={post.source.url} {...EXTERNAL} className="cr-btn cr-btn--primary">
-                      Read the full feature on {post.source.name} <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
-                      <span className="visually-hidden"> (opens in a new tab)</span>
-                    </a>
-                  </>
-                ) : (
-                  <p>This story was published in full on {post.source.name}. Ask us for the link and we will send it over.</p>
-                )}
-              </aside>
+              {post.source && (
+                <aside className="cr-source" aria-label="Full feature">
+                  <span className="cr-mono">Original feature</span>
+                  {post.source.url ? (
+                    <>
+                      <p>This is a summary. The complete article is published on {post.source.name}.</p>
+                      <a href={post.source.url} {...EXTERNAL} className="cr-btn cr-btn--primary">
+                        Read the full feature on {post.source.name} <i className="fas fa-arrow-up-right-from-square" aria-hidden="true" />
+                        <span className="visually-hidden"> (opens in a new tab)</span>
+                      </a>
+                    </>
+                  ) : (
+                    <p>This story was published in full on {post.source.name}. Ask us for the link and we will send it over.</p>
+                  )}
+                </aside>
+              )}
             </div>
 
             <aside className="cr-article__side" aria-label="Share this story">

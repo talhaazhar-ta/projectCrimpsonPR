@@ -4,7 +4,7 @@ import CtaBand from "@/components/crimson/CtaBand";
 import { blogCta, blogHero, editCategories, sortedPosts } from "@/data/crimson-blog";
 import BlogIndex from "./BlogIndex";
 
-const outlets = Array.from(new Set(sortedPosts.map((p) => p.source.name)));
+const outlets = Array.from(new Set(sortedPosts.flatMap((p) => (p.source ? [p.source.name] : []))));
 const latest = sortedPosts[0].displayDate.replace(/ \d+,/, "");
 
 const glance = [
