@@ -61,6 +61,10 @@ Spam protection on both forms: a hidden honeypot field, a minimum fill time on t
 - **New form fields or options:** service and budget options come from `src/data/crimson-contact.ts` through `data.json`; field limits and checks are in the PHP file.
 - **Size:** the build leaves out the `.ttf` icon-font fallbacks and the `public/assets` folders that only feed the CSS bundle, to keep the zip small.
 
+## Update log
+
+**2026-11-23: client list, founder profiles, Next.js security upgrade.** Built and merged to `main`. It is live only once `crimson-pr-site.zip` has been uploaded in `wp-admin`; see "Current status" in `../CLAUDE.md`.
+
 ## What was checked at launch (2026-10-10)
 
 On the live site, after turning the setting on, as a logged-out visitor:

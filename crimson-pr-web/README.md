@@ -19,6 +19,8 @@ npm run build    # needs network access (fonts come from Google Fonts)
 - `src/components/crimson/` — shared site kit (header, footer, `CrimsonShell`, `PageHero`, sliders, FAQ accordion, CTA band, hooks).
 - `src/components/homes/crimson/`, `src/components/inner-pages/crimson-*/` — page components.
 - `src/data/crimson-*.ts` — all page copy. A new service is one entry in `crimson-services.ts`. Case studies, testimonials and team go in `crimson-work.ts`; their sections stay hidden while the lists are empty.
+- Clients are the `clients` list in `crimson-work.ts` (shown at `/our-work#clients`, logos in `public/assets/img/crimson/clients/`).
+- Founder profiles are in `crimson-founders.ts` (photos in `public/assets/img/crimson/founders/`) and feed `/insights`. A profile of someone who is **not** a client must set `independent: true`, which keeps it out of "Client features" on `/our-work`.
 - Links between pages use `components/crimson/SiteLink` instead of `next/link`, and files from `public/` that are written as a path in code go through `asset()` (`src/lib/asset.ts`). Both exist for the WordPress build.
 - `src/styles/crimson.css` — the Crimson design system (`cr-` classes, scoped under `.cr-page`). `public/assets/css/*` is the base stylesheet it overrides.
 
