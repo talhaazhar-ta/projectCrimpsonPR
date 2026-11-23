@@ -1408,6 +1408,23 @@ img.cr-quote__avatar { object-fit: cover; }
 @media (max-width: 575px) { .cr-blog-grid--4 { grid-template-columns: 1fr; } }
 .cr-press .cr-carousel-head .cr-sub { margin-top: 0; }
 
+/* Client list (/our-work) */
+.cr-clients { background: var(--cr-paper); border-bottom: 1px solid var(--cr-rule); }
+.cr-clients ul { list-style: none; margin: 0; padding: 0; }
+.cr-clients h3 { font-family: var(--cr-serif); font-size: 20px; line-height: 1.25; margin: 0 0 4px; color: var(--cr-ink); }
+.cr-clients p { font-size: 15px; line-height: 1.5; margin: 0; color: var(--cr-ink-2); }
+.cr-clients__logos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px 24px; }
+.cr-clients__tile { display: flex; align-items: center; justify-content: center; height: 120px; padding: 18px; margin-bottom: 16px; background: #fff; /* the logo files have white backgrounds, in both themes */ border: 1px solid var(--cr-line); border-radius: var(--cr-radius); }
+.cr-clients__tile img { width: 100%; height: 100%; object-fit: contain; }
+.cr-clients .cr-clients__name { font-weight: 600; color: var(--cr-ink); margin-bottom: 4px; }
+.cr-clients__people { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 32px; margin-top: 48px !important; border-top: 1px solid var(--cr-rule) !important; }
+.cr-clients__people li { padding-block: 20px; border-bottom: 1px solid var(--cr-rule); }
+@media (max-width: 767px) {
+  .cr-clients__logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 16px; }
+  .cr-clients__tile { height: 96px; padding: 12px; }
+  .cr-clients__people { grid-template-columns: 1fr; }
+}
+
 /* ---------- Brand ticker (closes the home hero) ---------- */
 .cr-ticker { overflow: hidden; padding-block: 16px; border-block: 1px solid var(--cr-rule); background: var(--cr-paper); }
 .cr-ticker__track { display: flex; width: max-content; animation: cr-ticker 46s linear infinite; }
