@@ -44,7 +44,9 @@ export default function PostDetail({ post }: { post: BlogPost }) {
 
           <div className="cr-article__layout">
             <div className="cr-article__prose cr-prose">
-              {post.body.map((para, k) => <p key={k}>{para}</p>)}
+              {post.body.map((para, k) =>
+                para.startsWith("## ") ? <h2 key={k}>{para.slice(3)}</h2> : <p key={k}>{para}</p>,
+              )}
 
               {post.source && (
                 <aside className="cr-source" aria-label="Full feature">

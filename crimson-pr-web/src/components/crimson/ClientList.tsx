@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { clients, workClients } from "@/data/crimson-work";
 
-const companies = clients.filter((c) => c.logo);
-const people = clients.filter((c) => !c.logo);
+// The client asked that no person be named here: only companies with a logo are shown.
+const companies = clients.filter((c) => c.company && c.logo);
 
-/** Client logos, then the clients listed by name and role. */
+/** Client company logos with a short description. */
 export default function ClientList() {
   return (
     <section className="cr-section cr-clients" id="clients" aria-labelledby="cr-clients-title">
@@ -16,21 +16,11 @@ export default function ClientList() {
 
         <ul className="cr-clients__logos" data-reveal-stagger>
           {companies.map((c) => (
-            <li key={c.name} className="cr-reveal">
+            <li key={c.company} className="cr-reveal">
               <span className="cr-clients__tile">
                 <Image src={c.logo!} alt={`${c.company} logo`} width={220} height={90} sizes="220px" />
               </span>
               <h3>{c.company}</h3>
-              <p className="cr-clients__name">{c.name}</p>
-              <p>{c.work}</p>
-            </li>
-          ))}
-        </ul>
-
-        <ul className="cr-clients__people" data-reveal-stagger>
-          {people.map((c) => (
-            <li key={c.name} className="cr-reveal">
-              <h3>{c.name}</h3>
               <p>{c.work}</p>
             </li>
           ))}

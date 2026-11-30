@@ -52,22 +52,25 @@ export type TeamMember = {
 export const team: TeamMember[] = [];
 
 export type Client = {
-  name: string;
+  /** Person's name, kept as a record of who is a client. Never shown on the site (client's request, 2026-11-24). */
+  name?: string;
   /** Company name, when the client is listed with one. */
   company?: string;
   work: string;
   logo?: string;
 };
 
-// From the client's "Crimson_PR_Client_List" document (latest version: 12 clients, 6 logos).
+// From the client's "Crimson_PR_Client_List" document, updated 2026-11-24: Boston Industries and Prismdrill removed,
+// tkxel, Echooo and Saqib ur Rehman added. /our-work shows only the entries with a company and a logo, never a name.
 // A client who also has an Insights profile must not have `independent: true` in crimson-founders.ts.
 export const clients: Client[] = [
   { name: "Abdul Rashid", company: "Luxury Bookings", work: "Luxury Bookings FZE (UAE) & Luxury Bookings USA LLC. Luxury hospitality.", logo: asset("/assets/img/crimson/clients/luxury-bookings.webp") },
   { name: "Usman Tariq", company: "DentalAssist.ai", work: "AI patient communication for dental practices.", logo: asset("/assets/img/crimson/clients/dentalassist.webp") },
-  { name: "Sultan Saber Shad", company: "Boston Industries", work: "Custom apparel manufacturer, Sialkot.", logo: asset("/assets/img/crimson/clients/boston-industries.webp") },
   { name: "Zeeshan Sikander", company: "Zenkoders", work: "Software, mobile app and AI development.", logo: asset("/assets/img/crimson/clients/zenkoders.webp") },
   { name: "Muhammad Nabeel Shamim", company: "DigiReps", work: "Remote workforce and talent solutions (New York). Also Prodigy Solutions.", logo: asset("/assets/img/crimson/clients/digireps.webp") },
-  { name: "Muhammad Jahanzeb", company: "Prismdrill", work: "Marketplace management agency (Temu, eBay, Walmart, TikTok Shop).", logo: asset("/assets/img/crimson/clients/prismdrill.webp") },
+  { company: "tkxel", work: "AI-native technology partner that connects AI to real business workflows.", logo: asset("/assets/img/crimson/clients/tkxel.webp") },
+  { company: "Echooo", work: "AI-native operating system for influencer marketing (Dubai).", logo: asset("/assets/img/crimson/clients/echooo.webp") },
+  { name: "Saqib ur Rehman", work: "Sports branding entrepreneur, Vice President of the Kashmir Premier League" },
   { name: "Muhammad Haseeb Jameel", work: "Senior project manager, power infrastructure & EPC" },
   { name: "Owais Wali", work: "Talent acquisition professional" },
   { name: "Tauseef Malik", work: "Senior finance leader, chartered management accountant" },
@@ -78,7 +81,7 @@ export const clients: Client[] = [
 
 export const workClients = {
   kicker: "Our clients",
-  title: "Founders, companies and leaders we work with",
+  title: "Companies we work with",
 };
 
 export const workHero = {
